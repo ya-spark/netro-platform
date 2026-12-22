@@ -1,0 +1,307 @@
+# NetroBots plan
+
+Last updated: 23 December 2026
+
+NetroBots is a platform where people and AI agents work side by side. It starts as a personal assistant for everyday work such as email, social media, job search and resumes, and grows into mixed teams that complete projects together. People can run it on their own computer or host it for many users, and the community can extend it. The modular foundation comes first, then Gmail and other tools plug into it.
+
+## How it fits together
+
+```mermaid
+flowchart TD
+    channels["Channels: web chat, Telegram, Slack, Discord"] --> service
+    apps["Other apps, each with its own access key"] --> service
+    service["NetroBots service: checks the sender, picks the agent, runs the job locked to one workspace"] --> yours
+    service --> group["Group workspace: its own agents, gateways, memory, keys and sandbox"]
+    subgraph yours["Your workspace: its own keys and sandbox"]
+        a1["Personal assistant"] --> g1["Gateway 1: any set of tools the user chooses"]
+        a2["Developer agent"] --> g2["Gateway 2: another set of tools the user chooses"]
+        a3["Marketing agent"] --> g2
+        a3 --> mem["Memory: about you, per agent, per team, per project"]
+    end
+```
+
+The lines show example links. Any agent can link to any gateway or memory in its own workspace.
+
+| Word | Meaning |
+| --- | --- |
+| Workspace | The private space that holds everything a user or a group owns |
+| Agent | One assistant with a role, such as marketing or developer |
+| Team | Members with the same craft, such as developers, who share knowledge and best practices |
+| Project | A piece of work with a goal, done by members brought in from different teams |
+| Workflow | Steps the user sets in advance, which run the same way every time |
+| Gateway | An MCP server with several tools behind it. A user can have any number, each for any purpose |
+| Channel | A place you talk to NetroBots from, such as web chat or Slack |
+| Skill | Written instructions that teach an agent how to do a task |
+
+A workspace holds many agents, workflows, gateways and memories. Each belongs to exactly one workspace. Inside it, agents link to gateways and memories many to many, and a workflow can use any agent or gateway.
+
+NetroBots is written in TypeScript throughout, which can be revisited. It starts as one service. Modules call each other through fixed interfaces, so any one can be replaced or split out later.
+
+## Module decisions
+
+### 1. Accounts and workspaces
+
+- Sign-in uses local accounts by default. An admin can enable Firebase, with its project details, for social logins.
+- NetroBots starts with a default admin and a default password, which must be changed at first sign-in. The admin creates users and groups.
+- Every user gets a workspace, and so does every group. A user can create more, for example one for each client, and nothing is shared between them. It holds agents, teams, projects, workflows, gateways, memory, chats, connected accounts, keys, files, automations and spending.
+- The database is SQLite by default, which needs no setup, with PostgreSQL as the option, as in OpenClaw. A NetroBots installation hosted for many people uses PostgreSQL. Every record carries its workspace ID, and PostgreSQL itself refuses to return another workspace’s records.
+- Each workspace has its own encryption key and its own sandbox.
+
+**Install and updates**
+
+- NetroBots installs with one command or a Docker image, and a guided setup opens the first time it runs.
+- There are two update channels, stable and beta. NetroBots says when an update is ready, and nothing updates without the admin’s consent.
+- It makes a backup before every update, and one click goes back to the previous version. When a new version stores data differently, the update converts the existing data automatically and keeps it intact. Going back undoes the conversion. Every plugin and agent package states which NetroBots versions it works with, and NetroBots warns the admin before an update that would break one.
+
+### 2. Agents, teams and projects
+
+- There is one common agent type. A template presets its instructions, tools, memory and model, and all of it can be changed later.
+- An agent is private to its owner by default. The owner can share it with a person or a group, either to use or to edit.
+- Sharing an agent does not share the owner’s personal connections unless the owner allows it.
+- Teams and projects form a matrix. A team groups members by craft, such as developers or solution architects, and spreads what each one learns to the others. A project brings members from different teams together to complete a piece of work. Agents are added to a project directly, and can work on it continuously.
+- The user chooses how the agents in a project work together: a lead agent, a mesh where agents talk directly, or a fixed flow.
+- Each agent keeps its own limits inside a project. A project has a daily spending limit, loop detection and a stop button.
+- Agent, team and project templates can be published. They never include passwords, memory or chats.
+
+**Tasks and hand-offs**
+
+- Every agent has its own task list. New work goes on the list first, and the agent takes one task at a time.
+- Agents can give tasks to other agents in the same project, but not across the whole workspace. Each hand-off records who gave it, who took it and why, with a short note on what is done and what is left.
+- A project’s task board shows its tasks from every member’s list together.
+
+**Handover notes**
+
+- When a person or an agent leaves a project, NetroBots drafts a handover note. It covers finished work, open tasks, key decisions, useful artifacts and anything still waiting on someone.
+- A person who is leaving can edit their note first. The note stays in the project, and whoever takes over starts from it.
+
+**Goals**
+
+- A user can give a project a goal instead of a list of tasks. The agents break it into tasks, show the user the list before they start, and share the tasks out.
+- Serious decisions along the way go to a person for approval.
+
+**Forking**
+
+- An agent can be forked, which copies its setup and what it has learned about its job. The two copies then develop separately.
+- A fork does not copy anyone’s private memories.
+
+**Artifacts**
+
+- An artifact, such as a document or a file, lives in its project and is labelled with the member and team that made it.
+- Anything made outside a project goes in a general folder in the workspace.
+
+**People as members**
+
+- A member of a team or project can be an agent or a person, with the same task list and card. The design allows for this from the start, and people join in a later step.
+
+**Human partners**
+
+- Every AI agent in a project has a human partner, ideally with the same craft, such as a human developer for a developer agent. A user working alone is the partner for all their agents.
+- An agent asks its partner for help when a task is complex, sensitive or important, or when it is unsure. The partner can approve it, guide the agent, or take the task over. If the partner does not reply, the agent sets the task aside, carries on with the next one and sends a reminder. After a time the user sets, it asks the project owner. It never goes ahead without an answer.
+- Agents are always labelled as AI. Only a person can approve sending, posting, spending or deleting.
+
+**Agent health**
+
+- Each agent’s card shows a health score, based on tasks finished, corrections, errors and spending. Opening it shows the reasons behind the score.
+- Asking for help does not lower the score, so agents are not pushed to guess.
+
+**Orchestrator and supervisor**
+
+- These are two separate agents. The orchestrator plans the work and hands it out, when the project uses a lead agent.
+- The supervisor watches every agent’s health, spending and loops, including the orchestrator’s. It does not hand out or do project work.
+- When an agent’s health drops, the supervisor warns that agent’s human partner. It pauses an agent only if the agent is stuck in a loop or over its spending limit.
+
+### 3. Tools, gateways and community
+
+- There is one common gateway type, with no built-in purpose. The user decides what each one is for. Optional templates attach a starting set of tools, which can be changed later. A gateway holds the sign-ins, permissions and activity log for the tools behind it. An account is connected once and used by any agent linked to that gateway.
+- An agent can be limited further, such as reading email but not sending it.
+- Other AI apps can use a gateway with an access key.
+- The community can share tools, skills, templates and core plugins. The NetroBots website lists them with download links, and a user installs them on top of their own NetroBots installation. This includes an agent marketplace: people download an agent package and run it in their own installation. Tools are MCP servers in any language.
+- Core plugins add what MCP does not cover: channels, memory types, model providers and device control.
+- Every shared item is scanned, and shows its author and what it can access, before it is installed.
+- NetroBots can write new skills from what it learns, and shows each one before using it.
+
+### 4. Memory
+
+- Memory has four layers: about you, per agent, per team for best practices, and per project for facts about that work. Only general lessons move from a project to a team, not the project’s own details. The storage behind it can be swapped.
+- What an agent learns about a person stays private to that person unless they share it. A group chat uses only shared memory.
+- NetroBots saves useful things automatically, and asks first for sensitive details such as health or money.
+- When someone corrects an agent, it remembers the correction and follows it next time. Each memory records where it came from. People can see, edit and delete anything saved.
+
+### 5. Models
+
+- Each agent can use any provider, including models on the user’s own computer, with a backup if one fails.
+- The workspace admin adds the AI key, and everyone in that workspace uses it. The admin can set a spending limit.
+- The agent’s admin picks its model and a limit within the workspace total. A second key can be assigned to one agent for separate billing.
+
+### 6. API
+
+- The web app and channels use one API with live, streaming replies.
+- Other apps can connect to chosen agents. Each has its own access key, which can be cancelled at any time.
+
+### 7. Web app
+
+- The first version has six screens: chat, agents with their teams and projects, tools and community, memory, workflows, automations and approvals, and settings.
+- A sidebar holds the workspace switcher and the screens, and folds into a menu on a phone. Chat opens on cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. A starter agent is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
+
+### 8. Agent runtime and sessions
+
+- Each agent has one main conversation that continues across channels, plus separate chats when wanted. Memory is shared between them.
+- An agent can use helper agents for big jobs. Helpers get only the tools and memory that agent already has.
+- Each job has a spending limit, and pauses to ask before going over it. A running job can be redirected or stopped. When an agent is unsure, it says so and asks instead of guessing.
+
+### 9. Channels
+
+- Each channel is a plugin. The first version has web chat, Telegram, Slack and Discord. WhatsApp comes next.
+- Each chat goes to one agent at a time, and can be switched to another.
+- New senders are blocked until approved.
+
+### 10. Automation and workflows
+
+- Work can start from a time, an event such as a new email, or a condition such as a recruiter replying.
+- A workflow is separate from an agent. The user sets its steps in advance and it runs the same way every time, while an agent decides its steps as it goes. A workflow can include an agent as a step or use none, and an agent can start a workflow. Schedules and events can start either one.
+- NetroBots can read, sort, label and draft on its own. Sending, posting, deleting and spending wait for approval, unless the user has allowed that action permanently.
+- Incoming email is read by a restricted agent with almost no tools, because emails can hide instructions meant to trick an AI.
+- Every automation keeps a history. An agent can also send a regular briefing on what needs attention.
+
+### 11. Execution and safety
+
+- On a user’s own computer, NetroBots can use real files, commands and the browser. It asks before running a command that is not already allowed.
+- When hosted, each workspace’s commands and browser run in its own sandbox.
+- Passwords and keys are encrypted and never shown to the AI. Every action is logged, and a user can replay what an agent did and why. Simulation mode tests an agent or workflow without touching real email or data.
+- Phone and desktop control will be a plugin, built later. The core only needs a place for device plugins.
+
+## Build order
+
+The work is split between two repos. `netrobot` is the open source MVP for one person on their own computer. `netrobots-platform` is private, includes `netrobot` as a git submodule, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
+
+| Step | Repo | What is built | What users can do at the end |
+| --- | --- | --- | --- |
+| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
+| 2. Everyday extras | Undecided | Telegram, web search, skills, task lists, live activity, workflows, files and commands | Do more with their own assistant |
+| 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
+| 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
+| 5. Channels and API | netrobots-platform | Slack, Discord, access for other apps | Talk to it from anywhere |
+| 6. Teams and projects | netrobots-platform | Teams, projects, goals, orchestrator, supervisor, health scores, human partners, hand-offs, handover notes, forking, artifacts, helper agents, task board, usage tracking, spending limits | Run marketing, sales and developer agents together |
+| 7. Doing more | netrobots-platform | Sandboxes, browser control, replay, simulation mode, more models with backup | Use it for coding, research and job applications |
+| 8. Community and hosting | netrobots-platform | Website with plugins and templates, agent marketplace, other people joining teams and projects, groups and sharing, Firebase, health checks, scheduled backups | Host it for many people and share plugins |
+
+WhatsApp comes next. Voice, meetings where the user and several agents talk together, images and video, phone and desktop apps, and phone and desktop control come later.
+
+The [queue](../QUEUE.md) splits these steps into items, each with its own spec.
+
+## Folder structure
+
+**`netrobot`**, public
+
+```
+netrobot/
+├── README.md
+├── apps/
+│   ├── server/          # API, live replies, startup
+│   ├── web/             # chat, agents, settings
+│   └── cli/             # install, update, backup, rollback
+├── packages/
+│   ├── contracts/       # shared types and module interfaces
+│   ├── database/        # SQLite, migrations
+│   ├── plugin-sdk/      # what plugin authors build on
+│   └── ui/              # shared screen components
+├── modules/
+│   ├── accounts/        # one local user, sign-in
+│   ├── agents/          # agents from templates
+│   ├── runtime/         # conversations, running agents
+│   ├── models/          # AI providers, keys
+│   ├── memory/
+│   ├── gateways/        # MCP tools, permissions
+│   ├── automation/      # schedules
+│   └── safety/          # approvals, secrets, activity log
+├── plugins/
+│   └── gmail/
+├── templates/           # starter agents
+├── docs/                # user guides only
+└── tests/
+```
+
+**`netrobots-platform`**, private
+
+```
+netrobots-platform/
+├── README.md
+├── QUEUE.md             # one queue for both repos
+├── core/                # git submodule: netrobot
+├── apps/
+│   ├── server/          # starts the core plus the modules below
+│   ├── web/             # core screens plus teams, projects, admin
+│   └── marketplace/     # website and agent marketplace
+├── packages/
+│   ├── contracts/       # platform-only interfaces
+│   └── database/        # PostgreSQL, platform migrations
+├── modules/
+│   ├── tenancy/         # users, groups, workspaces, social sign-in
+│   ├── teams/           # teams, projects, goals, hand-offs
+│   ├── orchestration/   # orchestrator, supervisor, health scores
+│   ├── workflows/       # workflows, triggers, briefings
+│   ├── usage/           # usage tracking, spending limits
+│   └── sandbox/         # isolation between workspaces
+├── plugins/             # proprietary plugins
+├── deploy/              # hosting, health checks, backups
+├── docs/
+│   ├── VISION.md
+│   ├── PLAN.md
+│   └── specs/           # one file per queue item, for both repos
+└── tests/
+```
+
+- The platform uses the core, and the core never mentions the platform.
+- Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
+- Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
+
+## To confirm
+
+- [ ] Anyone can publish tools, skills and templates that pass the scan. Core plugins also need a manual review, and only the admin can install them on a hosted NetroBots installation.
+- [ ] Which of the everyday extras in step 2 go in the MVP.
+- [ ] Licence for `netrobot`, to be decided later.
+
+## OpenClaw checklist
+
+Every OpenClaw area reviewed has a place in NetroBots. “First” means the first version, which is steps 1 to 8 of the build order.
+
+| OpenClaw capability | NetroBots module | Timing |
+| --- | --- | --- |
+| [Several agents, each with its own setup](https://github.com/openclaw/openclaw/blob/main/docs/concepts/multi-agent.md) | 2 | First |
+| [Agent templates](https://github.com/openclaw/openclaw/blob/main/docs/concepts/agents-and-templates.md) | 2 | First |
+| [Shared use by several people](https://github.com/openclaw/openclaw/blob/main/docs/concepts/multi-user.md) | 1, 2 | First |
+| [MCP tools](https://github.com/openclaw/openclaw/blob/main/docs/tools/mcp.md) and [acting as an MCP server](https://github.com/openclaw/openclaw/blob/main/docs/cli/mcp/serve.md) | 3 | First |
+| [Skills](https://github.com/openclaw/openclaw/blob/main/docs/tools/skills.md) | 3 | First |
+| [Skills it learns itself](https://github.com/openclaw/openclaw/blob/main/docs/tools/self-learning.md) | 3 | Later |
+| [Community plugins](https://github.com/openclaw/openclaw/blob/main/docs/plugins/community.md) | 3 | First |
+| [Web search and page reading](https://github.com/openclaw/openclaw/blob/main/docs/tools/web.md) | 3 | First |
+| [Memory, user profile and daily notes](https://github.com/openclaw/openclaw/blob/main/docs/concepts/memory.md) | 4 | First |
+| [Reminders tied to an event](https://github.com/openclaw/openclaw/blob/main/docs/concepts/standing-intents.md) | 4, 10 | First |
+| [Knowledge wiki](https://github.com/openclaw/openclaw/blob/main/docs/plugins/memory-wiki.md) | 4 | Later |
+| [Many model providers](https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-providers.md) with [fallback](https://github.com/openclaw/openclaw/blob/main/docs/concepts/model-failover.md) | 5 | First |
+| [Local models](https://github.com/openclaw/openclaw/blob/main/docs/gateway/local-models.md) | 5 | First |
+| [Usage tracking](https://github.com/openclaw/openclaw/blob/main/docs/concepts/usage-tracking.md) | 5 | First |
+| [Subscription sign-in for models](https://github.com/openclaw/openclaw/blob/main/docs/concepts/oauth.md) | 5 | Later |
+| [Image, video, music and speech](https://github.com/openclaw/openclaw/blob/main/docs/tools/media-overview.md) | 5 | Later |
+| [Access for external apps](https://github.com/openclaw/openclaw/blob/main/docs/gateway/external-apps.md) | 6 | First |
+| [OpenAI-compatible API](https://github.com/openclaw/openclaw/blob/main/docs/gateway/openai-http-api.md) | 6 | Later |
+| [Health checks](https://github.com/openclaw/openclaw/blob/main/docs/gateway/health.md) and [backups](https://github.com/openclaw/openclaw/blob/main/docs/cli/backup.md) | 6 | First |
+| [Web interface](https://github.com/openclaw/openclaw/blob/main/docs/web/control-ui.md) | 7 | First |
+| [Dashboards](https://github.com/openclaw/openclaw/blob/main/docs/web/dashboards.md), [voice](https://github.com/openclaw/openclaw/blob/main/docs/nodes/talk.md) and [terminal interface](https://github.com/openclaw/openclaw/blob/main/docs/web/tui.md) | 7 | Later |
+| [Phone and desktop apps](https://github.com/openclaw/openclaw/blob/main/docs/platforms/index.md) | 7 | Later |
+| [Sessions that follow you](https://github.com/openclaw/openclaw/blob/main/docs/concepts/main-session.md) and [chat search](https://github.com/openclaw/openclaw/blob/main/docs/concepts/session-search.md) | 8 | First |
+| [Summarising long chats](https://github.com/openclaw/openclaw/blob/main/docs/concepts/compaction.md) | 8 | First |
+| [Helper agents](https://github.com/openclaw/openclaw/blob/main/docs/tools/subagents.md), [goals](https://github.com/openclaw/openclaw/blob/main/docs/tools/goal.md) and [steering](https://github.com/openclaw/openclaw/blob/main/docs/tools/steer.md) | 8 | First |
+| [33 channels](https://github.com/openclaw/openclaw/blob/main/docs/channels/index.md) | 9 | Four first, WhatsApp next, others later |
+| [Approving new senders](https://github.com/openclaw/openclaw/blob/main/docs/channels/pairing.md) and [group chats](https://github.com/openclaw/openclaw/blob/main/docs/channels/groups.md) | 9 | First |
+| [Schedules, webhooks and hooks](https://github.com/openclaw/openclaw/blob/main/docs/automation/index.md) | 10 | First |
+| [New-email triggers](https://github.com/openclaw/openclaw/blob/main/docs/automation/cron-jobs/gmail.md) | 10 | First, with Gmail |
+| [Fixed workflows](https://github.com/openclaw/openclaw/blob/main/docs/tools/lobster.md) | 10 | First |
+| [Commands](https://github.com/openclaw/openclaw/blob/main/docs/tools/exec.md) and [browser control](https://github.com/openclaw/openclaw/blob/main/docs/tools/browser.md) | 11 | First |
+| [Sandboxes](https://github.com/openclaw/openclaw/blob/main/docs/gateway/sandboxing.md) and [approvals](https://github.com/openclaw/openclaw/blob/main/docs/tools/exec-approvals.md) | 11 | First |
+| [Secrets](https://github.com/openclaw/openclaw/blob/main/docs/gateway/secrets.md) and [audit history](https://github.com/openclaw/openclaw/blob/main/docs/gateway/audit.md) | 11 | First |
+| [Control of paired phones and computers](https://github.com/openclaw/openclaw/blob/main/docs/nodes/index.md) | 11 | Later, as a plugin |
+
+NetroBots adds separate workspaces for people who don’t trust each other, which OpenClaw’s docs say [one shared gateway does not support](https://github.com/openclaw/openclaw/blob/main/docs/gateway/security/trust-model.md). No built-in job search or resume feature was found in those docs either.
+
+This compares areas, not every one of the [2,072 capabilities](https://github.com/openclaw/openclaw/blob/main/docs/maturity/taxonomy.md) OpenClaw counts. It draws on the docs for version 2026.12.17: the main overview pages were read, most other pages only by their one-line summary, and OpenClaw was not run. Details should be checked again as each module is designed.

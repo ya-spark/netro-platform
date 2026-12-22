@@ -1,0 +1,119 @@
+# Queue
+
+The work for both repos, in order. Take the first queued item whose needs are done. Each item links to its spec, which holds the details.
+
+- **Repo** says where the code goes: `netrobot` is the public MVP, and `netrobots-platform` is this repo.
+- **Status** is one of: Queued, In progress, In review, Done.
+
+## 1. MVP
+
+One person has a working assistant on their own computer that sorts their inbox and drafts replies.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | Queued |
+| [002 Database and migrations](docs/specs/002-database-and-migrations.md) | netrobot | 001 | Queued |
+| [003 Secrets and activity log](docs/specs/003-secrets-and-activity-log.md) | netrobot | 002 | Queued |
+| [004 AI model](docs/specs/004-ai-model.md) | netrobot | 003 | Queued |
+| [005 Agent runtime](docs/specs/005-agent-runtime.md) | netrobot | 004 | Queued |
+| [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005 | Queued |
+| [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | Queued |
+| [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007 | Queued |
+| [009 Memory](docs/specs/009-memory.md) | netrobot | 006 | Queued |
+| [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006 | Queued |
+| [011 Approvals](docs/specs/011-approvals.md) | netrobot | 007, 010 | Queued |
+| [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
+| [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
+| [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
+| [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014 | Queued |
+
+## 2. Everyday extras
+
+Each of these is still to be placed: in the MVP, or in the platform.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [016 Telegram](docs/specs/016-telegram.md) | Undecided | 007, 011 | Queued |
+| [017 Web search](docs/specs/017-web-search.md) | Undecided | 010 | Queued |
+| [018 Skills](docs/specs/018-skills.md) | Undecided | 006 | Queued |
+| [019 Agent task list](docs/specs/019-agent-task-list.md) | Undecided | 006 | Queued |
+| [020 Live activity](docs/specs/020-live-activity.md) | Undecided | 019, 007 | Queued |
+| [021 Workflows](docs/specs/021-workflows.md) | Undecided | 011, 013 | Queued |
+| [022 Files and commands](docs/specs/022-files-and-commands.md) | Undecided | 011 | Queued |
+
+## 3. Platform base
+
+Several people can use one installation, each with their own walls.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [023 Platform skeleton](docs/specs/023-platform-skeleton.md) | netrobots-platform | 015 | Queued |
+| [024 PostgreSQL](docs/specs/024-postgresql.md) | netrobots-platform | 023 | Queued |
+| [025 Users and workspaces](docs/specs/025-users-and-workspaces.md) | netrobots-platform | 023, 024 | Queued |
+
+## 4. Automation
+
+Agents and workflows run while the user is away.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobots-platform | 021, 023 | Queued |
+| [027 Automation history](docs/specs/027-automation-history.md) | netrobots-platform | 013, 026 | Queued |
+| [028 Briefings](docs/specs/028-briefings.md) | netrobots-platform | 013, 023 | Queued |
+
+## 5. Channels and API
+
+Users talk to NetroBots from anywhere.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [029 Slack](docs/specs/029-slack.md) | netrobots-platform | 016, 025 | Queued |
+| [030 Discord](docs/specs/030-discord.md) | netrobots-platform | 016, 025 | Queued |
+| [031 Access for other apps](docs/specs/031-access-for-other-apps.md) | netrobots-platform | 025 | Queued |
+
+## 6. Teams and projects
+
+Marketing, sales and developer agents work together.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [032 Teams](docs/specs/032-teams.md) | netrobots-platform | 009, 025 | Queued |
+| [033 Projects and task board](docs/specs/033-projects-and-task-board.md) | netrobots-platform | 019, 032 | Queued |
+| [034 Usage and spending limits](docs/specs/034-usage-and-spending-limits.md) | netrobots-platform | 004, 033 | Queued |
+| [035 Hand-offs and handover notes](docs/specs/035-hand-offs-and-handover-notes.md) | netrobots-platform | 033 | Queued |
+| [036 Ways of working](docs/specs/036-ways-of-working.md) | netrobots-platform | 035 | Queued |
+| [037 Goals](docs/specs/037-goals.md) | netrobots-platform | 036 | Queued |
+| [038 Human partners](docs/specs/038-human-partners.md) | netrobots-platform | 011, 033 | Queued |
+| [039 Supervisor and health scores](docs/specs/039-supervisor-and-health-scores.md) | netrobots-platform | 034, 036 | Queued |
+| [040 Artifacts](docs/specs/040-artifacts.md) | netrobots-platform | 033 | Queued |
+| [041 Forking agents](docs/specs/041-forking-agents.md) | netrobots-platform | 009, 023 | Queued |
+| [042 Helper agents](docs/specs/042-helper-agents.md) | netrobots-platform | 034 | Queued |
+
+## 7. Doing more
+
+Users get help with coding, research and job applications.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [043 Sandboxes](docs/specs/043-sandboxes.md) | netrobots-platform | 022, 025 | Queued |
+| [044 Browser control](docs/specs/044-browser-control.md) | netrobots-platform | 043 | Queued |
+| [045 Replay](docs/specs/045-replay.md) | netrobots-platform | 020, 023 | Queued |
+| [046 Simulation mode](docs/specs/046-simulation-mode.md) | netrobots-platform | 021, 045 | Queued |
+| [047 More models with backup](docs/specs/047-more-models-with-backup.md) | netrobots-platform | 004, 034 | Queued |
+
+## 8. Community and hosting
+
+NetroBots can be hosted for many people, and plugins shared.
+
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [048 Groups and sharing](docs/specs/048-groups-and-sharing.md) | netrobots-platform | 025 | Queued |
+| [049 People in teams and projects](docs/specs/049-people-in-teams-and-projects.md) | netrobots-platform | 035, 038, 048 | Queued |
+| [050 Social sign-in](docs/specs/050-social-sign-in.md) | netrobots-platform | 025 | Queued |
+| [051 Plugin and agent packages](docs/specs/051-plugin-and-agent-packages.md) | netrobots-platform | 018, 023 | Queued |
+| [052 Website and agent marketplace](docs/specs/052-website-and-agent-marketplace.md) | netrobots-platform | 051 | Queued |
+| [053 Health checks and scheduled backups](docs/specs/053-health-checks-and-scheduled-backups.md) | netrobots-platform | 024, 015 | Queued |
+
+## Later
+
+No specs yet: WhatsApp, voice, meetings with several agents, images and video, phone and desktop apps, and phone and desktop control.

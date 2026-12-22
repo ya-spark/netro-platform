@@ -1,0 +1,23 @@
+# 021. Workflows
+
+Users can set steps that run the same way every time.
+
+- **Step:** 2. Everyday extras
+- **Repo:** undecided, `netrobot` or `netrobots-platform`
+- **Needs:** [011 Approvals](011-approvals.md), [013 Schedules](013-schedules.md)
+
+## What it does
+
+- A workflow is separate from an agent.
+- A step can use a tool, an agent or an approval.
+- An agent can start a workflow.
+- Live activity shows running workflows.
+
+## Done when
+
+- [ ] The same input follows the same steps on every run.
+- [ ] A failed step stops the workflow and says why.
+
+## To decide
+
+- Whether users build workflows as a list of steps or on a canvas.
