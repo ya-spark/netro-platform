@@ -1,6 +1,6 @@
 # NetroBots platform
 
-A platform where people and AI agents work side by side. It is private and proprietary, and builds on the open source MVP in `netrobot`, which is included as a git submodule in `core/`.
+A platform where people and AI agents work side by side. It is private and proprietary, and builds on the open source MVP in `netrobot`, which will be added as a git submodule in `core/` once it has its first code.
 
 All planning for both repos lives here:
 
