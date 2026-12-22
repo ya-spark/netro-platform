@@ -1,0 +1,30 @@
+# Vision
+
+NetroBots is a platform where people and AI agents work side by side to get real work done.
+
+## Who it is for
+
+- **One person** who wants an assistant for email, social media, job search and resumes.
+- **A small business or team** that wants agents for roles such as marketing, sales and development, working alongside its people.
+- **Builders** who want to share tools, skills and agents with others.
+
+## How it feels to use
+
+You open NetroBots and see your agents, each with a name, a role and a list of tasks. You ask one to sort your inbox, and watch what it does. It drafts the replies, then waits for your yes before sending.
+
+As you trust it with more, you add agents to a project and give them a goal. They split up the work, hand tasks to each other, and ask a person when something is sensitive or unclear.
+
+## What we hold to
+
+- **People decide.** Only a person can approve sending, posting, spending or deleting. Agents are always labelled as AI.
+- **Nothing is hidden.** Anyone can see what their agents are doing, what they did and why.
+- **Your data is yours.** It can run on your own computer, and each workspace is closed to every other.
+- **Your choice of AI.** It works with any provider, or with a model on your own computer.
+- **Easy to extend.** Modules can be replaced, and the community can add to them.
+
+## Where it is going
+
+- **The MVP**, `netrobot`, is a small open source assistant that one person runs on their own computer. It starts with email.
+- **The platform**, `netrobots-platform`, is proprietary and builds on the MVP. It adds more users, automation, more channels, teams and projects, then hosting for many people and a marketplace for agents.
+
+The [plan](PLAN.md) has the details, and the [queue](../QUEUE.md) has the work.
