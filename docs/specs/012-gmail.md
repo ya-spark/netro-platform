@@ -66,3 +66,14 @@ Google's [terms for AI tools](https://workspace.google.com/terms/ai-tools/), las
 
 - Whether chats that quote an email can be kept after its task is done. Google's terms are not clear on this, so ask Google or a lawyer before launch.
 - Whether to offer the shared app later, for a true one-click button.
+
+## Decided while building
+
+Built, and tested with stand-ins only. Every box above waits for a real Google account and a real AI model.
+
+- Gmail is a package with no code of its own: Google's server, its sign-in addresses, and what each tool does.
+- Email that is read goes first to a reader with no tools. The agent gets only its report.
+- A rule kept to named people never covers a send where Gmail picks the recipients, such as a plain reply or a saved draft. Those ask. A "never allow" rule for a person cannot catch them either.
+- Disconnect removes the sign-in and the gateway. Deleting what was quoted from Gmail in chats, memory and files is not built.
+- Not built yet: the Docker sign-in address. Gmail filters ask like a command.
+
