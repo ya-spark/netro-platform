@@ -4,19 +4,31 @@ Agents can learn how to do a job.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [006 Agents and templates](006-agents-and-templates.md)
+- **Needs:** [006 Agents and templates](006-agents-and-templates.md), [007 Web app and chat](007-web-app-and-chat.md)
 
 ## What it does
 
 - A skill is a set of written instructions.
 - You can add, edit and remove skills, and choose which agents use each one.
-- A skill is a plain text file in the user's [data folder](../PLAN.md#where-user-data-lives), so people can share it without coding.
+- A skill is a folder with a `SKILL.md` file, in the open [Agent Skills](https://agentskills.io) format that OpenClaw also uses. It is kept in the user's [data folder](../PLAN.md#where-user-data-lives).
 - A skill gives an agent no extra permissions.
+- To add one from the community, on the Skills screen:
+  1. Choose a file, a ZIP or a link.
+  2. Read its full text and list of files. Hidden characters are shown, and anything it needs that NetroBots cannot provide is pointed out.
+  3. Pick which agents get it. None is picked for you.
+- Your copy stays as you read it. A newer version is added only after you see what changed.
+- Scripts inside a skill never run in the MVP, because running commands is a later item, [022](022-files-and-commands.md). Text-only skills work in full.
 - NetroBots can write a skill from what it learns, and shows it before using it.
 
 ## Done when
 
-- [ ] An agent follows a skill that was added from a shared file.
+- [ ] An agent follows a text-only OpenClaw skill, added from a file, a ZIP and a link.
+- [ ] A ZIP cannot place files outside the skill's own folder, and a link cannot reach your home network.
+- [ ] A skill with a script can be added with a clear warning, and the script never runs.
 - [ ] You can read a whole skill before adding it.
 - [ ] A skill that asks for something the agent may not do is still stopped by its permissions.
 - [ ] No skill written by an agent is used before a person accepts it.
+
+## Not in this item
+
+A catalogue to search for skills is in [052](052-website-and-agent-marketplace.md), and scanning is in [051](051-plugin-and-agent-packages.md).

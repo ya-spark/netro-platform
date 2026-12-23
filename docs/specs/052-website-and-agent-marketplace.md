@@ -8,7 +8,7 @@ Users can find and share packages.
 
 ## What it does
 
-- The website lists plugins, templates and agent packages with download links.
+- The website lists plugins, skills, templates and agent packages with download links.
 - Users install them in their own NetroBots.
 - Authors can publish, update and withdraw their packages.
 
