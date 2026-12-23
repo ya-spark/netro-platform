@@ -11,7 +11,7 @@
 - NetroFlow is built into one package, with no source code or source maps. It is published for anyone to download.
 - `netrobot` installs an exact version of it during setup, and checks that the download is the right one.
 - The package holds its own licence and the notices of the open source libraries inside it. Setup shows that NetroFlow is free but not open source, and links to the licence.
-- The `netrobot` README says the same: NetroBots is MIT, and the runtime it installs is not.
+- The `netrobot` README says the same: NetroBots is MIT, the runtime it installs is free but closed, and agents cannot run without one. A [basic open runtime](061-basic-open-runtime.md) may come later.
 - NetroFlow asks for no internet access of its own. AI calls go through the models plugin, and its actions go through the open permission gate.
 
 **Working without the source**
