@@ -141,7 +141,7 @@ A runtime plugin joins an agent framework to NetroBot. The MVP has two, [LangGra
 7. A tool says whether it can delete for good or pay.
 8. The manifest file and its fields use the name NetroBot, singular. The draft still has the old name.
 
-**What was checked:** the current docs of both, and one throwaway test of Strands 1.29 with a made-up AI model. It asked for three tools at once, waited for approval, was closed, and continued in a new process with nothing repeated. LangGraph was checked from its docs only, so [005](../specs/005-agent-runtime.md#to-prove-first) starts with the same test.
+**What was checked:** the current docs of both, and one throwaway test of Strands 1.29 with a made-up AI model. It asked for three tools at once, waited for approval, was closed, and continued in a new process with nothing repeated. LangGraph 1.8.2 [passed the same test](../specs/005-agent-runtime.md#proved-before-building), and also a crash in the middle of an action.
 
 ## Pausing everything
 

@@ -31,16 +31,21 @@ This is the first runtime plugin, and the default. It is built on the TypeScript
 
 The [core design](../design/CORE.md#runtimes) has the rules every runtime follows.
 
-## To prove first
+## Proved before building
 
-LangGraph has only been checked from its docs, so before the rest is built, a small test with a made-up AI model must show that:
+A throwaway test of LangGraph 1.8.2 with a made-up AI model passed on 23 December 2026. Each step ran in a new process on Node.js 24:
 
-- It asks for three tools at once, waits for approval, is closed, and carries on in a new process with nothing repeated. Strands has already passed this test.
-- Its saved state can go in the core's storage. Its own database add-on needs a part built for each kind of computer, so it is not used.
-- Each tool call can be a step of its own. LangGraph runs a paused step again from its start, so nothing with an effect may come before the approval.
-- It works with our own AI model interface, with live replies and stop.
+- It asked for three tools at once. One ran, two waited for approval, and the program closed. After a restart, the allowed ones ran once and the denied one did not run.
+- Two approvals answered at different times worked, with a restart between them.
+- The program was killed just after an action happened, before LangGraph knew. When it carried on, the action was not repeated, because the call id was already recorded.
+- Its state was saved in SQLite by about 40 lines of our own, with none of its database add-on and no part built for each kind of computer.
+- Live replies worked, and stop ended the job within a tenth of a second.
 
-If one of these cannot be done, ask Yaseen before changing the default.
+What it means for the build:
+
+- Each tool call is a step of its own.
+- The core keeps the list of waiting approvals. After one of two is answered, LangGraph still listed both.
+- After a crash, a job is started again without new input, and the call ids keep it safe.
 
 ## Done when
 
