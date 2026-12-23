@@ -3,7 +3,7 @@
 The user gets a regular summary of what needs attention.
 
 - **Step:** 4. Automation
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [013 Schedules](013-schedules.md), [023 Platform skeleton](023-platform-skeleton.md)
 
 ## What it does

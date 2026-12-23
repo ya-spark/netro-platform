@@ -3,7 +3,7 @@
 Agents and workflows can be tested safely.
 
 - **Step:** 7. Doing more
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [021 Workflows](021-workflows.md), [045 Replay](045-replay.md)
 
 ## What it does

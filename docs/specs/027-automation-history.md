@@ -3,7 +3,7 @@
 Users can check what ran and what happened.
 
 - **Step:** 4. Automation
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [013 Schedules](013-schedules.md), [026 Events and conditions](026-events-and-conditions.md)
 
 ## What it does

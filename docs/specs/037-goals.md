@@ -3,7 +3,7 @@
 The user sets an outcome, and the agents work out the tasks.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [036 Ways of working](036-ways-of-working.md)
 
 ## What it does

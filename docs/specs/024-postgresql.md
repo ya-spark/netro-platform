@@ -3,7 +3,7 @@
 One installation can safely serve many people.
 
 - **Step:** 3. Platform base
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [023 Platform skeleton](023-platform-skeleton.md)
 
 ## What it does

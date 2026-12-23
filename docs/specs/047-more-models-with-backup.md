@@ -3,7 +3,7 @@
 Agents can use any provider, and keep working when one fails.
 
 - **Step:** 7. Doing more
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [004 AI model](004-ai-model.md), [034 Usage and spending limits](034-usage-and-spending-limits.md)
 
 ## What it does

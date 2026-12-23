@@ -3,7 +3,7 @@
 Users can find and share packages.
 
 - **Step:** 8. Community and hosting
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [051 Plugin and agent packages](051-plugin-and-agent-packages.md)
 
 ## What it does

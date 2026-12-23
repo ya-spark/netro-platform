@@ -3,7 +3,7 @@
 People and agents work side by side.
 
 - **Step:** 8. Community and hosting
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [035 Hand-offs and handover notes](035-hand-offs-and-handover-notes.md), [038 Human partners](038-human-partners.md), [048 Groups and sharing](048-groups-and-sharing.md)
 
 ## What it does

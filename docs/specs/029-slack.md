@@ -3,7 +3,7 @@
 Users can talk to their agents in Slack.
 
 - **Step:** 5. Channels and API
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [016 Telegram](016-telegram.md), [025 Users and workspaces](025-users-and-workspaces.md)
 
 ## What it does

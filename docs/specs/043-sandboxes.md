@@ -3,7 +3,7 @@
 Commands and browsers cannot harm the computer or other workspaces.
 
 - **Step:** 7. Doing more
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [022 Files and commands](022-files-and-commands.md), [025 Users and workspaces](025-users-and-workspaces.md)
 
 ## What it does

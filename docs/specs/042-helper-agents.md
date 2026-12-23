@@ -3,7 +3,7 @@
 An agent can split up a big job.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [034 Usage and spending limits](034-usage-and-spending-limits.md)
 
 ## What it does

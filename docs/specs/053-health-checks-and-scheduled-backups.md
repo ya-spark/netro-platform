@@ -3,7 +3,7 @@
 Whoever hosts NetroBots knows it is running and can recover it.
 
 - **Step:** 8. Community and hosting
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [024 PostgreSQL](024-postgresql.md), [015 Safe updates](015-safe-updates.md)
 
 ## What it does

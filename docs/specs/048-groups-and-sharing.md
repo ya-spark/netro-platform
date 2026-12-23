@@ -3,7 +3,7 @@
 People can share agents and workspaces.
 
 - **Step:** 8. Community and hosting
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [025 Users and workspaces](025-users-and-workspaces.md)
 
 ## What it does

@@ -3,7 +3,7 @@
 Plugins, skills, templates and agents can be shared safely.
 
 - **Step:** 8. Community and hosting
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [018 Skills](018-skills.md), [023 Platform skeleton](023-platform-skeleton.md), [043 Sandboxes](043-sandboxes.md), [054 Plugins screen](054-plugins-screen.md)
 
 ## What it does
