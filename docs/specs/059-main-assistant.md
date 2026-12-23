@@ -1,6 +1,6 @@
-# 059. Main assistant
+# 059. Netro, the main assistant
 
-One assistant you chat with, which can run NetroBots for you.
+Netro is the one assistant you chat with, and it can run NetroBots for you.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
@@ -8,8 +8,10 @@ One assistant you chat with, which can run NetroBots for you.
 
 ## What it does
 
-- Setup creates it, and chat opens on it. Your other agents are beside it, and you can still talk to them directly.
-- You can ask it things such as "Create an agent for job applications", "Add the Telegram plugin", "Stop the inbox agent sending emails" or "What did my agents do today?"
+- Setup creates Netro, and chat opens on it. You can rename it. Your other agents are beside it, and you can still talk to them directly.
+- It says hello after setup, and asks what you would like help with first.
+- When an agent finishes scheduled work, Netro tells you in the same chat what was done and what needs you.
+- You can ask it things such as "Create an agent for job applications", "Add the Telegram plugin", "Stop the inbox agent sending emails" or "What did my agents do today?" It should feel like the [draft experience](../EXPERIENCE.md).
 - It manages agents, plugins, schedules and permissions. Anything it can do can also be done on a screen.
 - It passes a simple task to the right agent, and brings back the result. If no agent fits, it offers to create one.
 - An agent it passes work to keeps its own permissions, and cannot pass the work on again.
@@ -30,15 +32,15 @@ A click is a button in the web app, pressed by the signed-in owner, that shows e
 
 | Agent | Job | Where |
 | --- | --- | --- |
-| Main assistant | Talks with you, manages NetroBots, and passes on one simple task at a time | MVP |
+| Netro | Talks with you, manages NetroBots, and passes on one simple task at a time | MVP |
 | Orchestrator | Plans one project's work and hands it out among its members | Platform, [036](036-ways-of-working.md) |
 | Supervisor | Watches health, spending and loops, and does no work itself | Platform, [039](039-supervisor-and-health-scores.md) |
 
-On the platform, you can ask the main assistant to start a project. The project's own orchestrator then runs it.
+On the platform, you can ask Netro to start a project. The project's own orchestrator then runs it.
 
 ## Done when
 
-- [ ] Each of the four example requests above works from chat.
+- [ ] Each of the four example requests above works from chat, and so does "Stop everything".
 - [ ] A change that needs a click does not happen without one, even if a rule, a plugin or the assistant says it was agreed.
 - [ ] If the change is different from what was shown, the click does not count.
 - [ ] A test email that tells an agent to add a plugin or loosen a permission changes nothing.
