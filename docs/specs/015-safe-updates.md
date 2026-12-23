@@ -4,7 +4,7 @@ Updating never loses data.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [002 Database and migrations](002-database-and-migrations.md), [014 One-line install](014-one-line-install.md), [054 Plugins screen](054-plugins-screen.md)
+- **Needs:** [002 Database and migrations](002-database-and-migrations.md), [014 Easy install](014-easy-install.md), [054 Plugins screen](054-plugins-screen.md)
 
 ## What it does
 
@@ -12,11 +12,14 @@ Updating never loses data.
 - Nothing updates without your consent.
 - It checks GitHub for new versions, and sends nothing about you or your use. You can turn the check off.
 - A backup of the whole [data folder](../PLAN.md#where-user-data-lives), apart from older backups and logs, is made before every update. One click goes back.
+- You can also schedule backups, or make one at any time. Scheduled backups are off until you turn them on. You choose how often, where they are saved, and how many to keep. Setup mentions this, and says that without a backup, a broken computer means lost data.
 - Data is converted automatically, and converted back on rollback.
 
 ## Done when
 
 - [ ] A test updates a filled installation, rolls it back, and finds everything still there.
+- [ ] A scheduled backup runs on time and can be restored on another computer. A failed one tells you.
+- [ ] A new installation makes no scheduled backups.
 - [ ] An update that would break an installed plugin gives a warning first.
 - [ ] An update that fails halfway returns to the old version by itself.
 

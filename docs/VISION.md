@@ -4,7 +4,7 @@ NetroBot is a platform where people and AI agents work side by side to get real 
 
 ## Who it is for
 
-- **One person** who wants an assistant for email, social media, job search and resumes.
+- **Anyone** who wants an assistant for email, social media, job search and resumes. They do not need to be a developer or good with computers. This is who the MVP is for.
 - **A small business or team** that wants agents for roles such as marketing, sales and development, working alongside its people.
 - **Builders** who want to share tools, skills and agents with others.
 
