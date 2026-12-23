@@ -28,7 +28,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [064 AI costs and monthly cap](docs/specs/064-ai-costs-and-monthly-cap.md) | netrobot | 005, 007 | In review |
 | [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007, 058 | In review |
 | [009 Memory](docs/specs/009-memory.md) | netrobot | 006, 007 | In review |
-| [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006, 007 | Queued |
+| [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006, 007 | In review |
 | [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | Queued |
