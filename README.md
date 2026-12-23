@@ -6,4 +6,5 @@ All planning for both repos lives here:
 
 - [Vision](docs/VISION.md): what NetroBots is and who it is for
 - [Plan](docs/PLAN.md): the decisions made, the build order and the folder structure
+- [Core design](docs/design/CORE.md): the fixed core and the interfaces every plugin builds on
 - [Queue](QUEUE.md): the work for both repos, in order, with a spec for each item

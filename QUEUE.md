@@ -13,10 +13,13 @@ One person has a working assistant on their own computer that sorts their inbox 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
 | [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | Queued |
-| [055 Plugin loader](docs/specs/055-plugin-loader.md) | netrobot | 001 | Queued |
+| [056 Plugin interfaces](docs/specs/056-plugin-interfaces.md) | netrobot | 001 | Queued |
+| [055 Plugin loader](docs/specs/055-plugin-loader.md) | netrobot | 056 | Queued |
 | [002 Database and migrations](docs/specs/002-database-and-migrations.md) | netrobot | 001 | Queued |
 | [003 Secrets and activity log](docs/specs/003-secrets-and-activity-log.md) | netrobot | 002, 055 | Queued |
-| [004 AI model](docs/specs/004-ai-model.md) | netrobot | 003 | Queued |
+| [057 Core services](docs/specs/057-core-services.md) | netrobot | 002, 003, 055 | Queued |
+| [058 Replace and recover](docs/specs/058-replace-and-recover.md) | netrobot | 057 | Queued |
+| [004 AI model](docs/specs/004-ai-model.md) | netrobot | 057 | Queued |
 | [005 Agent runtime](docs/specs/005-agent-runtime.md) | netrobot | 004 | Queued |
 | [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005 | Queued |
 | [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | Queued |
@@ -26,7 +29,7 @@ One person has a working assistant on their own computer that sorts their inbox 
 | [011 Approvals](docs/specs/011-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
-| [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 055 | Queued |
+| [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |
 | [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014 | Queued |
 
@@ -113,7 +116,7 @@ NetroBots can be hosted for many people, and plugins shared.
 | [048 Groups and sharing](docs/specs/048-groups-and-sharing.md) | netrobots-platform | 025 | Queued |
 | [049 People in teams and projects](docs/specs/049-people-in-teams-and-projects.md) | netrobots-platform | 035, 038, 048 | Queued |
 | [050 Social sign-in](docs/specs/050-social-sign-in.md) | netrobots-platform | 025 | Queued |
-| [051 Plugin and agent packages](docs/specs/051-plugin-and-agent-packages.md) | netrobots-platform | 018, 023, 054 | Queued |
+| [051 Plugin and agent packages](docs/specs/051-plugin-and-agent-packages.md) | netrobots-platform | 018, 023, 043, 054 | Queued |
 | [052 Website and agent marketplace](docs/specs/052-website-and-agent-marketplace.md) | netrobots-platform | 051 | Queued |
 | [053 Health checks and scheduled backups](docs/specs/053-health-checks-and-scheduled-backups.md) | netrobots-platform | 024, 015 | Queued |
 

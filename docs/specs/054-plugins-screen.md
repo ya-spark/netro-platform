@@ -4,12 +4,13 @@ You add, replace and delete any plugin in the web app.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [008 Sign-in and setup](008-sign-in-and-setup.md), [009 Memory](009-memory.md), [013 Schedules](013-schedules.md), [055 Plugin loader](055-plugin-loader.md)
+- **Needs:** [008 Sign-in and setup](008-sign-in-and-setup.md), [009 Memory](009-memory.md), [013 Schedules](013-schedules.md), [058 Replace and recover](058-replace-and-recover.md)
 
 ## What it does
 
 - One screen lists every plugin by type: accounts, agents, runtime, AI providers, memory, gateways and tools, channels, automation and safety.
-- Add a plugin from a file or a link. Before it is installed, the screen shows its author, what it can access and which NetroBots versions it works with.
+- Add a plugin from a file or a link. Before it is installed, the screen shows its author, what it can access and which NetroBots versions it works with. It also says that adding a plugin is like installing any program.
+- An update that asks for more access waits until the owner agrees.
 - Delete any plugin after confirming. If NetroBots or an agent needs it, a replacement must be added and working first.
 - Replacing the accounts or safety plugin shows a stronger warning and asks for the owner's password, because they protect everything else.
 - When a plugin is replaced, its data moves to the new one. If some of it cannot move, the screen says what before anything changes.
