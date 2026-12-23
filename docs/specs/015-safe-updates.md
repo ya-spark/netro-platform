@@ -10,7 +10,7 @@ Updating never loses data.
 
 - Stable and beta channels.
 - Nothing updates without your consent.
-- A backup is made before every update, and one click goes back.
+- A backup of the whole [data folder](../PLAN.md#where-user-data-lives), apart from older backups and logs, is made before every update. One click goes back.
 - Data is converted automatically, and converted back on rollback.
 
 ## Done when

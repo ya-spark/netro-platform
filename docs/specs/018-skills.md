@@ -10,7 +10,7 @@ Agents can learn how to do a job.
 
 - A skill is a set of written instructions.
 - You can add, edit and remove skills, and choose which agents use each one.
-- A skill is a plain text file, so people can share it without coding.
+- A skill is a plain text file in the user's [data folder](../PLAN.md#where-user-data-lives), so people can share it without coding.
 - A skill gives an agent no extra permissions.
 - NetroBots can write a skill from what it learns, and shows it before using it.
 
