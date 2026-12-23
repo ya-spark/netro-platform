@@ -4,11 +4,11 @@ An agent sorts your inbox and drafts replies.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [010 Gateways](010-gateways.md), [011 Approvals](011-approvals.md)
+- **Needs:** [010 Gateways](010-gateways.md), [011 Permissions and approvals](011-permissions-and-approvals.md)
 
 ## What it does
 
-- Read, search, label and draft without asking. Send and delete need approval.
+- Read, search, label and draft without asking. Send and delete need approval, unless a rule allows it.
 - Incoming email is read by a restricted agent with almost no tools, because emails can hide instructions.
 
 ## Done when

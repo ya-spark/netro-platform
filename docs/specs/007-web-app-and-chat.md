@@ -10,7 +10,7 @@ One place to talk to agents and manage them.
 
 - Chat opens on agent cards. The card of the agent that is speaking lights up.
 - Chat shows each step an agent takes and the tools it calls.
-- Screens for chat, agents, tools, memory, approvals and settings.
+- Screens for chat, agents, tools, memory, permissions and approvals, and settings.
 
 ## Done when
 

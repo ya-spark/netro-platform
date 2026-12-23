@@ -4,12 +4,12 @@ Agents can work with real files and commands on the user's computer.
 
 - **Step:** 2. Everyday extras
 - **Repo:** undecided, `netrobot` or `netrobots-platform`
-- **Needs:** [011 Approvals](011-approvals.md)
+- **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md)
 
 ## What it does
 
 - The user picks which folders an agent can use.
-- An agent asks before running a command that is not already allowed.
+- An agent asks before running a command, unless a rule allows that exact command.
 
 ## Done when
 

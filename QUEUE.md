@@ -26,7 +26,7 @@ One person has a working assistant on their own computer that sorts their inbox 
 | [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007 | Queued |
 | [009 Memory](docs/specs/009-memory.md) | netrobot | 006 | Queued |
 | [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006 | Queued |
-| [011 Approvals](docs/specs/011-approvals.md) | netrobot | 007, 010 | Queued |
+| [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |

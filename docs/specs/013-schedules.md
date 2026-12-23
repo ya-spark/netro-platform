@@ -4,7 +4,7 @@ Work starts at the right time.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [011 Approvals](011-approvals.md)
+- **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md)
 
 ## What it does
 
