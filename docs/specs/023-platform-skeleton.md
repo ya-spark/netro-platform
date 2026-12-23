@@ -9,7 +9,7 @@ A platform that starts the core and adds its own modules around it.
 ## What it does
 
 - The core, `netrobot`, is a git submodule in `core/`, pinned to an exact version.
-- The platform's server starts the core plus the platform's modules.
+- The platform's server starts the core, and the module loader adds the platform's modules.
 - The platform's web app shows the core's screens plus its own.
 
 ## Done when

@@ -116,8 +116,9 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 - An agent can be limited further, such as reading email but not sending it.
 - Other AI apps can use a gateway with an access key.
 - The community can share tools, skills, templates and core plugins. The NetroBots website lists them with download links, and a user installs them on top of their own NetroBots installation. This includes an agent marketplace: people download an agent package and run it in their own installation. Tools are MCP servers in any language.
-- Core plugins add what MCP does not cover: channels, memory types, model providers and device control.
-- Modules are added, switched and deleted in the web app. This covers memory, AI providers, channels and tools. Accounts, safety and the agent runtime are built in and cannot be deleted.
+- Tools are added through MCP. Every other kind of module is a core plugin, including device control later.
+- Every part of NetroBots is a module that is added, replaced and deleted in the web app: accounts, agents, runtime, AI providers, memory, gateways and tools, channels, automation and safety. Only a small base is fixed: the module loader, the database, and the frame of the web app with the Modules screen and a recovery page.
+- If NetroBots cannot run without a module, its replacement must be added and working before the old one can be deleted. Replacing accounts or safety shows a stronger warning. If a replacement fails to start, NetroBots goes back to the one before.
 - Every shared item is scanned, and shows its author and what it can access, before it is installed.
 - NetroBots can write new skills from what it learns, and shows each one before using it.
 
@@ -177,7 +178,7 @@ The work is split between two repos. `netrobot` is the open source MVP for one p
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, modules screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
+| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, module loader and modules screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
 | 2. Everyday extras | Undecided | Telegram, web search, skills, task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
@@ -203,10 +204,11 @@ netrobot/
 │   └── cli/             # install, update, backup, rollback
 ├── packages/
 │   ├── contracts/       # shared types and module interfaces
+│   ├── loader/          # adds, replaces and starts modules
 │   ├── database/        # SQLite, migrations
 │   ├── plugin-sdk/      # what plugin authors build on
 │   └── ui/              # shared screen components
-├── modules/
+├── modules/             # the modules NetroBots comes with, all replaceable
 │   ├── accounts/        # one local user, sign-in
 │   ├── agents/          # agents from templates
 │   ├── runtime/         # conversations, running agents
@@ -215,7 +217,7 @@ netrobot/
 │   ├── gateways/        # MCP tools, permissions
 │   ├── automation/      # schedules
 │   └── safety/          # approvals, secrets, activity log
-├── plugins/             # modules that can be added and deleted
+├── plugins/             # extra modules, such as tools and channels
 │   ├── gmail/
 │   └── memory-simple/   # second memory module
 ├── templates/           # starter agents
