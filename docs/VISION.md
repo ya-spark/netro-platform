@@ -1,6 +1,6 @@
 # Vision
 
-NetroBots is a platform where people and AI agents work side by side to get real work done.
+NetroBot is a platform where people and AI agents work side by side to get real work done.
 
 ## Who it is for
 
@@ -10,7 +10,7 @@ NetroBots is a platform where people and AI agents work side by side to get real
 
 ## How it feels to use
 
-You open NetroBots and chat with Netro, your main assistant. You ask for help with your email, and it sets up an agent for it, passes on the work and brings back the result. You can watch each step, or talk to any agent yourself. Drafted replies wait for your yes before they are sent. The [draft experience](EXPERIENCE.md) walks through it.
+You open NetroBot and chat with Netro, your main assistant. You ask for help with your email, and it sets up an agent for it, passes on the work and brings back the result. You can watch each step, or talk to any agent yourself. Drafted replies wait for your yes before they are sent. The [draft experience](EXPERIENCE.md) walks through it.
 
 As you trust it with more, you add agents to a project and give them a goal. They split up the work, hand tasks to each other, and ask a person when something is sensitive or unclear.
 

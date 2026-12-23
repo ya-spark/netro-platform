@@ -9,7 +9,7 @@ You can chat with Netro and your other agents from your phone.
 ## What it does
 
 - Messages, files, and buttons to allow or deny once. Rules are saved only in the web app.
-- It comes with NetroBots, and is off until you add it.
+- It comes with NetroBot, and is off until you add it.
 - Built on one channel interface, which Slack and Discord use later.
 - A chat starts with Netro once it is built. Each chat goes to one agent at a time, and can be switched to another.
 - New senders are blocked until approved. Only your own Telegram account, linked in the web app, can answer approvals.

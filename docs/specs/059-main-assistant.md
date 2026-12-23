@@ -1,6 +1,6 @@
 # 059. Netro, the main assistant
 
-Netro is the one assistant you chat with, and it can run NetroBots for you.
+Netro is the one assistant you chat with, and it can run NetroBot for you.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
@@ -8,6 +8,7 @@ Netro is the one assistant you chat with, and it can run NetroBots for you.
 
 ## What it does
 
+- It offers the [starter agents](065-starter-and-community-agents.md) when one fits what you ask for.
 - Setup creates Netro, and chat opens on it. You can rename it. Your other agents are beside it, and you can still talk to them directly.
 - It says hello after setup, and asks what you would like help with first.
 - When an agent finishes scheduled work, Netro tells you in the same chat what was done and what needs you.
@@ -15,7 +16,7 @@ Netro is the one assistant you chat with, and it can run NetroBots for you.
 - It manages agents, plugins, schedules and permissions. Anything it can do can also be done on a screen.
 - It passes a simple task to the right agent, and brings back the result. If no agent fits, it offers to create one.
 - An agent it passes work to keeps its own permissions, and cannot pass the work on again.
-- At first it can only manage NetroBots, and has no access to email or other accounts. That keeps the agent that reads outside messages apart from the one that can change settings.
+- At first it can only manage NetroBot, and has no access to email or other accounts. That keeps the agent that reads outside messages apart from the one that can change settings.
 
 ## What it can do alone
 
@@ -28,13 +29,13 @@ Netro is the one assistant you chat with, and it can run NetroBots for you.
 | | | Add or change a skill |
 | | | Resume after Pause everything |
 
-A click is a button in the web app, pressed by the signed-in owner, that shows exactly what will change. Creating an agent that needs a gateway shows both on one card, for one click. Typing "yes" in chat does not count, and no rule can replace it. The [core](../design/CORE.md#changes-to-netrobots-itself) enforces this, so a harmful email or web page cannot change your settings through the assistant.
+A click is a button in the web app, pressed by the signed-in owner, that shows exactly what will change. Creating an agent that needs a gateway shows both on one card, for one click. Typing "yes" in chat does not count, and no rule can replace it. The [core](../design/CORE.md#changes-to-netrobot-itself) enforces this, so a harmful email or web page cannot change your settings through the assistant.
 
 ## How it differs from the platform's agents
 
 | Agent | Job | Where |
 | --- | --- | --- |
-| Netro | Talks with you, manages NetroBots, and passes on one simple task at a time | MVP |
+| Netro | Talks with you, manages NetroBot, and passes on one simple task at a time | MVP |
 | Orchestrator | Plans one project's work and hands it out among its members | Platform, [036](036-ways-of-working.md) |
 | Supervisor | Watches health, spending and loops, and does no work itself | Platform, [039](039-supervisor-and-health-scores.md) |
 
@@ -49,4 +50,4 @@ On the platform, you can ask Netro to start a project. The project's own orchest
 - [ ] A test email that tells an agent to add a plugin or loosen a permission changes nothing.
 - [ ] A task it passes on cannot do anything the receiving agent could not do itself.
 - [ ] The activity log shows which changes it made, and who confirmed them.
-- [ ] If it is deleted, NetroBots still works from its screens, and it can be created again.
+- [ ] If it is deleted, NetroBot still works from its screens, and it can be created again.

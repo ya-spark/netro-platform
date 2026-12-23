@@ -22,9 +22,10 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [057 Core services](docs/specs/057-core-services.md) | netrobot | 002, 003, 055 | Queued |
 | [058 Replace and recover](docs/specs/058-replace-and-recover.md) | netrobot | 057 | Queued |
 | [004 AI model](docs/specs/004-ai-model.md) | netrobot | 057 | Queued |
-| [005 Agent runtime, on Strands](docs/specs/005-agent-runtime.md) | netrobot | 004 | Queued |
+| [005 Agent runtime, on LangGraph](docs/specs/005-agent-runtime.md) | netrobot | 004 | Queued |
 | [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005 | Queued |
 | [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | Queued |
+| [064 AI costs and monthly cap](docs/specs/064-ai-costs-and-monthly-cap.md) | netrobot | 005, 007 | Queued |
 | [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007, 058 | Queued |
 | [009 Memory](docs/specs/009-memory.md) | netrobot | 006, 007 | Queued |
 | [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006, 007 | Queued |
@@ -33,12 +34,15 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | Queued |
 | [018 Skills](docs/specs/018-skills.md) | netrobot | 006, 007 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
-| [062 LangGraph runtime](docs/specs/062-langgraph-runtime.md) | netrobot | 005, 011, 058 | Queued |
+| [065 Starter and community agents](docs/specs/065-starter-and-community-agents.md) | netrobot | 011, 012, 013, 017, 018 | Queued |
+| [062 Strands runtime](docs/specs/062-strands-runtime.md) | netrobot | 005, 011, 058 | Queued |
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |
 | [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | Queued |
 | [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 016, 054 | Queued |
 | [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | Queued |
+| [066 Security and community files](docs/specs/066-security-and-community-files.md) | netrobot | 001 | Queued |
+| [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | Queued |
 
 ## 2. Everyday extras
 
@@ -73,7 +77,7 @@ Agents and workflows run while the user is away.
 
 ## 5. Channels and API
 
-Users talk to NetroBots from anywhere.
+Users talk to NetroBot from anywhere.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
@@ -113,7 +117,7 @@ Users get help with coding, research and job applications.
 
 ## 8. Community and hosting
 
-NetroBots can be hosted for many people, and plugins shared.
+NetroBot can be hosted for many people, and plugins shared.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
@@ -121,7 +125,7 @@ NetroBots can be hosted for many people, and plugins shared.
 | [049 People in teams and projects](docs/specs/049-people-in-teams-and-projects.md) | netro-platform | 035, 038, 048 | Queued |
 | [050 Social sign-in](docs/specs/050-social-sign-in.md) | netro-platform | 025 | Queued |
 | [051 Plugin and agent packages](docs/specs/051-plugin-and-agent-packages.md) | netro-platform | 018, 023, 043, 054 | Queued |
-| [052 Website and agent marketplace](docs/specs/052-website-and-agent-marketplace.md) | netro-platform | 051 | Queued |
+| [052 Agent marketplace](docs/specs/052-agent-marketplace.md) | netro-platform | 051, 067 | Queued |
 | [053 Health checks and scheduled backups](docs/specs/053-health-checks-and-scheduled-backups.md) | netro-platform | 024, 015 | Queued |
 
 ## Later
@@ -131,6 +135,6 @@ NetroBots can be hosted for many people, and plugins shared.
 | [063 NetroFlow runtime](docs/specs/063-netroflow-runtime.md) | netroflow | 005, 062 | Queued |
 | [060 NetroFlow package and licence](docs/specs/060-netroflow-package.md) | netroflow | 063 | Queued |
 
-061, a basic open runtime, was dropped because Strands and LangGraph are open source.
+061, a basic open runtime, was dropped because LangGraph and Strands are open source.
 
-No specs yet: more runtimes, such as ones that use a ChatGPT or Claude subscription, WhatsApp, voice, meetings with several agents, images and video, phone and desktop apps, and phone and desktop control.
+No specs yet: more runtimes, such as ones that use a ChatGPT or Claude subscription, Outlook, WhatsApp, voice, meetings with several agents, images and video, phone and desktop apps, and phone and desktop control.

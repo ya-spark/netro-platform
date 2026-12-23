@@ -1,0 +1,20 @@
+# 062. Strands runtime
+
+Agents can run on Strands instead of LangGraph.
+
+- **Step:** 1. MVP
+- **Repo:** `netrobot`
+- **Needs:** [005 Agent runtime, on LangGraph](005-agent-runtime.md), [011 Permissions and approvals](011-permissions-and-approvals.md), [058 Replace and recover](058-replace-and-recover.md)
+
+## What it does
+
+- A second runtime plugin, built on the TypeScript version of [Strands Agents](https://strandsagents.com), which is open source.
+- It does everything listed in [005](005-agent-runtime.md), under the same rules.
+- You choose the runtime on the Plugins screen, and all agents use it. Choosing one for each agent may come later.
+
+## Done when
+
+- [ ] It passes the same runtime test kit as LangGraph, and every check in 005.
+- [ ] Chats carry on after switching from LangGraph to Strands and back.
+- [ ] Before a switch, jobs still waiting are listed, and you choose to finish or cancel them.
+- [ ] An interrupted tool call that is started again does not act twice.

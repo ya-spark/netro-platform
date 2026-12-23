@@ -12,6 +12,7 @@ Costs never surprise the user.
 - Limits apply at each of those levels, with a daily limit for projects.
 - A job pauses and asks before going over.
 - A second AI key can be given to one agent for separate billing.
+- It builds on the monthly cap and cost for each agent in [064](064-ai-costs-and-monthly-cap.md).
 
 ## Done when
 

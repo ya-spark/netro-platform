@@ -1,6 +1,6 @@
 # 014. One-line install
 
-Anyone can install NetroBots.
+Anyone can install NetroBot.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
@@ -11,15 +11,19 @@ Anyone can install NetroBots.
 - One command, or a Docker image. Nothing needs Python, because both runtimes are written in TypeScript.
 - The program and the user's [data folder](../PLAN.md#where-user-data-lives) are kept apart. With Docker, the data folder is on the computer, not inside the container.
 - The guided setup opens on first run.
-- To move to a new computer, install NetroBots there and restore a backup.
+- Agents work only while the computer is on and awake, and setup says so. For agents that never stop, install NetroBot on a small home server or a cloud machine, with the same command or Docker. A guide covers both. On a cloud machine, the web app stays closed to the internet, and you reach it through a private connection such as SSH.
+- NetroBot collects no usage data, not even as an option. It has no server of its own, and contacts only the services you connect and GitHub for updates.
+- To move to a new computer, install NetroBot there and restore a backup.
 - In Settings, the owner can let other devices on the home network open the web app, such as a phone. It is off at first.
 
 ## Done when
 
 - [ ] Installation works on clean Windows, Mac and Linux computers.
-- [ ] Removing NetroBots keeps the data folder unless the user asks to delete it.
+- [ ] Removing NetroBot keeps the data folder unless the user asks to delete it.
 - [ ] By default it can be reached only from the same computer.
 - [ ] With the setting on, a phone on the same network can sign in. The recovery page stays closed to it.
+- [ ] A test of a new installation shows no connection to anything except the services you connect and GitHub.
+- [ ] Following the guide, NetroBot runs on a cloud machine and cannot be reached from the internet.
 
 ## To decide
 

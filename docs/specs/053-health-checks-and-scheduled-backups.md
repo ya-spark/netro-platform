@@ -1,6 +1,6 @@
 # 053. Health checks and scheduled backups
 
-Whoever hosts NetroBots knows it is running and can recover it.
+Whoever hosts NetroBot knows it is running and can recover it.
 
 - **Step:** 8. Community and hosting
 - **Repo:** `netro-platform`

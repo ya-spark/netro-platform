@@ -10,6 +10,7 @@ Updating never loses data.
 
 - Stable and beta channels.
 - Nothing updates without your consent.
+- It checks GitHub for new versions, and sends nothing about you or your use. You can turn the check off.
 - A backup of the whole [data folder](../PLAN.md#where-user-data-lives), apart from older backups and logs, is made before every update. One click goes back.
 - Data is converted automatically, and converted back on rollback.
 

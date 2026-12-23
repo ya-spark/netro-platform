@@ -10,6 +10,7 @@ Only the owner gets in, and reaches a working assistant quickly.
 
 - One owner account. Its default password must be changed at first sign-in.
 - Setup requires only a new password, and an AI key or a local model.
+- If you forget your password, run `netrobot reset-password` on the computer that runs NetroBot. You set a new one, all other sessions are signed out, and nothing is lost. It cannot be done from the web app or another device.
 - Setup shows a recovery code once, for the recovery page.
 - Chat is the first screen once setup is done.
 
@@ -18,3 +19,4 @@ Only the owner gets in, and reaches a working assistant quickly.
 - [ ] Nothing else works until the default password is changed.
 - [ ] Repeated wrong passwords are slowed down.
 - [ ] A new owner gets a first reply after completing only the two required steps.
+- [ ] After a password reset, every chat, memory and connected account still works, and the Activity screen shows the reset.

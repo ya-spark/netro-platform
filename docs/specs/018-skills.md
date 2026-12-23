@@ -14,7 +14,7 @@ Agents can learn how to do a job.
 - A skill gives an agent no extra permissions. Netro can suggest one, but adding or changing a skill needs your click.
 - To add one from the community, on the Skills screen:
   1. Choose a file, a ZIP or a link.
-  2. See who wrote it, and read its full text and list of files. Hidden characters are shown, and anything it needs that NetroBots cannot provide is pointed out.
+  2. See who wrote it, and read its full text and list of files. Hidden characters are shown, and anything it needs that NetroBot cannot provide is pointed out.
   3. Pick which agents get it. None is picked for you.
 - Your copy stays as you read it. A newer version is added only after you see what changed.
 - Scripts inside a skill never run in the MVP, because running commands is a later item, [022](022-files-and-commands.md). Text-only skills work in full.
@@ -32,4 +32,4 @@ Agents can learn how to do a job.
 
 ## Not in this item
 
-A catalogue to search for skills is in [052](052-website-and-agent-marketplace.md), and scanning is in [051](051-plugin-and-agent-packages.md).
+A catalogue to search for skills is in [052](052-agent-marketplace.md), and scanning is in [051](051-plugin-and-agent-packages.md).
