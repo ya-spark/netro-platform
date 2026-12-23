@@ -50,6 +50,7 @@ Google's [terms for AI tools](https://workspace.google.com/terms/ai-tools/), las
 ## Done when
 
 - [ ] "Sort my inbox and draft replies" works from start to finish on a test account.
+- [ ] Before every release, a test with a real AI model sorts two sample emails correctly.
 - [ ] A test email with hidden instructions triggers no action.
 - [ ] Someone who has never seen Google's console connects Gmail without help.
 - [ ] Disconnecting removes the stored sign-in and everything saved from Gmail, in chats, memory and files.

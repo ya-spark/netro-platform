@@ -1,6 +1,6 @@
-# 014. One-line install
+# 014. Easy install
 
-Anyone can install NetroBot.
+Anyone can install NetroBot, without knowing how computers work.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
@@ -8,7 +8,8 @@ Anyone can install NetroBot.
 
 ## What it does
 
-- One command, or a Docker image. Nothing needs Python, because both runtimes are written in TypeScript.
+- For most people, a normal installer for Windows and Mac: download it from the [GitHub Pages site](067-github-pages-site.md), open it, and NetroBot starts in the browser. It adds an icon to open it again.
+- For people who prefer it, one command, or a Docker image. Nothing needs Python, because both runtimes are written in TypeScript.
 - The program and the user's [data folder](../PLAN.md#where-user-data-lives) are kept apart. With Docker, the data folder is on the computer, not inside the container.
 - The guided setup opens on first run.
 - Agents work only while the computer is on and awake, and setup says so. For agents that never stop, install NetroBot on a small home server or a cloud machine, with the same command or Docker. A guide covers both. On a cloud machine, the web app stays closed to the internet, and you reach it through a private connection such as SSH.
@@ -18,6 +19,8 @@ Anyone can install NetroBot.
 
 ## Done when
 
+- [ ] Someone who has never used a command line installs it and gets a first reply without help.
+- [ ] Nothing has to be installed first, such as Node.js.
 - [ ] Installation works on clean Windows, Mac and Linux computers.
 - [ ] Removing NetroBot keeps the data folder unless the user asks to delete it.
 - [ ] By default it can be reached only from the same computer.
@@ -27,4 +30,5 @@ Anyone can install NetroBot.
 
 ## To decide
 
+- Whether to pay for the signing certificates that stop Windows and Mac from warning people about the installer. Check the current cost when this item starts.
 - How the connection from another device is encrypted.

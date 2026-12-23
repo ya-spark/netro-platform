@@ -14,6 +14,7 @@ One place to talk to agents and manage them.
 - Light and dark mode, following the computer's setting. A simple logo to begin with, which can change later.
 - English only at first. All wording is kept in one place, so it can be translated later.
 - Browser notifications for approvals that are waiting and scheduled work that is done, while NetroBot is open in the browser. They are off until you turn them on, and show no private details. [Telegram](016-telegram.md) covers the rest.
+- Chats stay until you delete them. A setting can clear those older than an age you choose. It is off at first. Deleting a chat does not delete memories, which have their own screen.
 - Chat shows each step an agent takes and the tools it calls.
 - The left pane is the way to every screen, laid out as in the [draft experience](../EXPERIENCE.md#finding-your-way-around):
   - Top: New chat, Netro, then each agent. Clicking one opens its chat, with past chats inside. Each has its avatar, and the one that is speaking lights up.

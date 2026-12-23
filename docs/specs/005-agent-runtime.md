@@ -16,6 +16,9 @@ This is the first runtime plugin, and the default. It is built on the TypeScript
 - Replies stream live.
 - A running job can be redirected, paused or stopped. It also stops to ask after a set number of steps.
 - An agent that is unsure asks instead of guessing.
+- Up to three jobs run at once, across all agents. You can change the number in Settings. Others wait in line and show that they are waiting, and your own chats go before scheduled work. A job waiting for your approval does not use a place.
+- **In a chat, a failure shows an error straight away**, such as when the AI provider or the internet is down. It says what went wrong in plain words, keeps what was already done, and offers **Try again**. [Scheduled work](013-schedules.md) retries by itself.
+- An action that may already have happened, such as an email that was being sent when the connection dropped, is never repeated by itself. The agent says it is not sure and asks you.
 - Long chats are summarised, and old chats can be searched.
 
 **What stays outside the framework**, so that nothing gets around your control and runtimes can be swapped:
@@ -42,6 +45,9 @@ If one of these cannot be done, ask Yaseen before changing the default.
 ## Done when
 
 - [ ] A conversation continues after a restart.
+- [ ] With the AI provider cut off, a chat shows a clear error, and Try again works once it is back.
+- [ ] A connection lost while sending never causes a second send.
+- [ ] With five jobs started at once, three run and two wait, and all five finish.
 - [ ] A job waiting for approval survives a restart, and carries on days later without repeating anything it had already done.
 - [ ] With three tools asked for at once, one allowed and two waiting, each runs exactly once.
 - [ ] Two messages sent quickly to one chat, from the web and from code acting as a channel, are answered one after the other, in order.

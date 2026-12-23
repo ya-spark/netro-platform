@@ -39,7 +39,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |
 | [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | Queued |
 | [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 016, 054 | Queued |
-| [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
+| [014 Easy install](docs/specs/014-easy-install.md) | netrobot | 008 | Queued |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | Queued |
 | [066 Security and community files](docs/specs/066-security-and-community-files.md) | netrobot | 001 | Queued |
 | [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | Queued |
@@ -137,4 +137,4 @@ NetroBot can be hosted for many people, and plugins shared.
 
 061, a basic open runtime, was dropped because LangGraph and Strands are open source.
 
-No specs yet: more runtimes, such as ones that use a ChatGPT or Claude subscription, Outlook, WhatsApp, voice, meetings with several agents, images and video, phone and desktop apps, and phone and desktop control.
+No specs yet: importing memories from OpenClaw soon after launch, more runtimes, such as ones that use a ChatGPT or Claude subscription, Outlook, WhatsApp, voice, meetings with several agents, images and video, phone and desktop apps, and phone and desktop control.

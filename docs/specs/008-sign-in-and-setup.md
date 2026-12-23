@@ -9,6 +9,7 @@ Only the owner gets in, and reaches a working assistant quickly.
 ## What it does
 
 - One owner account. Its default password must be changed at first sign-in.
+- Setup is for anyone, not only people who work with computers. It explains what an AI key is, links to the page where each provider gives one, and checks that it works.
 - Setup requires only a new password, and an AI key or a local model.
 - If you forget your password, run `netrobot reset-password` on the computer that runs NetroBot. You set a new one, all other sessions are signed out, and nothing is lost. It cannot be done from the web app or another device.
 - Setup shows a recovery code once, for the recovery page.

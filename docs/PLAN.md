@@ -53,8 +53,9 @@ NetroBot is written in TypeScript throughout, which can be revisited. It starts 
 - NetroBot itself is free, and people pay the AI provider they choose. The MVP shows what each agent costs, with a cap for the month.
 - It collects no usage data, not even as an option.
 - Agents work while the computer is on. A home server or a cloud machine keeps them going all the time.
-- NetroBot installs with one command or a Docker image, and a guided setup opens the first time it runs.
+- NetroBot is for any user, not only developers. It installs with a normal installer, one command or a Docker image, and a guided setup opens the first time it runs.
 - There are two update channels, stable and beta. NetroBot says when an update is ready, and nothing updates without the admin’s consent.
+- Scheduled backups are the user's choice, and off at first.
 - It makes a backup before every update, and one click goes back to the previous version. When a new version stores data differently, the update converts the existing data automatically and keeps it intact. Going back undoes the conversion. Every plugin and agent package states which NetroBot versions it works with, and NetroBot warns the admin before an update that would break one.
 
 ### 2. Agents, teams and projects
@@ -161,7 +162,9 @@ NetroBot is written in TypeScript throughout, which can be revisited. It starts 
 - The runtime is a plugin built on an agent framework. The MVP has two, LangGraph as the default and Strands, and the user picks one for all agents. Both are open source and need no Python. A runtime is separate from workflows.
 - Whatever the runtime, tools, permissions, memory, AI models, chats and the activity log stay with NetroBot.
 - NetroFlow, NetroBot’s own runtime, is kept for later. It will be proprietary and free to use, but nobody may sell or change it. Its source goes in the private `netroflow` repo, which is empty for now. None of it goes into `netrobot`, which never needs it.
-- Each chat handles one message at a time, so an agent's actions in it cannot collide.
+- Each chat handles one message at a time, so an agent's actions in it cannot collide. Up to three jobs run at once, which the user can change.
+- When the AI provider or the internet fails, a chat shows an error straight away. A scheduled job tries again a few times, then tells the user.
+- Chats and activity stay until the user deletes them, or turns on clearing of old ones.
 - Each agent has one main conversation that continues across channels, plus separate chats when wanted. Memory is shared between them.
 - An agent can use helper agents for big jobs. Helpers get only the tools and memory that agent already has.
 - Each job has a spending limit, and pauses to ask before going over it. A running job can be redirected or stopped. When an agent is unsure, it says so and asks instead of guessing.
@@ -194,14 +197,14 @@ The work is split between three repos. `netrobot` is the open source MVP for one
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, starter and community agents, Claude, OpenAI, Gemini and Ollama models, AI costs with a monthly cap, two runtimes (LangGraph and Strands), memory, main assistant, gateways, permissions and approvals, Gmail, web search, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback, GitHub Pages site | Ask one assistant to get their inbox sorted and replies drafted |
+| 1. MVP | netrobot | Sign-in and setup, web chat, starter and community agents, Claude, OpenAI, Gemini and Ollama models, AI costs with a monthly cap, two runtimes (LangGraph and Strands), memory, main assistant, gateways, permissions and approvals, Gmail, web search, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, easy install, safe updates with backup and rollback, scheduled backups, GitHub Pages site | Ask one assistant to get their inbox sorted and replies drafted |
 | 2. Everyday extras | Undecided | Task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netro-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netro-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
 | 5. Channels and API | netro-platform | Slack, Discord, access for other apps | Talk to it from anywhere |
 | 6. Teams and projects | netro-platform | Teams, projects, goals, orchestrator, supervisor, health scores, human partners, hand-offs, handover notes, forking, artifacts, helper agents, task board, usage tracking, spending limits | Run marketing, sales and developer agents together |
 | 7. Doing more | netro-platform | Sandboxes, browser control, replay, simulation mode, more models with backup | Use it for coding, research and job applications |
-| 8. Community and hosting | netro-platform | Packages with plugins, agent marketplace, other people joining teams and projects, groups and sharing, Firebase, health checks, scheduled backups | Host it for many people and share plugins |
+| 8. Community and hosting | netro-platform | Packages with plugins, agent marketplace, other people joining teams and projects, groups and sharing, Firebase, health checks, backups of every workspace | Host it for many people and share plugins |
 
 WhatsApp comes next. Voice, meetings where the user and several agents talk together, images and video, phone and desktop apps, and phone and desktop control come later.
 
@@ -218,7 +221,7 @@ TypeScript throughout, on Node.js. Tool plugins are MCP servers, so they can be 
 | Tests and checks | Vitest, ESLint, Prettier, GitHub Actions | In the skeleton |
 | Database | SQLite, or PostgreSQL when hosted for many users | Decided |
 | Tools | MCP | Decided |
-| Install | One command or Docker | Decided |
+| Install | One command or Docker, plus an installer for Windows and Mac | Decided. The installer is recommended |
 | Node.js version | 24 or newer. The skeleton still allows 22, which loses support in April 2027 | Recommended |
 | SQLite access | Node's built-in SQLite, with Kysely for queries. It is a release candidate in Node 24 and 26, so test it in 002 first. better-sqlite3 is the fallback | Recommended |
 | Agent runtime | LangGraph 1.x as the default, and Strands Agents 1.x | Decided |
@@ -359,7 +362,8 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 - [ ] Before NetroFlow is published, which is not part of the MVP, a lawyer checks the [draft NetroFlow EULA](legal/NETROFLOW-EULA-DRAFT.md), and Yaseen answers the questions at its end.
 - [ ] Before launch, ask Google or a lawyer how long chats that quote an email may be kept, under [Google's rules for AI tools](specs/012-gmail.md#googles-rules-for-ai-agents).
 - [ ] Before a wide launch, someone outside the project [checks the security](specs/066-security-and-community-files.md).
-- [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP.
+- [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP. Yaseen will plan this later.
+- [ ] The platform's public name. Suggested: Netro Platform. Yaseen will plan this later.
 
 ## OpenClaw checklist
 

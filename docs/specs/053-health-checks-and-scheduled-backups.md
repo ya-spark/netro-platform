@@ -9,7 +9,7 @@ Whoever hosts NetroBot knows it is running and can recover it.
 ## What it does
 
 - A health page covers the server, database, channels and models.
-- Backups run on a schedule, and old ones are removed.
+- Backups cover every workspace, building on the scheduled backups in [015](015-safe-updates.md), and old ones are removed.
 - The admin is told when something fails.
 
 ## Done when

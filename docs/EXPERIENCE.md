@@ -4,7 +4,7 @@ This is a draft of the experience the MVP should give one person. Most people on
 
 ## The first few minutes
 
-You install NetroBot with one command, change the default password, and add an AI key or a local model. Netro says hello and asks:
+You download NetroBot, open it, change the default password, and add an AI key or a local model, with help on where to get one. Netro says hello and asks:
 
 > What would you like help with first?
 
