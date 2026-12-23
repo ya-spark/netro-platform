@@ -3,6 +3,7 @@
 The work for both repos, in order. Take the first queued item whose needs are done. Each item links to its spec, which holds the details.
 
 - **Repo** says where the code goes: `netrobot` is the public MVP, and `netrobots-platform` is this repo.
+- **Numbers** never change, so a new item gets the next free number. The order in the tables is the order of work.
 - **Status** is one of: Queued, In progress, In review, Done.
 
 ## 1. MVP
@@ -24,6 +25,7 @@ One person has a working assistant on their own computer that sorts their inbox 
 | [011 Approvals](docs/specs/011-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
+| [054 Modules screen](docs/specs/054-modules-screen.md) | netrobot | 004, 007, 009, 010 | Queued |
 | [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014 | Queued |
 
@@ -33,7 +35,7 @@ Each of these is still to be placed: in the MVP, or in the platform.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [016 Telegram](docs/specs/016-telegram.md) | Undecided | 007, 011 | Queued |
+| [016 Telegram](docs/specs/016-telegram.md) | Undecided | 007, 011, 054 | Queued |
 | [017 Web search](docs/specs/017-web-search.md) | Undecided | 010 | Queued |
 | [018 Skills](docs/specs/018-skills.md) | Undecided | 006 | Queued |
 | [019 Agent task list](docs/specs/019-agent-task-list.md) | Undecided | 006 | Queued |
@@ -110,7 +112,7 @@ NetroBots can be hosted for many people, and plugins shared.
 | [048 Groups and sharing](docs/specs/048-groups-and-sharing.md) | netrobots-platform | 025 | Queued |
 | [049 People in teams and projects](docs/specs/049-people-in-teams-and-projects.md) | netrobots-platform | 035, 038, 048 | Queued |
 | [050 Social sign-in](docs/specs/050-social-sign-in.md) | netrobots-platform | 025 | Queued |
-| [051 Plugin and agent packages](docs/specs/051-plugin-and-agent-packages.md) | netrobots-platform | 018, 023 | Queued |
+| [051 Plugin and agent packages](docs/specs/051-plugin-and-agent-packages.md) | netrobots-platform | 018, 023, 054 | Queued |
 | [052 Website and agent marketplace](docs/specs/052-website-and-agent-marketplace.md) | netrobots-platform | 051 | Queued |
 | [053 Health checks and scheduled backups](docs/specs/053-health-checks-and-scheduled-backups.md) | netrobots-platform | 024, 015 | Queued |
 

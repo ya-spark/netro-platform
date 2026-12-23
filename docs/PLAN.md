@@ -117,12 +117,13 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 - Other AI apps can use a gateway with an access key.
 - The community can share tools, skills, templates and core plugins. The NetroBots website lists them with download links, and a user installs them on top of their own NetroBots installation. This includes an agent marketplace: people download an agent package and run it in their own installation. Tools are MCP servers in any language.
 - Core plugins add what MCP does not cover: channels, memory types, model providers and device control.
+- Modules are added, switched and deleted in the web app. This covers memory, AI providers, channels and tools. Accounts, safety and the agent runtime are built in and cannot be deleted.
 - Every shared item is scanned, and shows its author and what it can access, before it is installed.
 - NetroBots can write new skills from what it learns, and shows each one before using it.
 
 ### 4. Memory
 
-- Memory has four layers: about you, per agent, per team for best practices, and per project for facts about that work. Only general lessons move from a project to a team, not the project’s own details. The storage behind it can be swapped.
+- Memory has four layers: about you, per agent, per team for best practices, and per project for facts about that work. Only general lessons move from a project to a team, not the project’s own details. Memory is a module that can be swapped, and memories can be exported and imported to move with it.
 - What an agent learns about a person stays private to that person unless they share it. A group chat uses only shared memory.
 - NetroBots saves useful things automatically, and asks first for sensitive details such as health or money.
 - When someone corrects an agent, it remembers the correction and follows it next time. Each memory records where it came from. People can see, edit and delete anything saved.
@@ -140,7 +141,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 7. Web app
 
-- The first version has six screens: chat, agents with their teams and projects, tools and community, memory, workflows, automations and approvals, and settings.
+- The first version has seven screens: chat, agents with their teams and projects, tools and community, modules, memory, workflows, automations and approvals, and settings.
 - A sidebar holds the workspace switcher and the screens, and folds into a menu on a phone. Chat opens on cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. A starter agent is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
 
 ### 8. Agent runtime and sessions
@@ -176,7 +177,7 @@ The work is split between two repos. `netrobot` is the open source MVP for one p
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
+| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, modules screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
 | 2. Everyday extras | Undecided | Telegram, web search, skills, task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
@@ -214,8 +215,9 @@ netrobot/
 │   ├── gateways/        # MCP tools, permissions
 │   ├── automation/      # schedules
 │   └── safety/          # approvals, secrets, activity log
-├── plugins/
-│   └── gmail/
+├── plugins/             # modules that can be added and deleted
+│   ├── gmail/
+│   └── memory-simple/   # second memory module
 ├── templates/           # starter agents
 ├── docs/                # user guides only
 └── tests/
