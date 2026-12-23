@@ -17,7 +17,16 @@ An agent remembers what matters.
 
 ## Done when
 
-- [ ] Something learned in one chat is used in another.
-- [ ] You can see, edit and delete every memory, and a deleted one is not used again.
-- [ ] Both memory plugins pass the same tests.
-- [ ] Memories exported from one plugin and imported into the other keep their text, source and corrections.
+- [x] Something learned in one chat is used in another.
+- [x] You can see, edit and delete every memory, and a deleted one is not used again.
+- [x] Both memory plugins pass the same tests.
+- [x] Memories exported from one plugin and imported into the other keep their text, source and corrections.
+
+## Decided while building
+
+- Built and merged ([netrobot PR 10](https://github.com/ya-spark/netrobot/pull/10)).
+- Saving by itself costs one extra AI request per message, and can be turned off.
+- Only the user's own messages are read for this, so nothing from tools or Gmail is saved by itself.
+- Sensitive memories wait on the Memory screen for a yes. The AI model judges what is sensitive.
+- The small test model often answers in the wrong form, and then nothing is saved.
+- Still to do with [012](012-gmail.md): delete what came from Gmail on disconnect.
