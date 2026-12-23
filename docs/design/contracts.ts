@@ -1,0 +1,397 @@
+/**
+ * Draft of the interfaces every NetroBots plugin builds on.
+ * It explains the design in CORE.md, and moves to netrobot/packages/contracts
+ * when spec 056 is built.
+ *
+ * Rules that hold for every interface here:
+ * - Every call is asynchronous, and passes only plain data that can be sent
+ *   between processes. A plugin cannot tell which process it runs in.
+ * - Every call carries a Scope made by the core. A plugin can pass it on, but
+ *   cannot create one or widen it.
+ * - Optional features are named in `features()`, so callers check first.
+ */
+
+// ---------------------------------------------------------------- basics
+
+export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
+export type Id = string;
+/** ISO 8601, in UTC. */
+export type Time = string;
+
+export interface Page<T> {
+  items: T[];
+  next?: string;
+}
+
+/** Who a call is for. The core issues it and checks it on every call. */
+export interface Scope {
+  readonly token: string;
+  readonly workspaceId: Id;
+  readonly userId?: Id;
+  readonly agentId?: Id;
+  readonly jobId?: Id;
+}
+
+export type ErrorCode =
+  | "not_found"
+  | "invalid"
+  | "not_allowed"
+  | "needs_approval"
+  | "unavailable"
+  | "timeout"
+  | "failed";
+
+/** The only error shape that crosses between plugins. */
+export interface PluginError {
+  code: ErrorCode;
+  /** Safe to show to a user. Never holds a secret. */
+  message: string;
+  retry: boolean;
+  /** With "needs_approval". Make the same call again once it is answered yes. */
+  approvalId?: Id;
+}
+
+// -------------------------------------------------------------- manifest
+
+export type PluginType =
+  | "accounts"
+  | "agents"
+  | "runtime"
+  | "models"
+  | "memory"
+  | "gateways"
+  | "tools"
+  | "channels"
+  | "automation"
+  | "safety";
+
+/** netrobots.plugin.json. The core reads it without running any plugin code. */
+export interface Manifest {
+  /** Such as "memory-simple". Never changes. */
+  id: string;
+  type: PluginType;
+  name: string;
+  description: string;
+  author: { name: string; url?: string };
+  version: string;
+  /** NetroBots versions it works with, such as ">=1.2 <3". */
+  netrobots: string;
+  /** Major version of its type's interface, such as 1. */
+  interface: number;
+  /** The file to start. A tool plugin gives an MCP server instead. */
+  entry: string | { mcp: { command: string; args?: string[] } | { url: string } };
+  permissions: Permissions;
+  /** JSON Schema. The core draws the settings form from it. */
+  settings?: Json;
+  /** Goes up by one each time the plugin stores its data differently. */
+  dataVersion: number;
+}
+
+/** All refused unless listed here and accepted by the owner. */
+export interface Permissions {
+  /** Other plugin types it may call. */
+  use?: PluginType[];
+  /** Events it may receive. */
+  events?: (keyof Events)[];
+  /** Hosts it may reach, such as "gmail.googleapis.com". */
+  network?: string[];
+  /** Folders outside its own that it may read or change. */
+  files?: { path: string; write: boolean }[];
+  /** Programs it may run. */
+  commands?: string[];
+}
+
+// ------------------------------------------- what the core gives a plugin
+
+export interface Core {
+  readonly pluginId: string;
+  settings(scope: Scope): Promise<Json>;
+  /** One of this plugin's own secret settings. */
+  secret(scope: Scope, name: string): Promise<string>;
+  readonly store: Store;
+  /** The plugin's own private folder. */
+  readonly folder: string;
+  /** The active plugin of a type. Refused unless listed in `permissions.use`. */
+  use<T extends PluginType>(type: T, pluginId?: string): Promise<Interfaces[T]>;
+  readonly events: EventBus;
+  /**
+   * Asks the safety plugin, then runs the action or refuses it. The core already
+   * does this around `Tools.call`, `Gateways.call` and `Channel.send`. A plugin
+   * uses it for any other action with an effect outside NetroBots.
+   */
+  act<T extends Json>(scope: Scope, action: Action, run: () => Promise<T>): Promise<T>;
+  log(level: "info" | "warn" | "error", message: string, data?: Json): void;
+}
+
+/** Records the plugin owns. The core keeps plugins and workspaces apart. */
+export interface Store {
+  get(scope: Scope, collection: string, id: Id): Promise<Json | undefined>;
+  put(scope: Scope, collection: string, id: Id, value: Json): Promise<void>;
+  delete(scope: Scope, collection: string, id: Id): Promise<void>;
+  find(scope: Scope, collection: string, query: Query): Promise<Page<{ id: Id; value: Json }>>;
+}
+
+export interface Query {
+  where?: { field: string; is: "=" | "<" | ">" | "in"; value: Json }[];
+  /** Full-text search over the collection. */
+  text?: string;
+  sort?: { field: string; descending?: boolean };
+  limit?: number;
+  after?: string;
+}
+
+export type Effect = "read" | "draft" | "change" | "send" | "post" | "spend" | "delete" | "run";
+
+export interface Action {
+  /** Such as "gmail.send". */
+  name: string;
+  effect: Effect;
+  /** One line for the person who approves it. */
+  summary: string;
+  /** Exactly what will happen. Approval covers this content and nothing else. */
+  details: Json;
+}
+
+export interface EventBus {
+  emit<K extends keyof Events>(scope: Scope, name: K, data: Events[K]): Promise<void>;
+  on<K extends keyof Events>(
+    name: K,
+    handler: (scope: Scope, data: Events[K]) => Promise<void>,
+  ): Promise<void>;
+}
+
+/** Things that have happened. An event never asks for anything. */
+export interface Events {
+  "message.received": { channelId: Id; chatId: Id; messageId: Id };
+  "job.started": { jobId: Id; agentId: Id };
+  "job.step": { jobId: Id; step: Step };
+  "job.finished": { jobId: Id; status: JobStatus };
+  "approval.requested": { approvalId: Id };
+  "approval.answered": { approvalId: Id; answer: "yes" | "no" };
+  "memory.saved": { memoryId: Id };
+  "agent.changed": { agentId: Id };
+  "plugin.changed": { pluginId: string; state: PluginState };
+}
+
+// ------------------------------------------- what every plugin provides
+
+export type PluginState = "installed" | "starting" | "active" | "stopping" | "off" | "failed";
+
+/** The entry file exports one of these. */
+export interface Plugin<T extends PluginType = PluginType> {
+  start(core: Core): Promise<Interfaces[T]>;
+  /** Finish or hand back open work. The core stops waiting after a set time. */
+  stop(): Promise<void>;
+  /** One entry for each data version after the first. */
+  migrations?: Migration[];
+}
+
+export interface Migration {
+  to: number;
+  up(store: Store, scope: Scope): Promise<void>;
+  down(store: Store, scope: Scope): Promise<void>;
+}
+
+/** Every type of plugin has these, as well as its own calls. */
+export interface Base {
+  health(): Promise<{ ok: boolean; message?: string }>;
+  /** Optional features this plugin supports. */
+  features(): Promise<string[]>;
+}
+
+/** Types that hold data a replacement must take over. */
+export interface Movable<Item extends Json> {
+  /** In the type's standard format, not the plugin's own. */
+  export(scope: Scope): AsyncIterable<Item>;
+  /** Says what it could not take, before the old plugin is switched off. */
+  import(scope: Scope, items: AsyncIterable<Item>): Promise<{ moved: number; left: LeftBehind[] }>;
+}
+
+export type LeftBehind = { id: Id; reason: string };
+
+export interface Interfaces {
+  accounts: Accounts;
+  agents: Agents;
+  runtime: Runtime;
+  models: Models;
+  memory: Memory;
+  gateways: Gateways;
+  tools: Tools;
+  channels: Channel;
+  automation: Automation;
+  safety: Safety;
+}
+
+// -------------------------------------------------------------- accounts
+
+export type User = { id: Id; name: string; role: "owner" | "admin" | "member" };
+export type Workspace = { id: Id; name: string; ownerId: Id };
+
+export interface Accounts extends Base, Movable<{ kind: "user" | "workspace"; value: Json }> {
+  /** The core turns a successful sign-in into a session. */
+  signIn(details: Json): Promise<{ user: User } | { refused: string; retryAfter?: number }>;
+  /** What the sign-in page asks for. */
+  signInForm(): Promise<Json>;
+  user(id: Id): Promise<User | undefined>;
+  workspaces(userId: Id): Promise<Workspace[]>;
+  can(scope: Scope, what: "use" | "edit" | "manage", target: { type: string; id: Id }): Promise<boolean>;
+}
+
+// ---------------------------------------------------------------- agents
+
+export type Agent = {
+  id: Id;
+  name: string;
+  role: string;
+  avatar?: string;
+  instructions: string;
+  model?: { pluginId: string; model: string };
+  gatewayIds: Id[];
+  /** Limits on top of the gateway's, such as { "gmail.send": "never" }. */
+  limits: { [action: string]: "never" | "ask" };
+};
+export type Template = Omit<Agent, "id"> & { templateId: string };
+
+export interface Agents extends Base, Movable<Agent> {
+  list(scope: Scope): Promise<Agent[]>;
+  get(scope: Scope, id: Id): Promise<Agent | undefined>;
+  create(scope: Scope, from: { templateId: string } | Omit<Agent, "id">): Promise<Agent>;
+  update(scope: Scope, id: Id, change: Partial<Omit<Agent, "id">>): Promise<Agent>;
+  delete(scope: Scope, id: Id): Promise<void>;
+  templates(scope: Scope): Promise<Template[]>;
+}
+
+// --------------------------------------------------------------- runtime
+
+export type JobStatus = "queued" | "running" | "waiting" | "done" | "stopped" | "failed";
+export type Chat = { id: Id; agentId: Id; title: string; updatedAt: Time };
+export type Message = { id: Id; chatId: Id; from: "user" | "agent"; text: string; at: Time };
+
+/** Shown in chat and live activity. */
+export type Step =
+  | { type: "text"; text: string }
+  | { type: "tool"; action: string; reason: string; result?: Json }
+  | { type: "waiting"; approvalId: Id }
+  | { type: "question"; text: string }
+  | { type: "error"; message: string };
+
+export interface Runtime extends Base, Movable<{ kind: "chat" | "message"; value: Json }> {
+  start(scope: Scope, job: { agentId: Id; chatId?: Id; text: string; from: string }): Promise<{ jobId: Id }>;
+  /** Live steps. Ends when the job does. */
+  watch(scope: Scope, jobId: Id): AsyncIterable<Step>;
+  redirect(scope: Scope, jobId: Id, text: string): Promise<void>;
+  /** Returns once no further action can start. */
+  stop(scope: Scope, jobId: Id): Promise<void>;
+  status(scope: Scope, jobId: Id): Promise<JobStatus>;
+  chats(scope: Scope, agentId: Id): Promise<Chat[]>;
+  messages(scope: Scope, chatId: Id, after?: string): Promise<Page<Message>>;
+}
+
+// ---------------------------------------------------------------- models
+
+export type ModelInfo = { id: string; name: string; local: boolean; tools: boolean; contextTokens: number };
+export type ModelMessage = {
+  role: "system" | "user" | "assistant" | "tool";
+  text: string;
+  toolCalls?: ToolCall[];
+  toolCallId?: string;
+};
+export type ToolCall = { id: string; name: string; input: Json };
+export type ModelPart =
+  | { type: "text"; text: string }
+  | { type: "tool"; call: ToolCall }
+  | { type: "end"; reason: "done" | "tool" | "length" | "refused"; inputTokens: number; outputTokens: number };
+
+export interface Models extends Base {
+  list(): Promise<ModelInfo[]>;
+  run(
+    scope: Scope,
+    request: { model: string; messages: ModelMessage[]; tools: ToolInfo[]; maxTokens?: number },
+  ): AsyncIterable<ModelPart>;
+}
+
+// ---------------------------------------------------------------- memory
+
+export type MemoryItem = {
+  id: Id;
+  text: string;
+  layer: "user" | "agent" | "team" | "project";
+  ownerId: Id;
+  /** Where it came from, such as a chat message. */
+  source: { type: string; id: Id };
+  /** The memory this one corrects. */
+  corrects?: Id;
+  sensitive: boolean;
+  savedAt: Time;
+};
+
+export interface Memory extends Base, Movable<MemoryItem> {
+  save(scope: Scope, item: Omit<MemoryItem, "id" | "savedAt">): Promise<MemoryItem>;
+  /** Best match first. */
+  recall(scope: Scope, about: string, limit: number): Promise<MemoryItem[]>;
+  list(scope: Scope, filter: { layer?: MemoryItem["layer"]; after?: string }): Promise<Page<MemoryItem>>;
+  update(scope: Scope, id: Id, text: string): Promise<MemoryItem>;
+  delete(scope: Scope, id: Id): Promise<void>;
+}
+
+// ---------------------------------------------------- gateways and tools
+
+export type ToolInfo = { name: string; description: string; input: Json; effect: Effect };
+export type Gateway = { id: Id; name: string; toolPluginIds: string[]; rules: { [tool: string]: "allow" | "ask" | "never" } };
+
+export interface Gateways extends Base, Movable<Gateway> {
+  list(scope: Scope): Promise<Gateway[]>;
+  save(scope: Scope, gateway: Omit<Gateway, "id"> & { id?: Id }): Promise<Gateway>;
+  delete(scope: Scope, id: Id): Promise<void>;
+  /** Only the tools this agent may use. */
+  toolsFor(scope: Scope): Promise<ToolInfo[]>;
+  call(scope: Scope, tool: string, input: Json): Promise<Json>;
+}
+
+/** Tool plugins are MCP servers. The core wraps each one in this interface. */
+export interface Tools extends Base {
+  list(): Promise<ToolInfo[]>;
+  call(scope: Scope, tool: string, input: Json): Promise<Json>;
+}
+
+// -------------------------------------------------------------- channels
+
+export type Incoming = { chatId: Id; senderId: Id; senderName: string; text: string; files: Id[]; at: Time };
+
+export interface Channel extends Base {
+  /** Messages waiting to be handled. The core checks the sender before any agent sees one. */
+  incoming(): AsyncIterable<Incoming>;
+  /** The key stops a repeated call from sending twice. */
+  send(scope: Scope, chatId: Id, message: { text: string; files?: Id[]; approvalId?: Id }, key: string): Promise<void>;
+}
+
+// ------------------------------------------------------------ automation
+
+export type Rule = {
+  id: Id;
+  name: string;
+  on: { type: "time"; cron: string; timeZone: string } | { type: string; settings: Json };
+  start: { agentId: Id; text: string };
+  paused: boolean;
+};
+
+export interface Automation extends Base, Movable<Rule> {
+  list(scope: Scope): Promise<Rule[]>;
+  save(scope: Scope, rule: Omit<Rule, "id"> & { id?: Id }): Promise<Rule>;
+  delete(scope: Scope, id: Id): Promise<void>;
+  history(scope: Scope, ruleId: Id): Promise<Page<{ at: Time; jobId?: Id; missed?: string }>>;
+}
+
+// ---------------------------------------------------------------- safety
+
+export type Decision =
+  | { answer: "allow" }
+  | { answer: "ask"; approvalId: Id }
+  | { answer: "refuse"; reason: string };
+
+/** Decides. The core enforces the decision, and refuses if there is none. */
+export interface Safety extends Base, Movable<{ kind: "rule"; value: Json }> {
+  decide(scope: Scope, action: Action): Promise<Decision>;
+  /** Only the core calls this, with an answer from a signed-in person. */
+  answered(scope: Scope, approvalId: Id, answer: "yes" | "no", always: boolean): Promise<void>;
+}

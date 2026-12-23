@@ -1,0 +1,130 @@
+# Core and plugin interfaces
+
+NetroBots is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are drafted in [contracts.ts](contracts.ts).
+
+## The core
+
+The core does only what plugins cannot safely do for themselves.
+
+| Part | What it does |
+| --- | --- |
+| Loader | Reads, starts, stops, replaces and restarts plugins |
+| Registry | Knows which plugin is active for each type, and connects one plugin to another |
+| Permission gate | Checks every call, and stops any action the safety plugin has not allowed |
+| Storage | The database, secrets, private folders and backups, kept apart for each plugin and workspace |
+| Events | Tells plugins what has happened |
+| Activity log | Records every action. Plugins can add to it, but cannot change it |
+| Web app | The standard screens, the Plugins screen, settings forms and the recovery page |
+
+The core has no AI, memory, chat or email features of its own.
+
+**Safety is a plugin, but the gate is not.** The safety plugin decides what is allowed and what needs a person. The core enforces the answer. If there is no safety plugin, or it does not answer, the action is refused.
+
+**Standard screens belong to a type, not to one plugin.** The Memory screen works with any memory plugin, so replacing one does not remove its screen.
+
+## Plugin types
+
+| Type | Active at once | Must provide | Data moves when replaced |
+| --- | --- | --- | --- |
+| Accounts | One | Sign-in, users, workspaces, who may do what | Yes |
+| Agents | One | Create, change and delete agents, and templates | Yes |
+| Runtime | One | Start, watch, redirect and stop jobs, and keep chats | Yes |
+| Memory | One | Save, recall, list, change and delete | Yes |
+| Gateways | One | Group tools, set rules for each agent, pass on calls | Yes |
+| Safety | One | Decide on each action, and handle approvals | Yes |
+| Models | Many | List models, and run one with live output | No data |
+| Tools | Many | Any MCP server | Its sign-ins stay with it |
+| Channels | Many | Receive and send messages | Its sign-ins stay with it |
+| Automation | Many | Rules that start work, and their history | Yes |
+
+At least one working plugin is required for every type except tools, channels and automation. The web app always offers chat, so NetroBots can be used with no channel installed.
+
+Every plugin also reports its health and which optional features it has.
+
+## A plugin package
+
+A package holds a manifest, `netrobots.plugin.json`, and the code. The manifest gives the plugin's id, type, author, version, the NetroBots and interface versions it works with, its permissions and its settings.
+
+The core reads the manifest without running the plugin. That lets the Plugins screen show everything before the owner agrees to install it.
+
+## How plugins talk to each other
+
+- **Plugins never import each other.** A plugin asks the core for the active plugin of a type, and gets its interface.
+- **Calls ask, events tell.** A call expects an answer. An event only says that something has happened, and no plugin may depend on another one reacting.
+- **Every call carries a scope**, which says which workspace, user, agent and job it is for. Only the core can make one, so a plugin cannot reach another workspace by changing it.
+- **Calls pass plain data only.** The same plugin can then run inside the main process or in its own, with no change to its code.
+- **Every call has a time limit**, and errors have one shape with a message that is safe to show.
+
+## Where plugins run
+
+- **Plugins that come with NetroBots** run inside the main process, because they are tested with it.
+- **Added plugins** each run in their own process. A crash or a hang then stops only that plugin.
+- **Tool plugins** are MCP servers, which already run separately.
+
+A separate process protects against mistakes, not against a harmful plugin. On a user's own computer, a harmful plugin could still read files or use the network without asking. Node.js says the same of [its own permission feature](https://nodejs.org/api/permissions.html). Full protection needs the sandboxes in [043](../specs/043-sandboxes.md). Until then, the Plugins screen must say that adding a plugin is like installing any program.
+
+## Permissions
+
+- A plugin lists what it needs: other plugin types, events, internet hosts, folders and programs. Anything else is refused by the core.
+- The owner sees the list in plain words before installing. If an update asks for more, it waits until the owner agrees.
+- Actions with an effect outside NetroBots, such as sending or deleting, go through the gate. The core adds it around every tool call and channel message, so a plugin cannot forget it.
+- An approval covers the exact content shown. If the content changes, a new approval is needed.
+
+## Data and settings
+
+- Each plugin has its own records, with search, and its own private folder. It cannot see another plugin's.
+- The core stores the records, so plugins work the same on SQLite and PostgreSQL.
+- When a plugin stores its data differently, its version number goes up by one, and it brings a step forward and a step back.
+- Each type that holds data has a standard format for moving it, so a memory plugin can take over from any other.
+- A plugin describes its settings, and the core draws the form. Fields marked secret go to the encrypted store.
+
+## Interface versions
+
+- Each type's interface has its own version number.
+- **Small changes only add.** New calls are optional features, so existing plugins keep working.
+- **A breaking change gets a new major version.** The core supports the previous one as well, for at least one major release of NetroBots, and the Plugins screen warns which plugins need an update.
+- Interfaces stay drafts while the MVP is built, and can change freely. They become version 1 at the first public release.
+- Every type has a test kit. A plugin author runs it to prove that a plugin works, and NetroBots runs the same kit on its own plugins.
+
+## Replacing a plugin
+
+1. The core checks the package and makes a backup.
+2. The new plugin starts beside the old one, and must report that it is healthy.
+3. New work waits while running work finishes. Work that takes too long is paused, not lost.
+4. The data is copied in the standard format. If anything cannot move, the owner sees what, and decides whether to go on.
+5. The core switches to the new plugin.
+6. The old plugin and its data stay until the owner deletes them. One click goes back.
+
+If any step before the switch fails, the old plugin simply carries on.
+
+## When a plugin fails
+
+| What happens | What the core does |
+| --- | --- |
+| It does not start in 30 seconds | Turns it off. A required type goes back to the last plugin that worked |
+| It crashes | Restarts it, up to 3 times in 10 minutes, then treats it as failed to start |
+| A call takes too long | Ends the call with an error. The job can retry or ask the user |
+| An event handler fails | Logs it. Other plugins are not affected |
+| The safety plugin does not answer | Refuses the action |
+| NetroBots itself does not start | Opens the recovery page, running only the plugins it came with |
+
+These limits are starting points, and can be tuned once real plugins exist.
+
+The recovery page has its own sign-in, because the accounts plugin may be the broken part. Setup shows a recovery code once, and a new one can be made with the command-line tool on the same computer. The plugins that came with NetroBots can be deleted from use, but a copy always stays for recovery.
+
+## What was tested
+
+A small throwaway prototype tried the riskiest parts, using Node.js 22 and a cut-down version of these interfaces:
+
+- A plugin that failed or hung at start was refused, and the old one carried on.
+- 500 memories moved unchanged from one memory plugin to another that stores them differently.
+- A crash, a hang and a changed scope each became a clean error, and the core kept running.
+- With no safety plugin, the action was refused.
+- A call to a separate process took about 0.05 milliseconds, which is too little to notice.
+
+It did not test live output under load, large files, PostgreSQL, or Windows and Mac.
+
+## Learned from OpenClaw
+
+- **Kept:** a manifest that is read before any code runs, plugin types with a single active plugin, and letting running work finish before a plugin is replaced.
+- **Changed:** its plugins run inside the main process, and its docs call all plugin interfaces experimental. Here, added plugins run separately, and interfaces get a version that is kept.

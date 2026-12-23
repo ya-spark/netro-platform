@@ -1,28 +1,23 @@
 # 055. Plugin loader
 
-Every part of NetroBots is a plugin that can be added, replaced or deleted.
+The core starts, connects and stops every plugin.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [001 Project skeleton](001-project-skeleton.md)
+- **Needs:** [056 Plugin interfaces](056-plugin-interfaces.md)
 
 ## What it does
 
-- Accounts, agents, runtime, AI providers, memory, gateways and tools, channels, automation and safety are all plugins. The ones that come with NetroBots are loaded the same way as added ones.
-- Each type of plugin has one fixed interface, with a set of tests that every plugin of that type must pass.
-- Each plugin states its author, what it can access and which NetroBots versions it works with.
-- Some types are required, because NetroBots cannot run without them: accounts, agents, runtime, AI providers, memory, gateways and safety. At least one working plugin of each must stay installed.
-- Only a small base is fixed: the loader, the database, and the frame of the web app with the Plugins screen and a recovery page.
-- If a plugin fails to start, the loader turns it off. If it was a required one, the loader goes back to the last one that worked.
+- Reads a plugin's manifest and checks it before running any of its code.
+- Starts plugins in the order they need each other.
+- Runs the plugins that come with NetroBots in the main process, and each added plugin in its own.
+- Gives a plugin the active plugin of another type when it asks, if its permissions allow it.
+- Puts a time limit on every call, restarts a crashed plugin, and turns off one that keeps failing.
+- Follows the [core design](../design/CORE.md).
 
 ## Done when
 
+- [ ] The same plugin passes its test kit in the main process and in its own.
 - [ ] No plugin that comes with NetroBots uses anything an added plugin could not.
-- [ ] For each type, a small test plugin can take the place of the original, and NetroBots still starts.
-- [ ] A required plugin that fails to start is replaced by the last working one, without the command line.
-- [ ] With every added plugin broken, the owner can still sign in to the recovery page and restore the originals.
-
-## To decide
-
-- Whether an added plugin runs separately from the rest of NetroBots. If it does not, it can reach everything NetroBots can, and the Plugins screen must say so before installing.
-- How the owner signs in to the recovery page when the accounts plugin is the broken one.
+- [ ] A plugin that crashes, hangs or fails to start does not stop NetroBots or any other plugin.
+- [ ] Two plugins that each need the other to start first are refused with a clear message.

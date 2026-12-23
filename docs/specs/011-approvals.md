@@ -9,6 +9,7 @@ Nothing important happens without your yes.
 ## What it does
 
 - Sending, posting, spending and deleting wait for you.
+- This is the safety plugin. It decides, and the core enforces the decision.
 - The request shows exactly what will happen.
 - You can approve once, approve always for that action, edit or refuse.
 

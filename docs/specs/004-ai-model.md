@@ -4,7 +4,7 @@ Agents can use an AI model.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [003 Secrets and activity log](003-secrets-and-activity-log.md)
+- **Needs:** [057 Core services](057-core-services.md)
 
 ## What it does
 

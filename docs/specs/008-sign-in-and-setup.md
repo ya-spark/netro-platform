@@ -10,6 +10,7 @@ Only the owner gets in, and reaches a working assistant quickly.
 
 - One owner account. Its default password must be changed at first sign-in.
 - Setup requires only a new password, and an AI key or a local model.
+- Setup shows a recovery code once, for the recovery page.
 - Chat is the first screen once setup is done.
 
 ## Done when

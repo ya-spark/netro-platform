@@ -4,12 +4,13 @@ Plugins, skills, templates and agents can be shared safely.
 
 - **Step:** 8. Community and hosting
 - **Repo:** `netrobots-platform`
-- **Needs:** [018 Skills](018-skills.md), [023 Platform skeleton](023-platform-skeleton.md), [054 Plugins screen](054-plugins-screen.md)
+- **Needs:** [018 Skills](018-skills.md), [023 Platform skeleton](023-platform-skeleton.md), [043 Sandboxes](043-sandboxes.md), [054 Plugins screen](054-plugins-screen.md)
 
 ## What it does
 
 - Skills, templates and agents can be packaged like plugins, and state the same details.
 - Every package is scanned before it is installed.
+- Added plugins can run in a sandbox, so they cannot use anything they did not declare.
 - With several users, only the admin can add, replace or delete plugins. Workspaces can add their own tools.
 
 Adding and deleting plugins in the web app comes earlier, in 054.
