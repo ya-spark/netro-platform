@@ -14,7 +14,7 @@ An agent sorts your inbox and drafts replies.
 
 ## Connecting Gmail
 
-Recommended: each person uses their own Google key, made on Google's quick setup page, and NetroBot reaches Gmail through Google's own Gmail MCP server.
+Decided by Yaseen on 23 December 2026: each person uses their own Google key, made on Google's quick setup page, and NetroBot reaches Gmail through Google's own Gmail MCP server.
 
 1. You press **Connect Gmail**. It opens [Google's quick setup page](https://support.google.com/cloud/answer/15544987) with the right choices filled in.
 2. You accept Google's terms and press Continue. Google makes the key and turns on Gmail access.
@@ -25,7 +25,7 @@ This is done once for each Google account, on the computer that runs NetroBot. A
 
 **Why this way**, checked on 23 December 2026:
 
-| | Own key, quick setup | One shared NetroBot app | Gmail app password |
+| | Own key, quick setup (chosen) | One shared NetroBot app | Gmail app password |
 | --- | --- | --- | --- |
 | For the user | About five clicks and one file, once | One click and a Google sign-in | Turn on 2-Step Verification, make a password, paste it |
 | Google's review | [None](https://support.google.com/cloud/answer/13464323) | [About 6 weeks](https://support.google.com/cloud/answer/13463817), and [a security assessment every year](https://support.google.com/cloud/answer/13465431) if Google asks for one | None |
