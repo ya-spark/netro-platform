@@ -10,7 +10,7 @@ You can create an assistant for a role in under a minute.
 
 - A template presets instructions, tools and model. Everything can be changed later.
 - Each agent has a card with a name, avatar and role.
-- A starter agent is created automatically.
+- A starter agent is created automatically. It becomes the main assistant in [059](059-main-assistant.md).
 
 ## Done when
 

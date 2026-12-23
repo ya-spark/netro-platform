@@ -97,9 +97,23 @@ When an action has several targets, the strict side wins. An email to two people
 
 - The Permissions screen lists every rule. Each can be changed or deleted, and new ones can be added before an agent ever asks.
 - Changes apply to the next action. Requests still waiting are checked again, but an action that has already happened cannot be undone.
-- Only a signed-in person can make, change or delete a rule. An agent cannot, even if it is asked to.
+- Only a signed-in person can allow more. An agent can suggest a rule, but the person must confirm it with a click. An agent that manages NetroBots can take a permission away by itself.
 - The activity log shows which rule or which person allowed each action.
 - A tool that does not say what it does, or that is not trusted, always asks until a rule covers it.
+
+## Changes to NetroBots itself
+
+The [main assistant](../specs/059-main-assistant.md) can manage agents, plugins, schedules and permissions. It is an ordinary agent, linked to a gateway whose tools ask the core for a change. Only a plugin that the owner has allowed to manage NetroBots can ask.
+
+The core puts each change in one of three groups:
+
+- **Goes ahead:** looking things up, passing on a task, pausing work and removing a permission.
+- **Follows the rules:** creating or changing agents and schedules. The person is asked, and can choose Allow always.
+- **Needs a click:** adding, replacing or deleting plugins, giving more access or permission, deleting anything, and changing sign-ins, keys or settings.
+
+A change that needs a click waits in the core, not in the safety plugin. The core shows the exact change in the web app, and accepts an answer only from the owner's signed-in session. The answer works once, for that change only, and runs out after a day. No rule, plugin or chat message can stand in for it.
+
+When it is not clear which group a change belongs to, it needs a click.
 
 ## Data and settings
 
