@@ -10,7 +10,7 @@ Tools, skills, templates and plugins can be shared safely.
 
 - Skills, templates and agents can be packaged like modules, and state the same details.
 - Every package is scanned before it is installed.
-- With several users, only the admin can add or delete core plugins: memory, AI providers, channels and device control.
+- With several users, only the admin can add, replace or delete modules. Workspaces can add their own tools.
 
 Adding and deleting modules in the web app comes earlier, in 054.
 
@@ -22,4 +22,4 @@ Adding and deleting modules in the web app comes earlier, in 054.
 
 ## To decide
 
-- Whether core plugins also need a manual review.
+- Whether shared modules also need a manual review.
