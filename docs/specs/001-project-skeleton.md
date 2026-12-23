@@ -9,11 +9,11 @@ A repository that builds, tests and starts.
 ## What it does
 
 - One TypeScript repository with the server, web app and command-line tool.
-- Modules call each other only through shared interfaces.
+- Plugins call each other only through shared interfaces.
 - Checks run on every pull request: build, types, lint and tests.
 - The folders follow the structure in the [plan](../PLAN.md).
 
 ## Done when
 
 - [ ] One command starts an empty server and web page on a clean computer.
-- [ ] A module that imports another module's internals fails the checks.
+- [ ] A plugin that imports another plugin's internals fails the checks.

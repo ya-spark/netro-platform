@@ -4,7 +4,7 @@ Users can talk to their agents in Telegram.
 
 - **Step:** 2. Everyday extras
 - **Repo:** undecided, `netrobot` or `netrobots-platform`
-- **Needs:** [007 Web app and chat](007-web-app-and-chat.md), [011 Approvals](011-approvals.md), [054 Modules screen](054-modules-screen.md)
+- **Needs:** [007 Web app and chat](007-web-app-and-chat.md), [011 Approvals](011-approvals.md), [054 Plugins screen](054-plugins-screen.md)
 
 ## What it does
 

@@ -1,18 +1,18 @@
 # 051. Plugin and agent packages
 
-Tools, skills, templates and plugins can be shared safely.
+Plugins, skills, templates and agents can be shared safely.
 
 - **Step:** 8. Community and hosting
 - **Repo:** `netrobots-platform`
-- **Needs:** [018 Skills](018-skills.md), [023 Platform skeleton](023-platform-skeleton.md), [054 Modules screen](054-modules-screen.md)
+- **Needs:** [018 Skills](018-skills.md), [023 Platform skeleton](023-platform-skeleton.md), [054 Plugins screen](054-plugins-screen.md)
 
 ## What it does
 
-- Skills, templates and agents can be packaged like modules, and state the same details.
+- Skills, templates and agents can be packaged like plugins, and state the same details.
 - Every package is scanned before it is installed.
-- With several users, only the admin can add, replace or delete modules. Workspaces can add their own tools.
+- With several users, only the admin can add, replace or delete plugins. Workspaces can add their own tools.
 
-Adding and deleting modules in the web app comes earlier, in 054.
+Adding and deleting plugins in the web app comes earlier, in 054.
 
 ## Done when
 
@@ -22,4 +22,4 @@ Adding and deleting modules in the web app comes earlier, in 054.
 
 ## To decide
 
-- Whether shared modules also need a manual review.
+- Whether shared plugins also need a manual review.
