@@ -19,8 +19,11 @@ Agents can find current information.
 - [ ] A research answer lists the pages it used.
 - [ ] An agent answers a question about a page from a link you paste.
 - [ ] A test page with hidden instructions triggers no action.
-- [ ] A request for an address on your own network is refused.
+- [x] A request for an address on your own network is refused.
 
-## To decide
+## Decided while building
 
-- Which search provider comes first.
+- Search uses Tavily with your own key (1,000 free searches a month, no card). It can be swapped later.
+- Reading a page needs no key.
+- What comes back from the web goes first to the reader with no tools.
+- The other three boxes wait for a test with a real AI model and a real key.
