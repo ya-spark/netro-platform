@@ -28,3 +28,7 @@ You control what each agent may do, and nothing important happens without your y
 - [ ] A tool the agent is never allowed to use is hidden from it, and refused if it tries anyway.
 - [ ] A tool that does not say what it does waits for you.
 - [ ] Every rule can be understood without knowing the tool's internal names.
+
+## To decide
+
+- Whether some actions ask every time, even with an "Allow always" rule. Suggested: yes, for permanent deletion and payments.

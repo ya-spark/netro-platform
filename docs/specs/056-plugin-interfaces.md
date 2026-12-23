@@ -10,7 +10,9 @@ Each type of plugin has one clear interface that anyone can build on.
 
 - The interfaces in [contracts.ts](../design/contracts.ts) move into `packages/contracts`, and follow the [core design](../design/CORE.md).
 - `packages/plugin-sdk` holds what a plugin author needs: the interfaces, helpers and a starter example.
-- Each type has a test kit that any plugin of that type must pass. The kit's example runtime gives fixed replies, so all of `netrobot` can be tested without AI and without [NetroFlow](060-netroflow-package.md).
+- Each type has a test kit that any plugin of that type must pass. The kit's example runtime and example model give fixed replies, so all of `netrobot` can be tested without AI.
+- The runtime test kit must pass on both [Strands](005-agent-runtime.md) and [LangGraph](062-langgraph-runtime.md) before the interface is fixed, so it suits more than one framework.
+- The changes listed under [Runtimes](../design/CORE.md#runtimes) go into contracts.ts first.
 - A manifest format, with a check that explains what is wrong.
 
 ## Done when

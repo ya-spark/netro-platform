@@ -12,7 +12,7 @@ An agent remembers what matters.
 - Corrections are remembered and followed.
 - Each memory shows where it came from.
 - Memory is a plugin behind a fixed interface, so it can be swapped. A second, simple memory plugin is included to prove it.
-- Memories can be exported and imported, so they can move to another memory plugin.
+- Memories can be exported and imported, so they can move to another memory plugin. They can also be exported as text files that anyone can read.
 
 ## Done when
 
