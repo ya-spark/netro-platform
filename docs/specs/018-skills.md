@@ -24,11 +24,16 @@ Agents can learn how to do a job.
 ## Done when
 
 - [ ] An agent follows a text-only OpenClaw skill, added from a file, a ZIP and a link.
-- [ ] A ZIP cannot place files outside the skill's own folder, and a link cannot reach your home network.
-- [ ] A skill with a script can be added with a clear warning, and the script never runs.
-- [ ] You can read a whole skill before adding it.
+- [x] A ZIP cannot place files outside the skill's own folder, and a link cannot reach your home network.
+- [x] A skill with a script can be added with a clear warning, and the script never runs.
+- [x] You can read a whole skill before adding it.
 - [ ] A skill that asks for something the agent may not do is still stopped by its permissions.
-- [ ] No skill written by an agent is used before a person accepts it.
+- [x] No skill written by an agent is used before a person accepts it.
+
+## Decided while building
+
+- Skills are kept with the rest of your data in NetroBot's database, not as folders. An agent gets the whole text of its skills.
+- Not built yet: Netro drafting a skill for you. The first and fifth boxes wait for a test with a real AI model.
 
 ## Not in this item
 
