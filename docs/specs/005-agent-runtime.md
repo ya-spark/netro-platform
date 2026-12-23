@@ -1,6 +1,6 @@
-# 005. NetroFlow, the agent runtime
+# 005. Agent runtime
 
-NetroFlow is the plugin that runs agents, so they can hold a conversation, use tools and finish a job.
+An agent can hold a conversation, use tools and finish a job.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
@@ -26,4 +26,8 @@ NetroFlow is the plugin that runs agents, so they can hold a conversation, use t
 
 ## Not in this item
 
-[Workflows](021-workflows.md) are steps that the user sets in advance. NetroFlow runs agents, which decide their own steps.
+[Workflows](021-workflows.md) are steps that the user sets in advance. The runtime runs agents, which decide their own steps.
+
+## To decide
+
+- Which runtime comes with the MVP. [NetroFlow](../PLAN.md#8-agent-runtime-and-sessions) is proprietary, so either `netrobot` gets its own basic open source runtime, which is recommended, or it includes NetroFlow as a closed component. This must be settled before the item starts.

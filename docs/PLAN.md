@@ -155,7 +155,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 8. Agent runtime and sessions
 
-- The runtime that comes with NetroBots is a plugin called NetroFlow. It runs agents, and is separate from workflows.
+- NetroFlow is NetroBots’ own runtime plugin. It runs agents, and is separate from workflows. It is proprietary and has a private repo of its own, not yet created. None of its code or design goes into `netrobot`.
 - Each chat handles one message at a time, so an agent's actions in it cannot collide.
 - Each agent has one main conversation that continues across channels, plus separate chats when wanted. Memory is shared between them.
 - An agent can use helper agents for big jobs. Helpers get only the tools and memory that agent already has.
@@ -250,7 +250,7 @@ netrobot/
 ├── plugins/             # one folder for each type, then one for each plugin
 │   ├── accounts/local/          # one local user, sign-in
 │   ├── agents/default/          # agents from templates
-│   ├── runtime/netroflow/       # NetroFlow: conversations, running agents
+│   ├── runtime/                 # to be confirmed, see below
 │   ├── models/                  # AI providers, one folder for each
 │   ├── memory/default/
 │   ├── memory/simple/           # second memory plugin
@@ -333,6 +333,7 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 
 - [ ] Before launch, check the names NetroBots, Netro and NetroFlow for trademarks. Netro has not been checked at all yet. NetroFlow is one letter from NetFlow, a well-known name for network traffic software, so check it with care.
 - [ ] Anyone can publish tools, skills and templates that pass the scan. Every other type of plugin also needs a manual review, and only the admin can install it on a hosted NetroBots installation.
+- [ ] Which runtime comes with the MVP, now that NetroFlow is proprietary. Recommended: a basic open source runtime in `netrobot`, with NetroFlow as the advanced one. The alternative is to include NetroFlow in `netrobot` as a closed component.
 - [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP.
 
 ## OpenClaw checklist
