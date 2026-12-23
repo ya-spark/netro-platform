@@ -32,6 +32,14 @@ You say, "Also find me jobs every morning." Netro prepares a Job agent and a sch
 
 Ask "What did you do today?" or say "Stop everything" at any time. Agents, Plugins, Permissions and Activity each have their own screen.
 
+Activity is the history of everything that was done, such as:
+
+| Time | Who | What | Result | Allowed by |
+|---|---|---|---|---|
+| 8:02 am | Inbox agent | Labelled 12 emails as "Newsletters" | Done | Default for small changes |
+| 8:05 am | Inbox agent | Sent a reply to Sam | Done | You, Allow once |
+| 8:06 am | Inbox agent | Tried to delete an email | Refused | Your rule: never delete email |
+
 ## Away from your computer
 
 You can chat with Netro in Telegram on your phone, and allow or deny one action at a time. Bigger changes, such as adding a plugin, wait until you are back at the web app.

@@ -13,7 +13,7 @@ The core does only what plugins cannot safely do for themselves.
 | Permission gate | Checks every call, and stops any action the safety plugin has not allowed |
 | Storage | The database, secrets, private folders and backups, kept apart for each plugin and workspace |
 | Events | Tells plugins what has happened |
-| Activity log | Records every action. Plugins can add to it, but cannot change it |
+| Activity log | Records every action, including failed and refused ones. Plugins can add to it, but cannot change it |
 | Web app | The standard screens, the Plugins screen, settings forms and the recovery page |
 
 The core has no AI, memory, chat or email features of its own.
@@ -98,7 +98,7 @@ When an action has several targets, the strict side wins. An email to two people
 - The Permissions screen lists every rule. Each can be changed or deleted, and new ones can be added before an agent ever asks.
 - Changes apply to the next action. Requests still waiting are checked again, but an action that has already happened cannot be undone.
 - Only a signed-in person can allow more. An agent can suggest a rule, but the person must confirm it with a click. An agent that manages NetroBots can take a permission away by itself.
-- The activity log shows which rule or which person allowed each action.
+- The activity log shows which rule or which person allowed or refused each action, and keeps the wording of the rule at that time.
 - A tool that does not say what it does, or that is not trusted, always asks until a rule covers it.
 
 ## Changes to NetroBots itself

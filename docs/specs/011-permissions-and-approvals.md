@@ -18,7 +18,8 @@ You control what each agent may do, and nothing important happens without your y
 
 ## Done when
 
-- [ ] No tool can send or delete unless a person or a rule allowed it, and the activity log shows which.
+- [ ] No tool can send or delete unless a person or a rule allowed it, and the Activity screen shows which.
+- [ ] From an entry in Activity, you can open the rule that allowed it, and change or delete it.
 - [ ] Changing the content after Allow once needs a new approval.
 - [ ] Allow always for one recipient does not cover another, or an email that adds a second person.
 - [ ] Deny always for one recipient also stops an email that includes them among others.

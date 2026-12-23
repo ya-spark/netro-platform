@@ -130,7 +130,7 @@ export interface Core {
 /** Changes to NetroBots itself, such as those the main assistant asks for. */
 export interface Manage {
   plugins(scope: Scope): Promise<{ id: string; type: PluginType; version: string; state: PluginState }[]>;
-  activity(scope: Scope, filter: { agentId?: Id; since?: Time; after?: string }): Promise<Page<Activity>>;
+  activity(scope: Scope, filter: ActivityFilter): Promise<Page<Activity>>;
   /**
    * The core decides whether the change goes ahead, follows the safety rules, or
    * waits for a click by the owner. The caller cannot choose, and is told which.
@@ -152,14 +152,31 @@ export type Change =
   | { type: "permission.delete"; ruleId: Id }
   | { type: "job.stop"; jobId: Id };
 
-export type Activity = {
-  at: Time;
+export type ActivityFilter = {
   agentId?: Id;
+  pluginId?: string;
+  result?: Activity["result"];
+  text?: string;
+  since?: Time;
+  until?: Time;
+  after?: string;
+};
+
+/** One entry in the history. Written by the core, and never changed afterwards. */
+export type Activity = {
+  id: Id;
+  at: Time;
+  by: { type: "agent" | "user"; id: Id } | { type: "plugin"; id: string };
+  /** The plugin that carried it out, when that is not who did it. */
+  pluginId?: string;
+  chatId?: Id;
   jobId?: Id;
   action: string;
+  /** In plain words, with passwords and keys removed. */
   summary: string;
-  /** What let it happen: a rule, a person's answer, or the default. */
-  allowedBy: { ruleId: Id } | { userId: Id } | "default";
+  result: "done" | "failed" | "refused";
+  /** What allowed or refused it. `ruleText` is the wording at the time. */
+  decidedBy: { ruleId: Id; ruleText: string } | { userId: Id } | "default" | "no answer";
 };
 
 /** Records the plugin owns. The core keeps plugins and workspaces apart. */
