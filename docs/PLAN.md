@@ -200,6 +200,33 @@ WhatsApp comes next. Voice, meetings where the user and several agents talk toge
 
 The [queue](../QUEUE.md) splits these steps into items, each with its own spec.
 
+## Tech stack
+
+TypeScript throughout, on Node.js. Tool plugins are MCP servers, so they can be in any language.
+
+| Part | Technology | Status |
+|---|---|---|
+| Server | Fastify 5 | In the skeleton |
+| Web app | React 19, Vite 8 | In the skeleton |
+| Tests and checks | Vitest, ESLint, Prettier, GitHub Actions | In the skeleton |
+| Database | SQLite, or PostgreSQL when hosted for many users | Decided |
+| Tools | MCP | Decided |
+| Install | One command or Docker | Decided |
+| Node.js version | 24 or newer. The skeleton still allows 22, which loses support in April 2027 | Recommended |
+| SQLite access | Node's built-in SQLite, with Kysely for queries. It is a release candidate in Node 24 and 26, so test it in 002 first. better-sqlite3 is the fallback | Recommended |
+| AI providers | Vercel AI SDK | Recommended |
+| Tool connections | The official MCP TypeScript library, v2 | Recommended |
+| Checking data | Zod | Recommended |
+| Live replies | Server-sent events | Recommended |
+| Styling | Tailwind CSS | Recommended |
+| Telegram | grammY | Recommended |
+| Schedules | Croner | Recommended |
+| Browser tests | Playwright | Recommended |
+| Social sign-in | Firebase, optional, platform only | Decided |
+| Sandboxes | Platform only, to be chosen in [043](specs/043-sandboxes.md) | Open |
+
+Each recommendation is confirmed when its item is built. Every library must have a licence that allows use in both repos, such as MIT or Apache 2.0.
+
 ## Folder structure
 
 **`netrobot`**, public
