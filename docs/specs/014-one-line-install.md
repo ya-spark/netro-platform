@@ -8,9 +8,10 @@ Anyone can install NetroBots.
 
 ## What it does
 
-- One command, or a Docker image. Both include [NetroFlow](060-netroflow-package.md) under its own licence.
+- One command, or a Docker image. Nothing needs Python, because both runtimes are written in TypeScript.
 - The program and the user's [data folder](../PLAN.md#where-user-data-lives) are kept apart. With Docker, the data folder is on the computer, not inside the container.
 - The guided setup opens on first run.
+- To move to a new computer, install NetroBots there and restore a backup.
 - In Settings, the owner can let other devices on the home network open the web app, such as a phone. It is off at first.
 
 ## Done when

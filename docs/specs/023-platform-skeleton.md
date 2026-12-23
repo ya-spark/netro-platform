@@ -8,7 +8,7 @@ A platform that starts the core and adds its own plugins around it.
 
 ## What it does
 
-- `netrobot`, which holds the core, and `netroflow`, the runtime, are git submodules in folders of the same name. Each is pinned to an exact version.
+- `netrobot`, which holds the core, and `netroflow`, kept for our own runtime later, are git submodules in folders of the same name. Each is pinned to an exact version.
 - The platform's server starts the core, and the plugin loader adds the platform's plugins.
 - The platform's web app shows the core's screens plus its own.
 
@@ -21,4 +21,5 @@ A platform that starts the core and adds its own plugins around it.
 
 ## To decide
 
-- How the platform's plugins reuse the code of the ones they replace, since plugins never import each other. For the runtime, the platform can build on the NetroFlow source.
+- How the platform's plugins reuse the code of the ones they replace, since plugins never import each other.
+- Which runtime the platform's orchestration builds on: Strands, LangGraph or NetroFlow.

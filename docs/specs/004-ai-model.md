@@ -9,7 +9,7 @@ Agents can use an AI model.
 ## What it does
 
 - Add an AI key, or connect a model on your own computer.
-- Model providers sit behind one interface, so more can be added.
+- Model providers sit behind one interface, so more can be added. They use the Vercel AI SDK, and every runtime reaches them through this interface.
 
 ## Done when
 

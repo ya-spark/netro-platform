@@ -1,32 +1,45 @@
-# 005. NetroFlow, the agent runtime
+# 005. Agent runtime, on Strands
 
-NetroFlow runs agents, so they can hold a conversation, use tools and finish a job.
+Agents can hold a conversation, use tools and finish a job.
 
 - **Step:** 1. MVP
-- **Repo:** `netroflow`, private
+- **Repo:** `netrobot`
 - **Needs:** [004 AI model](004-ai-model.md)
 
 ## What it does
 
+This is the first runtime plugin, and the default. It is built on [Strands Agents](https://strandsagents.com), an open source framework with a TypeScript version. [LangGraph](062-langgraph-runtime.md) is the second. Every runtime does the same things:
+
 - One main conversation per agent, plus separate chats.
 - Each chat handles one message at a time, so an agent's actions in it cannot collide. A message sent while it is working waits its turn, unless you use it to redirect the job. Different chats can run at the same time.
+- For each message, it gathers the agent's instructions, memories, skills and allowed tools, asks the AI model, runs the tools it asks for, and repeats until the job is done.
 - Replies stream live.
-- A running job can be redirected, paused or stopped.
+- A running job can be redirected, paused or stopped. It also stops to ask after a set number of steps.
 - An agent that is unsure asks instead of guessing.
 - Long chats are summarised, and old chats can be searched.
 
+**What stays outside the framework**, so that nothing gets around your control and runtimes can be swapped:
+
+- Tools are only the ones the gateway gives. The framework's own tools, such as its shell and web tools, are never switched on.
+- AI models are reached through our models plugins, so the framework never holds a key.
+- Memory comes from the memory plugin, and the framework's own memory is off.
+- Chats are kept by the core. The runtime keeps only the state of unfinished jobs, in the core's storage.
+- The framework sends no usage data or traces anywhere.
+
+The [core design](../design/CORE.md#runtimes) has the rules every runtime follows.
+
 ## Done when
 
-- [ ] From its first commit, the `netroflow` repo has the notice "Copyright (c) 2026 Yaseen M. All rights reserved." It must hold even if the repo is ever public.
-- [ ] Two messages sent quickly to one chat, from the web and from code acting as a channel, are answered one after the other, in order.
 - [ ] A conversation continues after a restart.
+- [ ] A job waiting for approval survives a restart, and carries on days later without repeating anything it had already done.
+- [ ] With three tools asked for at once, one allowed and two waiting, each runs exactly once.
+- [ ] Two messages sent quickly to one chat, from the web and from code acting as a channel, are answered one after the other, in order.
 - [ ] Stop ends a job before its next action.
 - [ ] A paused job carries on from where it was.
+- [ ] No tool, web address or AI model can be reached except through the core.
 - [ ] AI requests and chats never contain a planted key.
 - [ ] A job that runs too long pauses and asks.
 
 ## Not in this item
 
-[Workflows](021-workflows.md) are steps that the user sets in advance. NetroFlow runs agents, which decide their own steps.
-
-How `netrobot` gets NetroFlow, and its licence, are in [060](060-netroflow-package.md). The runtime interface and test kit are open, in [056](056-plugin-interfaces.md).
+[Workflows](021-workflows.md) are steps that the user sets in advance. A runtime runs agents, which decide their own steps.

@@ -11,6 +11,7 @@ Agents reach tools and accounts through gateways you control.
 - A gateway is an MCP server with several tools behind it. You can have any number, for any purpose.
 - It holds the sign-ins for its tools, and shows their activity. Two gateways can use the same tool with different accounts.
 - Gateways are managed under Plugins.
+- A new tool is off for every agent until you choose who gets it.
 - On an agent's page, you choose which gateways it can reach. What each agent may do there is set by the rules in [011](011-permissions-and-approvals.md).
 
 ## Done when

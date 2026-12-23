@@ -14,6 +14,7 @@ Every plugin gets storage, settings, events and a permission check from the core
 - **Settings:** a form drawn from the plugin's own description, with secrets kept encrypted.
 - **Files:** uploads and created documents, passed between plugins by id.
 - **Pause:** one switch that holds back every job, kept by the core.
+- **Chats:** chats and messages, so that every runtime sees the same ones.
 - **Events:** tell plugins what has happened.
 
 ## Done when
@@ -22,5 +23,6 @@ Every plugin gets storage, settings, events and a permission check from the core
 - [ ] A call, event or host that is not in a plugin's permissions is refused when it goes through the core.
 - [ ] With the safety plugin missing, slow or broken, no action goes ahead.
 - [ ] An approved action is refused if its content has changed.
+- [ ] The same tool call made twice, such as after a restart, acts once and gives the same result.
 - [ ] While paused, no action goes ahead, even from a plugin that ignores the pause.
 - [ ] A plugin's data steps run forwards and backwards without losing anything.
