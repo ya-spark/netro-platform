@@ -18,6 +18,12 @@ You can chat with Netro and your other agents from your phone.
 ## Done when
 
 - [ ] A chat started on the web continues in Telegram.
-- [ ] An approval given in Telegram counts only from the owner's linked account, not from any other approved sender.
-- [ ] An email draft can be read in full before allowing it to be sent.
-- [ ] A message from an unknown sender never reaches an agent.
+- [x] An approval given in Telegram counts only from the owner's linked account, not from any other approved sender.
+- [x] An email draft can be read in full before allowing it to be sent.
+- [x] A message from an unknown sender never reaches an agent.
+
+## Decided while building
+- It is off until a bot token is entered on its card under Plugins.
+- Senders wait under Plugins. The owner marks their own account with "This is me".
+- A chat from the web is carried on with /chats and /open, which only the owner can use. Not yet tried with a real bot.
+
