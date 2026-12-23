@@ -8,7 +8,7 @@ One place to talk to agents and manage them.
 
 ## What it does
 
-- Chat opens on agent cards. The card of the agent that is speaking lights up.
+- Chat shows a card for each agent, and opens on the main assistant once [059](059-main-assistant.md) is built. The card of the agent that is speaking lights up.
 - Chat shows each step an agent takes and the tools it calls.
 - Screens for chat, agents, tools, memory, permissions and approvals, and settings.
 

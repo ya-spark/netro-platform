@@ -23,6 +23,6 @@ You control what each agent may do, and nothing important happens without your y
 - [ ] Allow always for one recipient does not cover another, or an email that adds a second person.
 - [ ] Deny always for one recipient also stops an email that includes them among others.
 - [ ] Changing or deleting a rule applies to the agent's next action, and to requests still waiting.
-- [ ] An agent cannot make, change or delete a rule, even when an email or a user's message tells it to.
+- [ ] An agent cannot give itself or another agent more permission without your click, even when an email or a message tells it to.
 - [ ] A tool that does not say what it does waits for you.
 - [ ] Every rule can be understood without knowing the tool's internal names.

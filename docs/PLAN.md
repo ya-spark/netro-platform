@@ -105,6 +105,12 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 - Each agent’s card shows a health score, based on tasks finished, corrections, errors and spending. Opening it shows the reasons behind the score.
 - Asking for help does not lower the score, so agents are not pushed to guess.
 
+**Main assistant**
+
+- One assistant chats with the user and can run NetroBots: it manages agents, plugins, schedules and permissions, and passes simple tasks to the right agent. The user can still talk to any agent directly, and do everything on the screens.
+- Adding plugins, giving more access, deleting and changing settings always need a click by the user. No rule or chat message can replace it.
+- It is separate from the two agents below, which work only inside projects.
+
 **Orchestrator and supervisor**
 
 - These are two separate agents. The orchestrator plans the work and hands it out, when the project uses a lead agent.
@@ -144,7 +150,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 ### 7. Web app
 
 - The first version has eight screens: chat; agents with their teams and projects; tools and community; plugins; memory; workflows and automations; permissions and approvals; and settings.
-- A sidebar holds the workspace switcher and the screens, and folds into a menu on a phone. Chat opens on cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. A starter agent is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
+- A sidebar holds the workspace switcher and the screens, and folds into a menu on a phone. Chat opens on the main assistant, beside cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. The main assistant is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
 
 ### 8. Agent runtime and sessions
 
@@ -180,7 +186,7 @@ The work is split between two repos. `netrobot` is the open source MVP for one p
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, permissions and approvals, Gmail, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
+| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, main assistant, gateways, permissions and approvals, Gmail, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask one assistant to get their inbox sorted and replies drafted |
 | 2. Everyday extras | Undecided | Telegram, web search, skills, task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
@@ -220,6 +226,7 @@ netrobot/
 │   ├── memory/simple/           # second memory plugin
 │   ├── gateways/default/        # MCP connections
 │   ├── tools/gmail/
+│   ├── tools/manage/            # lets the main assistant manage NetroBots
 │   ├── channels/web-chat/
 │   ├── automation/schedules/
 │   └── safety/default/          # permission rules, approvals

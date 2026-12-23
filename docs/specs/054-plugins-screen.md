@@ -15,7 +15,7 @@ You add, replace and delete any plugin in the web app.
 - Replacing the accounts or safety plugin shows a stronger warning and asks for the owner's password, because they protect everything else.
 - When a plugin is replaced, its data moves to the new one. If some of it cannot move, the screen says what before anything changes.
 - One click goes back to the plugin used before.
-- Only the owner can add, replace or delete plugins. Agents cannot. Every change is logged.
+- Only the owner can add, replace or delete plugins. The main assistant can prepare a change, but the owner must confirm it with a click. Every change is logged.
 
 ## Done when
 

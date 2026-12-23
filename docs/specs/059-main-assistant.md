@@ -1,0 +1,47 @@
+# 059. Main assistant
+
+One assistant you chat with, which can run NetroBots for you.
+
+- **Step:** 1. MVP
+- **Repo:** `netrobot`
+- **Needs:** [008 Sign-in and setup](008-sign-in-and-setup.md), [011 Permissions and approvals](011-permissions-and-approvals.md), [013 Schedules](013-schedules.md), [054 Plugins screen](054-plugins-screen.md)
+
+## What it does
+
+- Setup creates it, and chat opens on it. Your other agents are beside it, and you can still talk to them directly.
+- You can ask it things such as "Create an agent for job applications", "Add the Telegram plugin", "Stop the inbox agent sending emails" or "What did my agents do today?"
+- It manages agents, plugins, schedules and permissions. Anything it can do can also be done on a screen.
+- It passes a simple task to the right agent, and brings back the result. If no agent fits, it offers to create one.
+- An agent it passes work to keeps its own permissions, and cannot pass the work on again.
+- At first it can only manage NetroBots, and has no access to email or other accounts. That keeps the agent that reads outside messages apart from the one that can change settings.
+
+## What it can do alone
+
+| Without asking | Asks first, and you can choose Allow always | Always needs your click |
+| --- | --- | --- |
+| Look things up | Create or change an agent | Add, replace or delete a plugin |
+| Pass on a task | Create or change a schedule | Give an agent more access or permission |
+| Pause or stop work | | Delete anything |
+| Remove a permission | | Change sign-ins, keys or settings |
+
+A click is a button in the web app, pressed by the signed-in owner, that shows exactly what will change. Typing "yes" in chat does not count, and no rule can replace it. The [core](../design/CORE.md#changes-to-netrobots-itself) enforces this, so a harmful email or web page cannot change your settings through the assistant.
+
+## How it differs from the platform's agents
+
+| Agent | Job | Where |
+| --- | --- | --- |
+| Main assistant | Talks with you, manages NetroBots, and passes on one simple task at a time | MVP |
+| Orchestrator | Plans one project's work and hands it out among its members | Platform, [036](036-ways-of-working.md) |
+| Supervisor | Watches health, spending and loops, and does no work itself | Platform, [039](039-supervisor-and-health-scores.md) |
+
+On the platform, you can ask the main assistant to start a project. The project's own orchestrator then runs it.
+
+## Done when
+
+- [ ] Each of the four example requests above works from chat.
+- [ ] A change that needs a click does not happen without one, even if a rule, a plugin or the assistant says it was agreed.
+- [ ] If the change is different from what was shown, the click does not count.
+- [ ] A test email that tells an agent to add a plugin or loosen a permission changes nothing.
+- [ ] A task it passes on cannot do anything the receiving agent could not do itself.
+- [ ] The activity log shows which changes it made, and who confirmed them.
+- [ ] If it is deleted, NetroBots still works from its screens, and it can be created again.

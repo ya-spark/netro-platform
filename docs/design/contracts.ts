@@ -99,6 +99,8 @@ export interface Permissions {
   files?: { path: string; write: boolean }[];
   /** Programs it may run. */
   commands?: string[];
+  /** May ask the core to change NetroBots itself, through `Core.manage`. */
+  manage?: boolean;
 }
 
 // ------------------------------------------- what the core gives a plugin
@@ -120,8 +122,45 @@ export interface Core {
    * uses it for any other action with an effect outside NetroBots.
    */
   act<T extends Json>(scope: Scope, action: Action, run: () => Promise<T>): Promise<T>;
+  /** Refused unless listed in `permissions.manage`. */
+  readonly manage: Manage;
   log(level: "info" | "warn" | "error", message: string, data?: Json): void;
 }
+
+/** Changes to NetroBots itself, such as those the main assistant asks for. */
+export interface Manage {
+  plugins(scope: Scope): Promise<{ id: string; type: PluginType; version: string; state: PluginState }[]>;
+  activity(scope: Scope, filter: { agentId?: Id; since?: Time; after?: string }): Promise<Page<Activity>>;
+  /**
+   * The core decides whether the change goes ahead, follows the safety rules, or
+   * waits for a click by the owner. The caller cannot choose, and is told which.
+   */
+  change(scope: Scope, change: Change): Promise<{ status: "done" } | { status: "waiting"; confirmationId: Id }>;
+}
+
+export type Change =
+  | { type: "plugin.add"; from: string }
+  | { type: "plugin.replace"; pluginId: string; from: string }
+  | { type: "plugin.delete"; pluginId: string }
+  | { type: "plugin.settings"; pluginId: string; settings: Json }
+  | { type: "agent.save"; agent: Omit<Agent, "id"> & { id?: Id } }
+  | { type: "agent.delete"; agentId: Id }
+  | { type: "schedule.save"; rule: Omit<Rule, "id"> & { id?: Id } }
+  | { type: "schedule.pause"; ruleId: Id }
+  | { type: "schedule.delete"; ruleId: Id }
+  | { type: "permission.save"; rule: Omit<Permission, "id" | "madeBy" | "madeAt"> & { id?: Id } }
+  | { type: "permission.delete"; ruleId: Id }
+  | { type: "job.stop"; jobId: Id };
+
+export type Activity = {
+  at: Time;
+  agentId?: Id;
+  jobId?: Id;
+  action: string;
+  summary: string;
+  /** What let it happen: a rule, a person's answer, or the default. */
+  allowedBy: { ruleId: Id } | { userId: Id } | "default";
+};
 
 /** Records the plugin owns. The core keeps plugins and workspaces apart. */
 export interface Store {
@@ -169,6 +208,8 @@ export interface Events {
   "job.step": { jobId: Id; step: Step };
   "job.finished": { jobId: Id; status: JobStatus };
   "approval.requested": { approvalId: Id };
+  /** The owner clicked, or the change ran out of time. */
+  "change.answered": { confirmationId: Id; answer: "confirmed" | "refused" | "expired" };
   "approval.answered": { approvalId: Id; answer: "allow" | "deny" };
   "memory.saved": { memoryId: Id };
   "agent.changed": { agentId: Id };
@@ -277,8 +318,11 @@ export type Step =
   | { type: "question"; text: string }
   | { type: "error"; message: string };
 
+/** A job started by an agent keeps its own agent's permissions, and cannot start another. */
+export type JobSource = { type: "person" | "agent" | "schedule" | "channel" | "app"; id: Id };
+
 export interface Runtime extends Base, Movable<{ kind: "chat" | "message"; value: Json }> {
-  start(scope: Scope, job: { agentId: Id; chatId?: Id; text: string; from: string }): Promise<{ jobId: Id }>;
+  start(scope: Scope, job: { agentId: Id; chatId?: Id; text: string; from: JobSource }): Promise<{ jobId: Id }>;
   /** Live steps. Ends when the job does. */
   watch(scope: Scope, jobId: Id): AsyncIterable<Step>;
   redirect(scope: Scope, jobId: Id, text: string): Promise<void>;
@@ -389,7 +433,7 @@ export interface Automation extends Base, Movable<Rule> {
 
 export type Answer = "allow" | "ask" | "deny";
 
-/** One rule on the Permissions screen. Only a signed-in person can make or change one. */
+/** One rule on the Permissions screen. Allowing more always takes a click by a person. */
 export type Permission = {
   id: Id;
   /** One agent, or every agent in the workspace. */
@@ -435,7 +479,8 @@ export interface Safety extends Base, Movable<Permission> {
   waiting(scope: Scope): Promise<Approval[]>;
   rules(scope: Scope, agentId?: Id): Promise<Permission[]>;
 
-  // The core lets only a signed-in person make these calls. An agent or plugin never can.
+  // Only the core makes these calls: for a signed-in person, or for a change it has
+  // accepted through `Core.manage`. An agent or plugin never makes them directly.
   /** With `keep`, the answer is saved as a rule: "Allow always" or "Deny always". */
   answer(
     scope: Scope,
