@@ -4,7 +4,7 @@ Passwords and keys stay hidden, and every action leaves a record.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [002 Database and migrations](002-database-and-migrations.md), [055 Module loader](055-module-loader.md)
+- **Needs:** [002 Database and migrations](002-database-and-migrations.md), [055 Plugin loader](055-plugin-loader.md)
 
 ## What it does
 

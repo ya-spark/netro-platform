@@ -13,7 +13,7 @@ One person has a working assistant on their own computer that sorts their inbox 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
 | [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | Queued |
-| [055 Module loader](docs/specs/055-module-loader.md) | netrobot | 001 | Queued |
+| [055 Plugin loader](docs/specs/055-plugin-loader.md) | netrobot | 001 | Queued |
 | [002 Database and migrations](docs/specs/002-database-and-migrations.md) | netrobot | 001 | Queued |
 | [003 Secrets and activity log](docs/specs/003-secrets-and-activity-log.md) | netrobot | 002, 055 | Queued |
 | [004 AI model](docs/specs/004-ai-model.md) | netrobot | 003 | Queued |
@@ -26,7 +26,7 @@ One person has a working assistant on their own computer that sorts their inbox 
 | [011 Approvals](docs/specs/011-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
-| [054 Modules screen](docs/specs/054-modules-screen.md) | netrobot | 008, 009, 013, 055 | Queued |
+| [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 055 | Queued |
 | [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014 | Queued |
 

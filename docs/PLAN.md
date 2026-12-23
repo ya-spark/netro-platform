@@ -31,13 +31,14 @@ The lines show example links. Any agent can link to any gateway or memory in its
 | Workflow | Steps the user sets in advance, which run the same way every time |
 | Gateway | An MCP server with several tools behind it. A user can have any number, each for any purpose |
 | Channel | A place you talk to NetroBots from, such as web chat or Slack |
+| Plugin | A part of NetroBots that can be added, replaced or deleted, such as memory, a channel or a tool |
 | Skill | Written instructions that teach an agent how to do a task |
 
 A workspace holds many agents, workflows, gateways and memories. Each belongs to exactly one workspace. Inside it, agents link to gateways and memories many to many, and a workflow can use any agent or gateway.
 
-NetroBots is written in TypeScript throughout, which can be revisited. It starts as one service. Modules call each other through fixed interfaces, so any one can be replaced or split out later.
+NetroBots is written in TypeScript throughout, which can be revisited. It starts as one service. Plugins call each other through fixed interfaces, so any one can be replaced or split out later.
 
-## Module decisions
+## Decisions by area
 
 ### 1. Accounts and workspaces
 
@@ -115,16 +116,16 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 - There is one common gateway type, with no built-in purpose. The user decides what each one is for. Optional templates attach a starting set of tools, which can be changed later. A gateway holds the sign-ins, permissions and activity log for the tools behind it. An account is connected once and used by any agent linked to that gateway.
 - An agent can be limited further, such as reading email but not sending it.
 - Other AI apps can use a gateway with an access key.
-- The community can share tools, skills, templates and core plugins. The NetroBots website lists them with download links, and a user installs them on top of their own NetroBots installation. This includes an agent marketplace: people download an agent package and run it in their own installation. Tools are MCP servers in any language.
-- Tools are added through MCP. Every other kind of module is a core plugin, including device control later.
-- Every part of NetroBots is a module that is added, replaced and deleted in the web app: accounts, agents, runtime, AI providers, memory, gateways and tools, channels, automation and safety. Only a small base is fixed: the module loader, the database, and the frame of the web app with the Modules screen and a recovery page.
-- If NetroBots cannot run without a module, its replacement must be added and working before the old one can be deleted. Replacing accounts or safety shows a stronger warning. If a replacement fails to start, NetroBots goes back to the one before.
+- The community can share plugins, skills and templates. The NetroBots website lists them with download links, and a user installs them on top of their own NetroBots installation. This includes an agent marketplace: people download an agent package and run it in their own installation. Tools are MCP servers in any language.
+- A tool plugin is an MCP server. Every other type of plugin uses one of NetroBots’ own fixed interfaces, including device control later.
+- Every part of NetroBots is a plugin that is added, replaced and deleted in the web app: accounts, agents, runtime, AI providers, memory, gateways and tools, channels, automation and safety. Only a small base is fixed: the plugin loader, the database, and the frame of the web app with the Plugins screen and a recovery page.
+- If NetroBots cannot run without a plugin, its replacement must be added and working before the old one can be deleted. Replacing accounts or safety shows a stronger warning. If a replacement fails to start, NetroBots goes back to the one before.
 - Every shared item is scanned, and shows its author and what it can access, before it is installed.
 - NetroBots can write new skills from what it learns, and shows each one before using it.
 
 ### 4. Memory
 
-- Memory has four layers: about you, per agent, per team for best practices, and per project for facts about that work. Only general lessons move from a project to a team, not the project’s own details. Memory is a module that can be swapped, and memories can be exported and imported to move with it.
+- Memory has four layers: about you, per agent, per team for best practices, and per project for facts about that work. Only general lessons move from a project to a team, not the project’s own details. Memory is a plugin that can be swapped, and memories can be exported and imported to move with it.
 - What an agent learns about a person stays private to that person unless they share it. A group chat uses only shared memory.
 - NetroBots saves useful things automatically, and asks first for sensitive details such as health or money.
 - When someone corrects an agent, it remembers the correction and follows it next time. Each memory records where it came from. People can see, edit and delete anything saved.
@@ -142,7 +143,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 7. Web app
 
-- The first version has seven screens: chat, agents with their teams and projects, tools and community, modules, memory, workflows, automations and approvals, and settings.
+- The first version has seven screens: chat, agents with their teams and projects, tools and community, plugins, memory, workflows, automations and approvals, and settings.
 - A sidebar holds the workspace switcher and the screens, and folds into a menu on a phone. Chat opens on cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. A starter agent is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
 
 ### 8. Agent runtime and sessions
@@ -178,7 +179,7 @@ The work is split between two repos. `netrobot` is the open source MVP for one p
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, module loader and modules screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
+| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, plugin loader and plugins screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
 | 2. Everyday extras | Undecided | Telegram, web search, skills, task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
@@ -203,23 +204,23 @@ netrobot/
 │   ├── web/             # chat, agents, settings
 │   └── cli/             # install, update, backup, rollback
 ├── packages/
-│   ├── contracts/       # shared types and module interfaces
-│   ├── loader/          # adds, replaces and starts modules
+│   ├── contracts/       # shared types and plugin interfaces
+│   ├── loader/          # adds, replaces and starts plugins
 │   ├── database/        # SQLite, migrations
 │   ├── plugin-sdk/      # what plugin authors build on
 │   └── ui/              # shared screen components
-├── modules/             # the modules NetroBots comes with, all replaceable
-│   ├── accounts/        # one local user, sign-in
-│   ├── agents/          # agents from templates
-│   ├── runtime/         # conversations, running agents
-│   ├── models/          # AI providers, keys
-│   ├── memory/
-│   ├── gateways/        # MCP tools, permissions
-│   ├── automation/      # schedules
-│   └── safety/          # approvals, secrets, activity log
-├── plugins/             # extra modules, such as tools and channels
-│   ├── gmail/
-│   └── memory-simple/   # second memory module
+├── plugins/             # one folder for each type, then one for each plugin
+│   ├── accounts/local/          # one local user, sign-in
+│   ├── agents/default/          # agents from templates
+│   ├── runtime/default/         # conversations, running agents
+│   ├── models/                  # AI providers, one folder for each
+│   ├── memory/default/
+│   ├── memory/simple/           # second memory plugin
+│   ├── gateways/default/        # MCP connections, permissions
+│   ├── tools/gmail/
+│   ├── channels/web-chat/
+│   ├── automation/schedules/
+│   └── safety/default/          # approvals, secrets, activity log
 ├── templates/           # starter agents
 ├── docs/                # user guides only
 └── tests/
@@ -233,20 +234,19 @@ netrobots-platform/
 ├── QUEUE.md             # one queue for both repos
 ├── core/                # git submodule: netrobot
 ├── apps/
-│   ├── server/          # starts the core plus the modules below
+│   ├── server/          # starts the core plus the plugins below
 │   ├── web/             # core screens plus teams, projects, admin
 │   └── marketplace/     # website and agent marketplace
 ├── packages/
 │   ├── contracts/       # platform-only interfaces
 │   └── database/        # PostgreSQL, platform migrations
-├── modules/
-│   ├── tenancy/         # users, groups, workspaces, social sign-in
-│   ├── teams/           # teams, projects, goals, hand-offs
-│   ├── orchestration/   # orchestrator, supervisor, health scores
-│   ├── workflows/       # workflows, triggers, briefings
-│   ├── usage/           # usage tracking, spending limits
-│   └── sandbox/         # isolation between workspaces
-├── plugins/             # proprietary plugins
+├── plugins/             # same scheme, proprietary
+│   ├── accounts/tenancy/        # users, groups, workspaces, social sign-in
+│   ├── agents/teams/            # teams, projects, goals, hand-offs
+│   ├── runtime/orchestration/   # orchestrator, supervisor, health scores
+│   ├── automation/workflows/    # workflows, triggers, briefings
+│   ├── safety/usage/            # usage tracking, spending limits
+│   └── safety/sandbox/          # isolation between workspaces
 ├── deploy/              # hosting, health checks, backups
 ├── docs/
 │   ├── VISION.md
@@ -255,13 +255,14 @@ netrobots-platform/
 └── tests/
 ```
 
+- Every plugin lives in `plugins/<type>/<name>/`, in both repos. The ones that come with NetroBots can be replaced like any other.
 - The platform uses the core, and the core never mentions the platform.
 - Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
 
 ## To confirm
 
-- [ ] Anyone can publish tools, skills and templates that pass the scan. Core plugins also need a manual review, and only the admin can install them on a hosted NetroBots installation.
+- [ ] Anyone can publish tools, skills and templates that pass the scan. Every other type of plugin also needs a manual review, and only the admin can install it on a hosted NetroBots installation.
 - [ ] Which of the everyday extras in step 2 go in the MVP.
 - [ ] Licence for `netrobot`, to be decided later.
 
@@ -269,7 +270,7 @@ netrobots-platform/
 
 Every OpenClaw area reviewed has a place in NetroBots. “First” means the first version, which is steps 1 to 8 of the build order.
 
-| OpenClaw capability | NetroBots module | Timing |
+| OpenClaw capability | Plan area | Timing |
 | --- | --- | --- |
 | [Several agents, each with its own setup](https://github.com/openclaw/openclaw/blob/main/docs/concepts/multi-agent.md) | 2 | First |
 | [Agent templates](https://github.com/openclaw/openclaw/blob/main/docs/concepts/agents-and-templates.md) | 2 | First |
@@ -308,4 +309,4 @@ Every OpenClaw area reviewed has a place in NetroBots. “First” means the fir
 
 NetroBots adds separate workspaces for people who don’t trust each other, which OpenClaw’s docs say [one shared gateway does not support](https://github.com/openclaw/openclaw/blob/main/docs/gateway/security/trust-model.md). No built-in job search or resume feature was found in those docs either.
 
-This compares areas, not every one of the [2,072 capabilities](https://github.com/openclaw/openclaw/blob/main/docs/maturity/taxonomy.md) OpenClaw counts. It draws on the docs for version 2026.12.17: the main overview pages were read, most other pages only by their one-line summary, and OpenClaw was not run. Details should be checked again as each module is designed.
+This compares areas, not every one of the [2,072 capabilities](https://github.com/openclaw/openclaw/blob/main/docs/maturity/taxonomy.md) OpenClaw counts. It draws on the docs for version 2026.12.17: the main overview pages were read, most other pages only by their one-line summary, and OpenClaw was not run. Details should be checked again as each area is designed.
