@@ -2,7 +2,7 @@
 
 Other apps can talk to chosen agents and use chosen gateways.
 
-- **Step:** 5. Channels and API
+- **Step:** 5. Access for other apps
 - **Repo:** `netro-platform`
 - **Needs:** [025 Users and workspaces](025-users-and-workspaces.md)
 

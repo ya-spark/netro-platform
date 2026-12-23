@@ -10,6 +10,7 @@ One place to talk to agents and manage them.
 
 - Chat opens on Netro, the main assistant, once [059](059-main-assistant.md) is built.
 - You can attach files to a message. They are kept in the user's [data folder](../PLAN.md#where-user-data-lives), and shown only after sign-in.
+- Agents can read PDFs and images you attach, such as a resume or a bill. If the chosen model cannot read one, NetroBot says so.
 - The server hands out the web app and the API from one address. Fonts and icons come with the app, so nothing loads from other websites.
 - Light and dark mode, following the computer's setting. A simple logo to begin with, which can change later.
 - English only at first. All wording is kept in one place, so it can be translated later.
@@ -32,6 +33,7 @@ One place to talk to agents and manage them.
 
 - [ ] Pause everything holds running jobs before their next action and prevents new work, until you press Resume.
 - [ ] Every feature can be used from the web app.
+- [ ] An agent answers a question about an attached PDF and about an attached photo of a bill.
 - [ ] After an agent does something, Activity shows it in words that need no technical knowledge.
 - [ ] Filters find everything one agent did on one day, and everything that failed.
 - [ ] Every screen can be read in light and dark mode.

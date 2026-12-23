@@ -12,6 +12,8 @@ Whoever hosts NetroBot knows it is running and can recover it.
 - Backups cover every workspace, building on the scheduled backups in [015](015-safe-updates.md), and old ones are removed.
 - The admin is told when something fails.
 
+Backups can also be kept in cloud storage.
+
 ## Done when
 
 - [ ] A backup restores to a clean computer.

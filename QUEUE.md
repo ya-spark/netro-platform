@@ -44,16 +44,20 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [066 Security and community files](docs/specs/066-security-and-community-files.md) | netrobot | 001 | Queued |
 | [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | Queued |
 
-## 2. Everyday extras
+## 2. After the MVP, in netrobot
 
-More for one person, after the MVP. The repo is not decided. The suggestion is `netrobot`, soon after launch.
+Plugins and updates to the open source NetroBot, after the MVP.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [019 Agent task list](docs/specs/019-agent-task-list.md) | Undecided | 006 | Queued |
-| [020 Live activity](docs/specs/020-live-activity.md) | Undecided | 019, 007 | Queued |
-| [021 Workflows](docs/specs/021-workflows.md) | Undecided | 011, 013, 020 | Queued |
-| [022 Files and commands](docs/specs/022-files-and-commands.md) | Undecided | 011 | Queued |
+| [019 Agent task list](docs/specs/019-agent-task-list.md) | netrobot | 006 | Queued |
+| [020 Live activity](docs/specs/020-live-activity.md) | netrobot | 019, 007 | Queued |
+| [021 Workflows](docs/specs/021-workflows.md) | netrobot | 011, 013, 020 | Queued |
+| [022 Files and commands](docs/specs/022-files-and-commands.md) | netrobot | 011 | Queued |
+| [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobot | 021, 013 | Queued |
+| [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | Queued |
+| [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | Queued |
+| [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | Queued |
 
 ## 3. Platform base
 
@@ -71,18 +75,15 @@ Agents and workflows run while the user is away.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netro-platform | 021, 023 | Queued |
 | [027 Automation history](docs/specs/027-automation-history.md) | netro-platform | 013, 026 | Queued |
 | [028 Briefings](docs/specs/028-briefings.md) | netro-platform | 013, 023 | Queued |
 
-## 5. Channels and API
+## 5. Access for other apps
 
-Users talk to NetroBot from anywhere.
+Other apps can talk to chosen agents.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [029 Slack](docs/specs/029-slack.md) | netro-platform | 016, 025 | Queued |
-| [030 Discord](docs/specs/030-discord.md) | netro-platform | 016, 025 | Queued |
 | [031 Access for other apps](docs/specs/031-access-for-other-apps.md) | netro-platform | 025 | Queued |
 
 ## 6. Teams and projects
@@ -110,7 +111,6 @@ Users get help with coding, research and job applications.
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
 | [043 Sandboxes](docs/specs/043-sandboxes.md) | netro-platform | 022, 025 | Queued |
-| [044 Browser control](docs/specs/044-browser-control.md) | netro-platform | 043 | Queued |
 | [045 Replay](docs/specs/045-replay.md) | netro-platform | 020, 023 | Queued |
 | [046 Simulation mode](docs/specs/046-simulation-mode.md) | netro-platform | 021, 045 | Queued |
 | [047 More models with backup](docs/specs/047-more-models-with-backup.md) | netro-platform | 004, 034 | Queued |
@@ -140,4 +140,8 @@ NetroBot can be hosted for many people, and plugins shared.
 
 061, a basic open runtime, was dropped because LangGraph and Strands are open source.
 
-No specs yet: importing memories from OpenClaw soon after launch, more runtimes, such as ones that use a ChatGPT or Claude subscription, Outlook, WhatsApp, voice, meetings with several agents, images and video, phone and desktop apps, and phone and desktop control.
+No specs yet, for `netrobot`: WhatsApp, Signal, voice notes and talk mode, computer control, deep research, meeting notes, image and video creation, skill suggestions learned from chats, importing from OpenClaw or Claude soon after launch, more runtimes, such as ones that use a ChatGPT or Claude subscription, Outlook, and phone and desktop control.
+
+No specs yet, for `netro-platform`: meetings with several agents, shared dashboards and shared chat links.
+
+[Dropped unless users ask](docs/PLAN.md#dropped-unless-users-ask).

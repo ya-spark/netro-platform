@@ -2,8 +2,8 @@
 
 Users can set steps that run the same way every time.
 
-- **Step:** 2. Everyday extras
-- **Repo:** undecided. Suggested: `netrobot`, soon after the MVP
+- **Step:** 2. After the MVP, in netrobot
+- **Repo:** `netrobot`
 - **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md), [013 Schedules](013-schedules.md), [020 Live activity](020-live-activity.md)
 
 ## What it does

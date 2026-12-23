@@ -171,7 +171,7 @@ NetroBot is written in TypeScript throughout, which can be revisited. It starts 
 
 ### 9. Channels
 
-- Web chat is part of the web app, and every other channel is a plugin. The first version has web chat, Telegram, Slack and Discord. WhatsApp comes next.
+- Web chat is part of the web app, and every other channel is a plugin. The MVP has web chat and Telegram. Slack, Discord, WhatsApp and Signal come later, as plugins.
 - Each chat goes to one agent at a time, and can be switched to another.
 - New senders are blocked until approved.
 
@@ -197,16 +197,37 @@ The work is split between three repos. `netrobot` is the open source MVP for one
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, starter and community agents, Claude, OpenAI, Gemini and Ollama models, AI costs with a monthly cap, two runtimes (LangGraph and Strands), memory, main assistant, gateways, permissions and approvals, Gmail, web search, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, easy install, safe updates with backup and rollback, scheduled backups, GitHub Pages site | Ask one assistant to get their inbox sorted and replies drafted |
-| 2. Everyday extras | Undecided | Task lists, live activity, workflows, files and commands | Do more with their own assistant |
+| 1. MVP | netrobot | Sign-in and setup, web chat, starter and community agents, Claude, OpenAI, Gemini and Ollama models, AI costs with a monthly cap, two runtimes (LangGraph and Strands), memory, main assistant, gateways, permissions and approvals, Gmail, web search, opening a web page from a link, reading PDFs and images, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, easy install, safe updates with backup and rollback, scheduled backups, GitHub Pages site | Ask one assistant to get their inbox sorted and replies drafted |
+| 2. After the MVP | netrobot | Task lists, live activity, workflows, files and commands, browser control, new-email triggers, webhooks and conditions, Slack, Discord | Do more with their own assistant, and reach it from more places |
 | 3. Platform base | netro-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
-| 4. Automation | netro-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
-| 5. Channels and API | netro-platform | Slack, Discord, access for other apps | Talk to it from anywhere |
+| 4. Automation | netro-platform | Automation history, briefings | See what ran while they were away |
+| 5. Access for other apps | netro-platform | Access for other apps | Connect their own apps to chosen agents |
 | 6. Teams and projects | netro-platform | Teams, projects, goals, orchestrator, supervisor, health scores, human partners, hand-offs, handover notes, forking, artifacts, helper agents, task board, usage tracking, spending limits | Run marketing, sales and developer agents together |
-| 7. Doing more | netro-platform | Sandboxes, browser control, replay, simulation mode, more models with backup | Use it for coding, research and job applications |
-| 8. Community and hosting | netro-platform | Packages with plugins, agent marketplace, other people joining teams and projects, groups and sharing, Firebase, health checks, backups of every workspace | Host it for many people and share plugins |
+| 7. Doing more | netro-platform | Sandboxes, replay, simulation mode, more models with backup | Use it for coding, research and job applications |
+| 8. Community and hosting | netro-platform | Packages with plugins, agent marketplace, other people joining teams and projects, groups and sharing, Firebase, health checks, backups of every workspace, cloud backup storage | Host it for many people and share plugins |
 
-WhatsApp comes next. Voice, meetings where the user and several agents talk together, images and video, phone and desktop apps, and phone and desktop control come later.
+### Later, in `netrobot`
+
+Added as plugins or updates after the MVP. Those without an item number in the [queue](../QUEUE.md) have no spec yet.
+
+- WhatsApp, Slack, Discord and Signal
+- Voice notes and talk mode
+- Browser and computer control, and file and command running
+- Triggers from new email or webhooks, workflows and a task board
+- Deep research, meeting notes, and image and video creation
+- Skill suggestions learned from chats, and importing from Claude or OpenClaw
+
+### Platform, paid
+
+- Agent teams and coordination boards
+- Shared dashboards, shared chat links and many users
+- Isolated sandboxes and cloud backup storage
+
+### Dropped unless users ask
+
+- Mac, phone and watch apps
+- The smaller channels: Matrix, Zalo, Nostr, LINE, Tlon, IRC, Synology Chat, Feishu and iMessage
+- Fast mode, a "dreaming" memory diary, approvals by emoji and public chat links
 
 The [queue](../QUEUE.md) splits these steps into items, each with its own spec.
 
@@ -363,12 +384,11 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 - [ ] Before NetroFlow is published, which is not part of the MVP, a lawyer checks the [draft NetroFlow EULA](legal/NETROFLOW-EULA-DRAFT.md), and Yaseen answers the questions at its end.
 - [ ] Before launch, ask Google or a lawyer how long chats that quote an email may be kept, under [Google's rules for AI tools](specs/012-gmail.md#googles-rules-for-ai-agents).
 - [ ] Before a wide launch, someone outside the project [checks the security](specs/066-security-and-community-files.md).
-- [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP. Yaseen will plan this later.
 - [ ] The platform's public name. Suggested: Netro Platform. Yaseen will plan this later.
 
 ## OpenClaw checklist
 
-Every OpenClaw area reviewed has a place in NetroBot. “First” means the first version, which is steps 1 to 8 of the build order.
+Each OpenClaw area reviewed, and where it goes. “First” means steps 1 to 8 of the build order. Some are [dropped unless users ask](#dropped-unless-users-ask).
 
 | OpenClaw capability | Plan area | Timing |
 | --- | --- | --- |
@@ -393,11 +413,11 @@ Every OpenClaw area reviewed has a place in NetroBot. “First” means the firs
 | [Health checks](https://github.com/openclaw/openclaw/blob/main/docs/gateway/health.md) and [backups](https://github.com/openclaw/openclaw/blob/main/docs/cli/backup.md) | 6 | First |
 | [Web interface](https://github.com/openclaw/openclaw/blob/main/docs/web/control-ui.md) | 7 | First |
 | [Dashboards](https://github.com/openclaw/openclaw/blob/main/docs/web/dashboards.md), [voice](https://github.com/openclaw/openclaw/blob/main/docs/nodes/talk.md) and [terminal interface](https://github.com/openclaw/openclaw/blob/main/docs/web/tui.md) | 7 | Later |
-| [Phone and desktop apps](https://github.com/openclaw/openclaw/blob/main/docs/platforms/index.md) | 7 | Later |
+| [Phone and desktop apps](https://github.com/openclaw/openclaw/blob/main/docs/platforms/index.md) | 7 | Mac and phone apps dropped unless users ask |
 | [Sessions that follow you](https://github.com/openclaw/openclaw/blob/main/docs/concepts/main-session.md) and [chat search](https://github.com/openclaw/openclaw/blob/main/docs/concepts/session-search.md) | 8 | First |
 | [Summarising long chats](https://github.com/openclaw/openclaw/blob/main/docs/concepts/compaction.md) | 8 | First |
 | [Helper agents](https://github.com/openclaw/openclaw/blob/main/docs/tools/subagents.md), [goals](https://github.com/openclaw/openclaw/blob/main/docs/tools/goal.md) and [steering](https://github.com/openclaw/openclaw/blob/main/docs/tools/steer.md) | 8 | First |
-| [33 channels](https://github.com/openclaw/openclaw/blob/main/docs/channels/index.md) | 9 | Four first, WhatsApp next, others later |
+| [33 channels](https://github.com/openclaw/openclaw/blob/main/docs/channels/index.md) | 9 | Web chat and Telegram first, Slack, Discord, WhatsApp and Signal later, smaller ones dropped unless users ask |
 | [Approving new senders](https://github.com/openclaw/openclaw/blob/main/docs/channels/pairing.md) and [group chats](https://github.com/openclaw/openclaw/blob/main/docs/channels/groups.md) | 9 | First |
 | [Schedules, webhooks and hooks](https://github.com/openclaw/openclaw/blob/main/docs/automation/index.md) | 10 | First |
 | [New-email triggers](https://github.com/openclaw/openclaw/blob/main/docs/automation/cron-jobs/gmail.md) | 10 | First, with Gmail |

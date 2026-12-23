@@ -2,9 +2,9 @@
 
 Agents can use websites that have no tool.
 
-- **Step:** 7. Doing more
-- **Repo:** `netro-platform`
-- **Needs:** [043 Sandboxes](043-sandboxes.md)
+- **Step:** 2. After the MVP, in netrobot
+- **Repo:** `netrobot`
+- **Needs:** [022 Files and commands](022-files-and-commands.md)
 
 ## What it does
 

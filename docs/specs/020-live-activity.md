@@ -2,8 +2,8 @@
 
 Users can see what every agent is doing now.
 
-- **Step:** 2. Everyday extras
-- **Repo:** undecided. Suggested: `netrobot`, soon after the MVP
+- **Step:** 2. After the MVP, in netrobot
+- **Repo:** `netrobot`
 - **Needs:** [019 Agent task list](019-agent-task-list.md), [007 Web app and chat](007-web-app-and-chat.md)
 
 ## What it does

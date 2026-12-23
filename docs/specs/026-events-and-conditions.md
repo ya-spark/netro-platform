@@ -2,9 +2,9 @@
 
 Work starts when something happens.
 
-- **Step:** 4. Automation
-- **Repo:** `netro-platform`
-- **Needs:** [021 Workflows](021-workflows.md), [023 Platform skeleton](023-platform-skeleton.md)
+- **Step:** 2. After the MVP, in netrobot
+- **Repo:** `netrobot`
+- **Needs:** [021 Workflows](021-workflows.md), [013 Schedules](013-schedules.md)
 
 ## What it does
 
