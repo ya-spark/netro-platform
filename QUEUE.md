@@ -31,7 +31,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006, 007 | In review |
 | [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | In review |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | In review |
-| [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | Queued |
+| [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | In review |
 | [018 Skills](docs/specs/018-skills.md) | netrobot | 006, 007 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
 | [065 Starter and community agents](docs/specs/065-starter-and-community-agents.md) | netrobot | 011, 012, 013, 017, 018 | Queued |
