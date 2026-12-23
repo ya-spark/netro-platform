@@ -1,6 +1,6 @@
 # Core and plugin interfaces
 
-NetroBot is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are drafted in [contracts.ts](contracts.ts).
+NetroBot is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are in [packages/contracts](https://github.com/ya-spark/netrobot/tree/main/packages/contracts/src).
 
 ## The core
 
@@ -130,7 +130,7 @@ A runtime plugin joins an agent framework to NetroBot. The MVP has two, [LangGra
 | Stop | At the next safe point. A tool already running may finish | Takes a stop signal | The core also refuses any further action |
 | Python needed | No | No | None |
 
-**Changes this makes to the interface**, to go into contracts.ts when [056](../specs/056-plugin-interfaces.md) starts:
+**Changes this makes to the interface**, made in [056](../specs/056-plugin-interfaces.md):
 
 1. Every tool call carries a call id that stays the same when it is tried again. The core returns the saved result if that call has already been done.
 2. The runtime gets a "continue" call that takes one or more answered approvals. It cannot rely on an event, because no plugin may depend on one.
