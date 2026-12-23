@@ -24,6 +24,34 @@ You read each draft and press **Send**.
 
 A card shows exactly what will happen, with four choices: **Allow once**, **Allow always**, **Deny once** and **Deny always**.
 
+## Finding your way around
+
+The left pane has who you talk to at the top, daily work in the middle, and things you change now and then at the bottom.
+
+```
+NetroBots
+─────────────────
++ New chat
+Netro              always first
+
+AGENTS
+  Inbox agent
+  Job agent
+  + New agent
+─────────────────
+Approvals     (2)  waiting for you
+Activity           what was done
+Schedules
+Memory
+Skills
+─────────────────
+Permissions
+Plugins
+Settings
+
+[ Pause everything ]
+```
+
 ## Doing more
 
 You say, "Also find me jobs every morning." Netro prepares a Job agent and a schedule, and you confirm them.

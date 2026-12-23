@@ -14,4 +14,5 @@ Work starts at the right time.
 ## Done when
 
 - [ ] Times follow your time zone, including daylight saving.
-- [ ] A run missed while the computer was off is reported, not silently skipped.
+- [ ] Pause everything also holds back schedules.
+- [ ] A run missed while the computer was off, or while everything was paused, is reported, not silently skipped.
