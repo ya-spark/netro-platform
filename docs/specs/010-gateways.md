@@ -21,6 +21,13 @@ Give tools short names, with no long ids in them. A small local model (qwen2.5 1
 
 ## Done when
 
-- [ ] Any standard MCP server can be added.
-- [ ] An agent cannot use a gateway it is not linked to.
-- [ ] With one tool signed in to two accounts, each gateway reaches only its own.
+- [x] Any standard MCP server can be added.
+- [x] An agent cannot use a gateway it is not linked to.
+- [x] With one tool signed in to two accounts, each gateway reaches only its own.
+
+## Decided while building
+
+- Tool servers and gateways are two lists under Plugins. A server is added by a command or a web address. A gateway is a named set of servers, each with its own account.
+- Account keys are typed as NAME=value lines and stored encrypted. For a web server they are sent as request headers.
+- Tools are named after what the server calls them. Two with the same name get the gateway's name in front.
+- Still to do: saying which tools of an added server delete or pay comes with 011. Until then every tool that does not say it only reads asks first. A gateway's own activity list is not built; the Activity screen covers it.
