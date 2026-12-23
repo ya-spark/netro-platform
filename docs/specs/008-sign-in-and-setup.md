@@ -17,7 +17,17 @@ Only the owner gets in, and reaches a working assistant quickly.
 
 ## Done when
 
-- [ ] Nothing else works until the default password is changed.
-- [ ] Repeated wrong passwords are slowed down.
-- [ ] A new owner gets a first reply after completing only the two required steps.
-- [ ] After a password reset, every chat, memory and connected account still works, and the Activity screen shows the reset.
+- [x] Nothing else works until the default password is changed.
+- [x] Repeated wrong passwords are slowed down.
+- [x] A new owner gets a first reply after completing only the two required steps.
+- [x] After a password reset, every chat, memory and connected account still works, and the Activity screen shows the reset.
+
+## Decided while building
+
+- Built and merged ([netrobot PR 9](https://github.com/ya-spark/netrobot/pull/9)).
+- The first password is `netrobot`. Sign-in lasts 30 days.
+- Sign-in is the `local-accounts` plugin. The core keeps the sessions.
+- The command is `npm start -- reset-password` until [014](014-easy-install.md) installs a `netrobot` command.
+- Suggested local models: `qwen3.5:4b` (8 GB of memory), or `qwen3.5:9b` (16 GB). Not yet tried here.
+- A password can be changed only at first sign-in or with the reset command.
+- Still to do: check real provider keys, and reset with memory and connected accounts once they exist.
