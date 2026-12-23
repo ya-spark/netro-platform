@@ -320,7 +320,7 @@ netro-platform/
 - The platform uses the core, and the core never mentions the platform.
 - Accounts, agents, runtime, memory, gateways and safety each have one active plugin. The platform's plugin of such a type therefore replaces the one from `netrobot` and does its job as well.
 - Changes to the core go into `netrobot` first, and changes to the runtime into `netroflow`. The platform is pinned to an exact version of each.
-- `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it, but that does not cover the NetroFlow package it installs. `netroflow` and `netro-platform` are proprietary.
+- `netrobot` uses the MIT licence, with copyright held by Yaseen M. It lets anyone use, change and sell it, but that does not cover the NetroFlow package it installs. `netroflow` and `netro-platform` are proprietary.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
 
 ### Where user data lives
@@ -346,7 +346,7 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 
 - [ ] Before launch, check the names NetroBots, Netro and NetroFlow for trademarks. Netro has not been checked at all yet. NetroFlow is one letter from NetFlow, a well-known name for network traffic software, so check it with care.
 - [ ] Anyone can publish tools, skills and templates that pass the scan. Every other type of plugin also needs a manual review, and only the admin can install it on a hosted NetroBots installation.
-- [ ] Before launch, a lawyer checks the [draft NetroFlow licence](legal/NETROFLOW-LICENSE-DRAFT.md), and Yaseen answers the questions at its end.
+- [ ] Before launch, a lawyer checks the [draft NetroFlow EULA](legal/NETROFLOW-EULA-DRAFT.md), and Yaseen answers the questions at its end.
 - [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP.
 
 ## OpenClaw checklist

@@ -17,7 +17,7 @@ NetroFlow runs agents, so they can hold a conversation, use tools and finish a j
 
 ## Done when
 
-- [ ] From its first commit, the `netroflow` repo has a notice that all rights are reserved. It must hold even if the repo is ever public.
+- [ ] From its first commit, the `netroflow` repo has the notice "Copyright (c) 2026 Yaseen M. All rights reserved." It must hold even if the repo is ever public.
 - [ ] Two messages sent quickly to one chat, from the web and from code acting as a channel, are answered one after the other, in order.
 - [ ] A conversation continues after a restart.
 - [ ] Stop ends a job before its next action.
