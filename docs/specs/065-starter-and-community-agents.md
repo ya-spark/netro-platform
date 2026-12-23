@@ -32,10 +32,17 @@ You can change them, or make your own from nothing. A tool that is not connected
 
 - [ ] Each starter agent does its job from start to finish on a test account.
 - [ ] Study tracker can be added from its link on the list, and used.
-- [ ] A package cannot give itself a permission, a schedule or a tool.
-- [ ] A ZIP cannot place files outside the agent's own folder, and a link cannot reach your home network.
-- [ ] An agent saved as a package and added again works the same, and a planted key and memory are not in it.
+- [x] A package cannot give itself a permission, a schedule or a tool.
+- [x] A ZIP cannot place files outside the agent's own folder, and a link cannot reach your home network.
+- [x] An agent saved as a package and added again works the same, and a planted key and memory are not in it.
 
 ## Not in this item
 
 Packages with code, and scanning, are in [051](051-plugin-and-agent-packages.md). Searching for agents inside NetroBot is in [052](052-agent-marketplace.md).
+
+## Decided while building
+
+- An agent package is `AGENT.md` (name, role, tools and schedule at the top, instructions below) with skills in `skills/<name>/`.
+- A suggested model is not followed: an added agent uses the model your other agents use.
+- The other boxes wait for a real account and AI model. The GitHub Pages list comes with 067.
+
