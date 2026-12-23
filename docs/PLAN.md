@@ -186,8 +186,8 @@ The work is split between two repos. `netrobot` is the open source MVP for one p
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, main assistant, gateways, permissions and approvals, Gmail, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask one assistant to get their inbox sorted and replies drafted |
-| 2. Everyday extras | Undecided | Telegram, web search, skills, task lists, live activity, workflows, files and commands | Do more with their own assistant |
+| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, main assistant, gateways, permissions and approvals, Gmail, web search, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask one assistant to get their inbox sorted and replies drafted |
+| 2. Everyday extras | Undecided | Task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
 | 5. Channels and API | netrobots-platform | Slack, Discord, access for other apps | Talk to it from anywhere |
@@ -226,8 +226,10 @@ netrobot/
 │   ├── memory/simple/           # second memory plugin
 │   ├── gateways/default/        # MCP connections
 │   ├── tools/gmail/
+│   ├── tools/web-search/
 │   ├── tools/manage/            # lets the main assistant manage NetroBots
 │   ├── channels/web-chat/
+│   ├── channels/telegram/
 │   ├── automation/schedules/
 │   └── safety/default/          # permission rules, approvals
 ├── templates/           # starter agents
@@ -275,7 +277,7 @@ netrobots-platform/
 
 - [ ] Before launch, check the names NetroBots and Netro for trademarks. Netro has not been checked at all yet.
 - [ ] Anyone can publish tools, skills and templates that pass the scan. Every other type of plugin also needs a manual review, and only the admin can install it on a hosted NetroBots installation.
-- [ ] Which of the everyday extras in step 2 go in the MVP.
+- [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP.
 
 ## OpenClaw checklist
 

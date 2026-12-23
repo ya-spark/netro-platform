@@ -3,7 +3,7 @@
 An agent works through its jobs in order, and the user can see them.
 
 - **Step:** 2. Everyday extras
-- **Repo:** undecided, `netrobot` or `netrobots-platform`
+- **Repo:** undecided. Suggested: `netrobot`, soon after the MVP
 - **Needs:** [006 Agents and templates](006-agents-and-templates.md)
 
 ## What it does

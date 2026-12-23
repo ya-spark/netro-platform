@@ -28,21 +28,21 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006 | Queued |
 | [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
+| [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | Queued |
+| [018 Skills](docs/specs/018-skills.md) | netrobot | 006 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |
+| [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | Queued |
 | [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 054 | Queued |
 | [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014 | Queued |
 
 ## 2. Everyday extras
 
-Each of these is still to be placed: in the MVP, or in the platform.
+More for one person, after the MVP. The repo is not decided. The suggestion is `netrobot`, soon after launch.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [016 Telegram](docs/specs/016-telegram.md) | Undecided | 007, 011, 054 | Queued |
-| [017 Web search](docs/specs/017-web-search.md) | Undecided | 010 | Queued |
-| [018 Skills](docs/specs/018-skills.md) | Undecided | 006 | Queued |
 | [019 Agent task list](docs/specs/019-agent-task-list.md) | Undecided | 006 | Queued |
 | [020 Live activity](docs/specs/020-live-activity.md) | Undecided | 019, 007 | Queued |
 | [021 Workflows](docs/specs/021-workflows.md) | Undecided | 011, 013 | Queued |
