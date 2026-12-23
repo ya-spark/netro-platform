@@ -2,8 +2,8 @@
 
 Agents can work with real files and commands on the user's computer.
 
-- **Step:** 2. Everyday extras
-- **Repo:** undecided. Suggested: `netrobot`, soon after the MVP
+- **Step:** 2. After the MVP, in netrobot
+- **Repo:** `netrobot`
 - **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md)
 
 ## What it does
