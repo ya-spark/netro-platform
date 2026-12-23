@@ -33,3 +33,11 @@ You add, replace and delete any plugin in the web app.
 ## Not in this item
 
 Scanning packages, sharing agents together with plugins, and the marketplace are in [051](051-plugin-and-agent-packages.md) and [052](052-agent-marketplace.md).
+
+## Decided while building
+- Plugins are added from a ZIP or link into the data folder's plugins folder. Nothing in it runs before the owner adds it.
+- Replacing the sign-in or permissions plugin, or going back on one, asks for the password.
+- A model provider that an agent uses cannot be deleted until the agent uses another.
+- Deleting asks separately whether to delete the plugin's data and saved keys.
+- Not built yet: showing the versions of an installed plugin and updating one in place (delete and add again).
+
