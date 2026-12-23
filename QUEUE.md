@@ -40,7 +40,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | In review |
 | [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 016, 054 | In review |
 | [014 Easy install](docs/specs/014-easy-install.md) | netrobot | 008 | In review |
-| [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | Queued |
+| [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | In review |
 | [066 Security and community files](docs/specs/066-security-and-community-files.md) | netrobot | 001 | Queued |
 | [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | Queued |
 
