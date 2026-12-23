@@ -10,12 +10,17 @@ Passwords and keys stay hidden, and every action leaves a record.
 
 - Passwords and keys are encrypted.
 - The AI never receives them. Tools use them on its behalf.
-- Every agent action is logged with what, when and the result.
+- Everything Netro, each agent and each plugin does through NetroBots is logged, and so are changes you make yourself. That includes actions that failed or were refused.
+- Each entry says who did it, what, when, the result, and the rule or person that allowed or refused it. It keeps the rule's wording, so it still makes sense after the rule is changed or deleted.
+- Entries cannot be edited, by plugins or by agents.
 
 ## Done when
 
 - [ ] A test searches AI requests, logs and chats for a planted key, and finds nothing.
+- [ ] A failed action and a refused action each leave an entry.
+- [ ] A plugin that tries to change or remove an entry is refused.
 
 ## To decide
 
 - Where the main encryption key is kept.
+- How long entries are kept, and how the owner clears old ones.
