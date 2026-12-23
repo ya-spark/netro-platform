@@ -8,7 +8,7 @@ The work for both repos, in order. Take the first queued item whose needs are do
 
 ## 1. MVP
 
-One person chats with a main assistant on their own computer, which gets their inbox sorted and replies drafted.
+One person chats with Netro, the main assistant, on their own computer, which gets their inbox sorted and replies drafted.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ One person chats with a main assistant on their own computer, which gets their i
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |
-| [059 Main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 054 | Queued |
+| [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 054 | Queued |
 | [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014 | Queued |
 

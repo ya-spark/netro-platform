@@ -1,0 +1,38 @@
+# What using NetroBots is like
+
+This is a draft of the experience the MVP should give one person. Most people only ever talk to Netro, their main assistant. The screens are there when they want the details.
+
+## The first few minutes
+
+You install NetroBots with one command, set a password, and add an AI key or a local model. Netro says hello and asks:
+
+> What would you like help with first?
+
+## Getting set up
+
+You say, "Sort my inbox." Netro suggests an Inbox agent and shows what it would be able to do. You click to confirm, and connect Gmail.
+
+## Every day
+
+You open one chat. Netro says:
+
+> 12 new emails. 3 need you, and I've drafted replies.
+
+You read each draft and press **Send**.
+
+## When permission is needed
+
+A card shows exactly what will happen, with four choices: **Allow once**, **Allow always**, **Deny once** and **Deny always**.
+
+## Doing more
+
+You say, "Also find me jobs every morning." Netro prepares a Job agent and a schedule, and you confirm them.
+
+## Staying in control
+
+Ask "What did you do today?" or say "Stop everything" at any time. Agents, Plugins, Permissions and Activity each have their own screen.
+
+## What this depends on
+
+- Finding jobs needs web search, [017](specs/017-web-search.md), which has not been placed in the MVP yet.
+- Everything else here is in the MVP items of the [queue](../QUEUE.md).
