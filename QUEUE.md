@@ -29,7 +29,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | Queued |
-| [018 Skills](docs/specs/018-skills.md) | netrobot | 006 | Queued |
+| [018 Skills](docs/specs/018-skills.md) | netrobot | 006, 007 | Queued |
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |
 | [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | Queued |
