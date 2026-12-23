@@ -9,9 +9,11 @@ Anyone can install NetroBots.
 ## What it does
 
 - One command, or a Docker image.
+- The program and the user's [data folder](../PLAN.md#where-user-data-lives) are kept apart. With Docker, the data folder is on the computer, not inside the container.
 - The guided setup opens on first run.
 
 ## Done when
 
 - [ ] Installation works on clean Windows, Mac and Linux computers.
+- [ ] Removing NetroBots keeps the data folder unless the user asks to delete it.
 - [ ] By default it can be reached only from the same computer.

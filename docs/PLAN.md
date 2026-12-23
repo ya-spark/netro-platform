@@ -271,12 +271,32 @@ netrobots-platform/
 └── tests/
 ```
 
-- Chats, memories, keys and added plugins are kept in a separate data folder on the user's computer, so updates never overwrite them.
+- User data is never in the repo. It is in a [data folder](#where-user-data-lives) of its own.
+- Guides for users are in `docs/` in `netrobot`. The queue, plan and specs are only in `netrobots-platform`.
 - Every plugin lives in `plugins/<type>/<name>/`, in both repos. The ones that come with NetroBots can be replaced like any other.
 - The platform uses the core, and the core never mentions the platform.
 - Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
 - `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it. `netrobots-platform` is proprietary.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
+
+### Where user data lives
+
+In the MVP, everything belonging to the user is in one folder, `.netrobot` in their home folder. They can choose another place. An update never overwrites it, and removing NetroBots leaves it in place unless they ask to delete it.
+
+```
+~/.netrobot/
+├── netrobot.db          # chats, memories, agents, rules, schedules, activity history, encrypted keys
+├── files/               # documents people upload or agents create
+├── plugins/             # plugins the user added
+├── plugin-data/         # a private folder for each plugin
+├── skills/              # skills the user added or accepted
+├── backups/
+└── logs/                # technical logs for finding faults, not the activity history
+```
+
+- Only the user's own account on the computer can open the folder.
+- The main encryption key is never saved in a backup beside the data it unlocks. Where it is kept is decided in [003](specs/003-secrets-and-activity-log.md).
+- The platform keeps the same kinds of data for each workspace, in PostgreSQL and file storage on its server.
 
 ## To confirm
 
