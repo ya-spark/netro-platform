@@ -31,10 +31,17 @@ One place to talk to agents and manage them.
 
 ## Done when
 
-- [ ] Pause everything holds running jobs before their next action and prevents new work, until you press Resume.
+- [x] Pause everything holds running jobs before their next action and prevents new work, until you press Resume.
 - [ ] Every feature can be used from the web app.
 - [ ] An agent answers a question about an attached PDF and about an attached photo of a bill.
-- [ ] After an agent does something, Activity shows it in words that need no technical knowledge.
+- [x] After an agent does something, Activity shows it in words that need no technical knowledge.
 - [ ] Filters find everything one agent did on one day, and everything that failed.
-- [ ] Every screen can be read in light and dark mode.
+- [x] Every screen can be read in light and dark mode.
 - [ ] It works in a phone's browser and with a keyboard only.
+
+## Decided while building
+
+- Built and merged ([netrobot PR 7](https://github.com/ya-spark/netrobot/pull/7)): chat, approvals, activity, plugin keys and settings, agent editing and Pause everything.
+- Until [008](008-sign-in-and-setup.md) there is no sign-in. The app answers only a browser on the same computer.
+- Still to do: filtering Activity by plugin, opening an entry to see its job, and checking attached PDFs and photos with a real model.
+- Models on Ollama read pictures but not PDFs, and say so.

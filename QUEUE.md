@@ -24,7 +24,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [004 AI model](docs/specs/004-ai-model.md) | netrobot | 057 | In review |
 | [005 Agent runtime, on LangGraph](docs/specs/005-agent-runtime.md) | netrobot | 004 | In review |
 | [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005 | Done |
-| [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | Queued |
+| [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | In review |
 | [064 AI costs and monthly cap](docs/specs/064-ai-costs-and-monthly-cap.md) | netrobot | 005, 007 | Queued |
 | [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007, 058 | Queued |
 | [009 Memory](docs/specs/009-memory.md) | netrobot | 006, 007 | Queued |
