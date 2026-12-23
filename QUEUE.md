@@ -124,4 +124,8 @@ NetroBots can be hosted for many people, and plugins shared.
 
 ## Later
 
+| Item | Repo | Needs | Status |
+| --- | --- | --- | --- |
+| [061 Basic open runtime](docs/specs/061-basic-open-runtime.md), only if people ask | netrobot | 056, 060 | Queued |
+
 No specs yet: WhatsApp, voice, meetings with several agents, images and video, phone and desktop apps, and phone and desktop control.

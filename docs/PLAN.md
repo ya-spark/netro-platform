@@ -157,7 +157,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 - NetroFlow is NetroBots’ own runtime plugin. It runs agents, and is separate from workflows.
 - NetroFlow is proprietary and free to use, but nobody may sell or change it. Its source is in a private repo of its own, `netroflow`, which is empty until item 005 starts. `netrobot` stays MIT and installs a ready-built NetroFlow package during setup. No NetroFlow source or design goes into `netrobot`.
-- The runtime interface is open, so anyone can write another runtime and use it instead.
+- The runtime interface is open, so anyone can write another runtime and use it instead. Until someone does, `netrobot` cannot run agents without NetroFlow, and its README says so. A basic open runtime, [061](specs/061-basic-open-runtime.md), is planned for later if people ask for it.
 - Each chat handles one message at a time, so an agent's actions in it cannot collide.
 - Each agent has one main conversation that continues across channels, plus separate chats when wanted. Memory is shared between them.
 - An agent can use helper agents for big jobs. Helpers get only the tools and memory that agent already has.
