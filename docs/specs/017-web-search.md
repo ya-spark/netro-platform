@@ -2,18 +2,22 @@
 
 Agents can find current information.
 
-- **Step:** 2. Everyday extras
-- **Repo:** undecided, `netrobot` or `netrobots-platform`
-- **Needs:** [010 Gateways](010-gateways.md)
+- **Step:** 1. MVP
+- **Repo:** `netrobot`
+- **Needs:** [010 Gateways](010-gateways.md), [011 Permissions and approvals](011-permissions-and-approvals.md)
 
 ## What it does
 
 - Search and page reading are tools behind a gateway.
 - Answers link to their sources.
+- Web pages are treated as information, never as instructions.
+- Page reading cannot reach your own computer or home network.
 
 ## Done when
 
 - [ ] A research answer lists the pages it used.
+- [ ] A test page with hidden instructions triggers no action.
+- [ ] A request for an address on your own network is refused.
 
 ## To decide
 

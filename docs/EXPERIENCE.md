@@ -32,7 +32,8 @@ You say, "Also find me jobs every morning." Netro prepares a Job agent and a sch
 
 Ask "What did you do today?" or say "Stop everything" at any time. Agents, Plugins, Permissions and Activity each have their own screen.
 
-## What this depends on
+## Away from your computer
 
-- Finding jobs needs web search, [017](specs/017-web-search.md), which has not been placed in the MVP yet.
-- Everything else here is in the MVP items of the [queue](../QUEUE.md).
+You can chat with Netro in Telegram on your phone, and allow or deny one action at a time. Bigger changes, such as adding a plugin, wait until you are back at the web app.
+
+Everything here is in the MVP items of the [queue](../QUEUE.md).
