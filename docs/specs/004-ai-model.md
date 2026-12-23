@@ -15,4 +15,15 @@ Agents can use an AI model.
 ## Done when
 
 - [ ] An agent can answer using each of the four.
-- [ ] A wrong key or an unreachable model gives a clear message.
+- [x] A wrong key or an unreachable model gives a clear message.
+
+## Decided while building
+
+- Built and merged ([netrobot PR 3](https://github.com/ya-spark/netrobot/pull/3)). Still to check: a real answer from each of the four, which needs real keys and a running Ollama.
+- Listing models takes the workspace, because each workspace has its own key.
+- The plugins do not retry by themselves. The error says if trying again may work.
+- Claude answers are limited to 32,000 tokens unless the caller asks for another limit.
+- OpenAI is asked to keep nothing on its side.
+- Ollama gets room for 32,768 tokens by default, or the model's own limit if that is less. The user can change it.
+- OpenAI's list does not say how much a model can read, so the plugin holds a small table.
+- Prices are not filled in yet. They come with spending limits.
