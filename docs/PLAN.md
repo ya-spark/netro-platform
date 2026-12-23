@@ -155,6 +155,8 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 8. Agent runtime and sessions
 
+- The runtime that comes with NetroBots is a plugin called NetroFlow. It runs agents, and is separate from workflows.
+- Each chat handles one message at a time, so an agent's actions in it cannot collide.
 - Each agent has one main conversation that continues across channels, plus separate chats when wanted. Memory is shared between them.
 - An agent can use helper agents for big jobs. Helpers get only the tools and memory that agent already has.
 - Each job has a spending limit, and pauses to ask before going over it. A running job can be redirected or stopped. When an agent is unsure, it says so and asks instead of guessing.
@@ -248,7 +250,7 @@ netrobot/
 ├── plugins/             # one folder for each type, then one for each plugin
 │   ├── accounts/local/          # one local user, sign-in
 │   ├── agents/default/          # agents from templates
-│   ├── runtime/default/         # conversations, running agents
+│   ├── runtime/netroflow/       # NetroFlow: conversations, running agents
 │   ├── models/                  # AI providers, one folder for each
 │   ├── memory/default/
 │   ├── memory/simple/           # second memory plugin
@@ -329,7 +331,7 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 
 ## To confirm
 
-- [ ] Before launch, check the names NetroBots and Netro for trademarks. Netro has not been checked at all yet.
+- [ ] Before launch, check the names NetroBots, Netro and NetroFlow for trademarks. Netro has not been checked at all yet. NetroFlow is one letter from NetFlow, a well-known name for network traffic software, so check it with care.
 - [ ] Anyone can publish tools, skills and templates that pass the scan. Every other type of plugin also needs a manual review, and only the admin can install it on a hosted NetroBots installation.
 - [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP.
 
