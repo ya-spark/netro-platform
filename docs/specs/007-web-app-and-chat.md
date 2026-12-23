@@ -10,7 +10,12 @@ One place to talk to agents and manage them.
 
 - Chat shows a card for each agent, and opens on Netro, the main assistant, once [059](059-main-assistant.md) is built. The card of the agent that is speaking lights up.
 - Chat shows each step an agent takes and the tools it calls.
-- Screens for chat, agents, tools, memory, permissions and approvals, activity, and settings.
+- The left pane is the way to every screen, laid out as in the [draft experience](../EXPERIENCE.md#finding-your-way-around):
+  - Top: New chat, Netro, then each agent. Clicking one opens its chat, with past chats inside.
+  - Middle: Approvals with a count of what is waiting, Activity, Schedules, Memory and Skills.
+  - Bottom: Permissions, Plugins and Settings. Gmail, Telegram and AI providers are all under Plugins.
+  - **Pause everything** is always visible, and stops all agents with one click.
+  - Each entry appears once its item is built. On a phone, the pane folds into a menu button.
 - The Activity screen is the history of what Netro, each agent and each plugin did, newest first and in plain words:
   - Each entry shows the time, who did it, the result, and the rule or person that allowed or refused it.
   - Filter by agent, plugin, date and result, or search the text.
@@ -19,6 +24,7 @@ One place to talk to agents and manage them.
 
 ## Done when
 
+- [ ] Pause everything stops running agents and prevents new work until you resume.
 - [ ] Every feature can be used from the web app.
 - [ ] After an agent does something, Activity shows it in words that need no technical knowledge.
 - [ ] Filters find everything one agent did on one day, and everything that failed.

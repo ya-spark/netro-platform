@@ -149,8 +149,9 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 7. Web app
 
-- The first version has nine screens: chat; agents with their teams and projects; tools and community; plugins; memory; workflows and automations; permissions and approvals; activity; and settings.
-- A sidebar holds the workspace switcher and the screens, and folds into a menu on a phone. Chat opens on Netro, the main assistant, beside cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. The main assistant is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
+- The MVP's left pane has chat with Netro and each agent at the top, then approvals, activity, schedules, memory and skills, then permissions, plugins and settings. **Pause everything** is always visible. The [draft experience](EXPERIENCE.md#finding-your-way-around) shows it.
+- The platform adds screens for teams and projects, workflows, and the community.
+- On a phone the left pane folds into a menu. The platform adds a workspace switcher to it. Chat opens on Netro, the main assistant, beside cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. The main assistant is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
 
 ### 8. Agent runtime and sessions
 
@@ -233,8 +234,11 @@ netrobot/
 │   ├── automation/schedules/
 │   └── safety/default/          # permission rules, approvals
 ├── templates/           # starter agents
+├── skills/              # starter skills
 ├── docs/                # user guides only
-└── tests/
+├── tests/               # tests of the whole app
+├── scripts/             # start script
+└── eslint/              # keeps plugins separate from each other
 ```
 
 **`netrobots-platform`**, private
@@ -267,6 +271,7 @@ netrobots-platform/
 └── tests/
 ```
 
+- Chats, memories, keys and added plugins are kept in a separate data folder on the user's computer, so updates never overwrite them.
 - Every plugin lives in `plugins/<type>/<name>/`, in both repos. The ones that come with NetroBots can be replaced like any other.
 - The platform uses the core, and the core never mentions the platform.
 - Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
