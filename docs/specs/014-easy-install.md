@@ -32,3 +32,10 @@ Anyone can install NetroBot, without knowing how computers work.
 
 - Whether to pay for the signing certificates that stop Windows and Mac from warning people about the installer. Check the current cost when this item starts.
 - How the connection from another device is encrypted.
+
+## Decided while building
+- Downloads carry their own Node.js: a Windows installer, a Mac disk image, a Linux archive, a one-line installer and a Docker image. The Package workflow builds and starts them on each system.
+- A release is made when a version tag is pushed. None has been pushed yet.
+- Signing certificates are not bought, so Windows and Mac warn on first open. This is for Yaseen to decide.
+- Another device connects over HTTPS with a certificate made on the computer. It warns once.
+- Not yet tried by a person on a clean computer or a real phone.
