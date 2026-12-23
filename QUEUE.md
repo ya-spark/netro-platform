@@ -132,6 +132,9 @@ NetroBot can be hosted for many people, and plugins shared.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
+| [068 LinkedIn posting](docs/specs/068-linkedin-posting.md) | netrobot | 010, 011, 054 | Queued |
+| [069 Instagram posting](docs/specs/069-instagram-posting.md) | netrobot | 010, 011, 054, 068 | Queued |
+| [070 Facebook Page posting](docs/specs/070-facebook-page-posting.md) | netrobot | 010, 011, 054, 069 | Queued |
 | [063 NetroFlow runtime](docs/specs/063-netroflow-runtime.md) | netroflow | 005, 062 | Queued |
 | [060 NetroFlow package and licence](docs/specs/060-netroflow-package.md) | netroflow | 063 | Queued |
 
