@@ -18,3 +18,9 @@ Agents can run on Strands instead of LangGraph.
 - [ ] Chats carry on after switching from LangGraph to Strands and back.
 - [ ] Before a switch, jobs still waiting are listed, and you choose to finish or cancel them.
 - [ ] An interrupted tool call that is started again does not act twice.
+
+## Decided while building
+- Queue, waiting, pausing, context and safe reading moved into `@netrobot/plugin-sdk/agent`, shared by both runtimes. Each framework only asks the model and runs tools.
+- Strands keeps its work in memory, so the job's state is saved by the plugin: the model's answer is stored before its tools run, so a restart repeats the same call ids and nothing acts twice.
+- The Plugins screen gained "Use X instead" for any installed plugin of a type that has one. Unfinished jobs are listed first.
+- Not checked with a real AI model.
