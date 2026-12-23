@@ -30,3 +30,8 @@ People can report problems safely, ask for help and contribute.
 ## To decide
 
 - Who does the outside check, and what it may cost.
+
+## Decided while building
+- Added SECURITY.md, CONTRIBUTING.md, a code of conduct, issue forms, code scanning, an npm audit check and weekly update suggestions.
+- Yaseen has to turn on, in the repository's settings: private vulnerability reporting, secret scanning with push protection, and Discussions. Claude cannot change settings.
+- The outside security check is not done.
