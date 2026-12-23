@@ -24,7 +24,7 @@ As you trust it with more, you add agents to a project and give them a goal. The
 
 ## Where it is going
 
-- **The MVP**, `netrobot`, is a small open source assistant that one person runs on their own computer. It starts with email.
+- **The MVP**, `netrobot`, is a small open source assistant that one person runs on their own computer. Its runtime, NetroFlow, is free to use but not open source. It starts with email.
 - **The platform**, `netrobots-platform`, is proprietary and builds on the MVP. It adds more users, automation, more channels, teams and projects, then hosting for many people and a marketplace for agents.
 
 The [plan](PLAN.md) has the details, and the [queue](../QUEUE.md) has the work.
