@@ -42,7 +42,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [014 Easy install](docs/specs/014-easy-install.md) | netrobot | 008 | In review |
 | [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | In review |
 | [066 Security and community files](docs/specs/066-security-and-community-files.md) | netrobot | 001 | In review |
-| [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | Queued |
+| [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | In review |
 
 ## 2. After the MVP, in netrobot
 
