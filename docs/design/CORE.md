@@ -30,8 +30,8 @@ The core has no AI, memory, chat or email features of its own.
 | Agents | One | Create, change and delete agents, and templates | Yes |
 | Runtime | One | Start, watch, redirect and stop jobs, and keep chats | Yes |
 | Memory | One | Save, recall, list, change and delete | Yes |
-| Gateways | One | Group tools, set rules for each agent, pass on calls | Yes |
-| Safety | One | Decide on each action, and handle approvals | Yes |
+| Gateways | One | Group tools, link them to agents, pass on calls | Yes |
+| Safety | One | Decide on each action, keep the permission rules, and handle approvals | Yes |
 | Models | Many | List models, and run one with live output | No data |
 | Tools | Many | Any MCP server | Its sign-ins stay with it |
 | Channels | Many | Receive and send messages | Its sign-ins stay with it |
@@ -63,12 +63,43 @@ The core reads the manifest without running the plugin. That lets the Plugins sc
 
 A separate process protects against mistakes, not against a harmful plugin. On a user's own computer, a harmful plugin could still read files or use the network without asking. Node.js says the same of [its own permission feature](https://nodejs.org/api/permissions.html). Full protection needs the sandboxes in [043](../specs/043-sandboxes.md). Until then, the Plugins screen must say that adding a plugin is like installing any program.
 
-## Permissions
+## What plugins may do
 
 - A plugin lists what it needs: other plugin types, events, internet hosts, folders and programs. Anything else is refused by the core.
 - The owner sees the list in plain words before installing. If an update asks for more, it waits until the owner agrees.
 - Actions with an effect outside NetroBots, such as sending or deleting, go through the gate. The core adds it around every tool call and channel message, so a plugin cannot forget it.
-- An approval covers the exact content shown. If the content changes, a new approval is needed.
+
+## What agents may do
+
+A person controls what each agent may do. Every action by an agent gets one of three answers: **allow**, **ask** or **deny**.
+
+**When an agent asks**, the person sees exactly what will happen, and chooses:
+
+| Choice | What it does |
+| --- | --- |
+| Allow once | This exact action goes ahead. If its content changes, the agent must ask again |
+| Allow always | It goes ahead, and a rule is saved |
+| Deny once | It does not go ahead |
+| Deny always | It does not go ahead, and a rule is saved |
+
+**A rule says who, what and where.** For example: "Assistant may send email from the work account to sam@example.com". "Always" starts with the narrowest rule, for this agent, this action and this target. The person can widen it before saving.
+
+**How rules combine:**
+
+1. If any matching rule says deny, the answer is deny.
+2. Otherwise, if any says ask, the agent asks.
+3. Otherwise, if any says allow, it goes ahead.
+4. With no matching rule, reading and drafting are allowed, small changes such as labels are allowed, and sending, posting, spending, deleting and running commands ask.
+
+When an action has several targets, the strict side wins. An email to two people is allowed only if the rule covers both, and is denied if a deny rule covers either one.
+
+**Rules stay under the person's control:**
+
+- The Permissions screen lists every rule. Each can be changed or deleted, and new ones can be added before an agent ever asks.
+- Changes apply to the next action. Requests still waiting are checked again, but an action that has already happened cannot be undone.
+- Only a signed-in person can make, change or delete a rule. An agent cannot, even if it is asked to.
+- The activity log shows which rule or which person allowed each action.
+- A tool that does not say what it does, or that is not trusted, always asks until a rule covers it.
 
 ## Data and settings
 

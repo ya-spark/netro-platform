@@ -9,10 +9,11 @@ Agents reach tools and accounts through gateways you control.
 ## What it does
 
 - A gateway is an MCP server with several tools behind it. You can have any number, for any purpose.
-- It holds the sign-ins, permissions and log for its tools.
-- An agent can be limited further, such as reading but not sending.
+- It holds the sign-ins for its tools, and shows their activity.
+- You choose which agents can reach each gateway. What each agent may do there is set by the rules in [011](011-permissions-and-approvals.md).
 
 ## Done when
 
 - [ ] Any standard MCP server can be added.
-- [ ] A tool the agent is not allowed to use is refused by the gateway, not only hidden.
+- [ ] An agent cannot use a gateway it is not linked to.
+- [ ] A tool the agent is never allowed to use is hidden from it, and refused if it tries anyway.

@@ -47,7 +47,7 @@ export interface PluginError {
   /** Safe to show to a user. Never holds a secret. */
   message: string;
   retry: boolean;
-  /** With "needs_approval". Make the same call again once it is answered yes. */
+  /** With "needs_approval". Make the same call again once it is allowed. */
   approvalId?: Id;
 }
 
@@ -150,6 +150,8 @@ export interface Action {
   summary: string;
   /** Exactly what will happen. Approval covers this content and nothing else. */
   details: Json;
+  /** What a rule can be narrowed to, such as { recipient: ["sam@example.com"], account: ["work"] }. */
+  targets: { [name: string]: string[] };
 }
 
 export interface EventBus {
@@ -167,9 +169,10 @@ export interface Events {
   "job.step": { jobId: Id; step: Step };
   "job.finished": { jobId: Id; status: JobStatus };
   "approval.requested": { approvalId: Id };
-  "approval.answered": { approvalId: Id; answer: "yes" | "no" };
+  "approval.answered": { approvalId: Id; answer: "allow" | "deny" };
   "memory.saved": { memoryId: Id };
   "agent.changed": { agentId: Id };
+  "rule.changed": { ruleId: Id };
   "plugin.changed": { pluginId: string; state: PluginState };
 }
 
@@ -246,9 +249,8 @@ export type Agent = {
   avatar?: string;
   instructions: string;
   model?: { pluginId: string; model: string };
+  /** What it can reach. The safety plugin's rules say what it may do there. */
   gatewayIds: Id[];
-  /** Limits on top of the gateway's, such as { "gmail.send": "never" }. */
-  limits: { [action: string]: "never" | "ask" };
 };
 export type Template = Omit<Agent, "id"> & { templateId: string };
 
@@ -336,14 +338,15 @@ export interface Memory extends Base, Movable<MemoryItem> {
 
 // ---------------------------------------------------- gateways and tools
 
-export type ToolInfo = { name: string; description: string; input: Json; effect: Effect };
-export type Gateway = { id: Id; name: string; toolPluginIds: string[]; rules: { [tool: string]: "allow" | "ask" | "never" } };
+/** With no `effect`, or one the tool only claims, the core treats it as needing a person. */
+export type ToolInfo = { name: string; description: string; input: Json; effect?: Effect };
+export type Gateway = { id: Id; name: string; toolPluginIds: string[] };
 
 export interface Gateways extends Base, Movable<Gateway> {
   list(scope: Scope): Promise<Gateway[]>;
   save(scope: Scope, gateway: Omit<Gateway, "id"> & { id?: Id }): Promise<Gateway>;
   delete(scope: Scope, id: Id): Promise<void>;
-  /** Only the tools this agent may use. */
+  /** The tools behind this agent's gateways, without those it is never allowed to use. */
   toolsFor(scope: Scope): Promise<ToolInfo[]>;
   call(scope: Scope, tool: string, input: Json): Promise<Json>;
 }
@@ -384,14 +387,62 @@ export interface Automation extends Base, Movable<Rule> {
 
 // ---------------------------------------------------------------- safety
 
-export type Decision =
-  | { answer: "allow" }
-  | { answer: "ask"; approvalId: Id }
-  | { answer: "refuse"; reason: string };
+export type Answer = "allow" | "ask" | "deny";
 
-/** Decides. The core enforces the decision, and refuses if there is none. */
-export interface Safety extends Base, Movable<{ kind: "rule"; value: Json }> {
+/** One rule on the Permissions screen. Only a signed-in person can make or change one. */
+export type Permission = {
+  id: Id;
+  /** One agent, or every agent in the workspace. */
+  agentId: Id | "every";
+  /** Such as "gmail.send", or every action with an effect, such as { effect: "read" }. */
+  action: string | { effect: Effect };
+  /**
+   * Empty means any target. Otherwise "allow" applies only if every target of the
+   * action is listed, and "ask" and "deny" apply if any one of them is.
+   */
+  only: { [target: string]: string[] };
+  answer: Answer;
+  /** Who made it, and the request it came from, if any. */
+  madeBy: Id;
+  madeAt: Time;
+  approvalId?: Id;
+  /** After this, the rule no longer applies. */
+  until?: Time;
+};
+
+/** Each decision names the rule it came from. With none, the default for the effect was used. */
+export type Decision =
+  | { answer: "allow"; ruleId?: Id }
+  | { answer: "ask"; ruleId?: Id; approvalId: Id }
+  | { answer: "deny"; ruleId?: Id; reason: string };
+
+export type Approval = {
+  id: Id;
+  agentId: Id;
+  jobId: Id;
+  action: Action;
+  askedAt: Time;
+  /** Rules the person can choose to save, narrowest first. */
+  suggested: Pick<Permission, "agentId" | "action" | "only">[];
+};
+
+/** Decides. The core enforces the decision, and denies if there is none. */
+export interface Safety extends Base, Movable<Permission> {
+  /** Asked again for every action, so a changed rule applies at once. */
   decide(scope: Scope, action: Action): Promise<Decision>;
-  /** Only the core calls this, with an answer from a signed-in person. */
-  answered(scope: Scope, approvalId: Id, answer: "yes" | "no", always: boolean): Promise<void>;
+  /** What `decide` would answer, without asking anyone. */
+  preview(scope: Scope, action: Pick<Action, "name" | "effect" | "targets">): Promise<Answer>;
+  waiting(scope: Scope): Promise<Approval[]>;
+  rules(scope: Scope, agentId?: Id): Promise<Permission[]>;
+
+  // The core lets only a signed-in person make these calls. An agent or plugin never can.
+  /** With `keep`, the answer is saved as a rule: "Allow always" or "Deny always". */
+  answer(
+    scope: Scope,
+    approvalId: Id,
+    answer: "allow" | "deny",
+    keep?: Pick<Permission, "agentId" | "action" | "only" | "until">,
+  ): Promise<void>;
+  saveRule(scope: Scope, rule: Omit<Permission, "id" | "madeBy" | "madeAt"> & { id?: Id }): Promise<Permission>;
+  deleteRule(scope: Scope, id: Id): Promise<void>;
 }

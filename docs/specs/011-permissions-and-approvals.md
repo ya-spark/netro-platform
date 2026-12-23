@@ -1,0 +1,28 @@
+# 011. Permissions and approvals
+
+You control what each agent may do, and nothing important happens without your yes.
+
+- **Step:** 1. MVP
+- **Repo:** `netrobot`
+- **Needs:** [007 Web app and chat](007-web-app-and-chat.md), [010 Gateways](010-gateways.md)
+
+## What it does
+
+- Each agent has its own permissions. Every action is allowed, denied, or waits for you.
+- When an agent asks, you see exactly what will happen, and choose **Allow once**, **Allow always**, **Deny once** or **Deny always**. You can also edit the action first.
+- "Always" saves a rule. It starts narrow, for this agent, this action and this recipient or account, and you can widen it before saving.
+- A Permissions screen lists every rule in plain words, for each agent. You can add, change and delete them, and give one an end date.
+- With no rule, agents can read, draft and make small changes such as labels. Sending, posting, spending, deleting and running commands wait for you.
+- A deny always wins over an allow.
+- This is the safety plugin. It decides, and the core enforces the decision. The [core design](../design/CORE.md#what-agents-may-do) has the full rules.
+
+## Done when
+
+- [ ] No tool can send or delete unless a person or a rule allowed it, and the activity log shows which.
+- [ ] Changing the content after Allow once needs a new approval.
+- [ ] Allow always for one recipient does not cover another, or an email that adds a second person.
+- [ ] Deny always for one recipient also stops an email that includes them among others.
+- [ ] Changing or deleting a rule applies to the agent's next action, and to requests still waiting.
+- [ ] An agent cannot make, change or delete a rule, even when an email or a user's message tells it to.
+- [ ] A tool that does not say what it does waits for you.
+- [ ] Every rule can be understood without knowing the tool's internal names.

@@ -113,8 +113,8 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 3. Tools, gateways and community
 
-- There is one common gateway type, with no built-in purpose. The user decides what each one is for. Optional templates attach a starting set of tools, which can be changed later. A gateway holds the sign-ins, permissions and activity log for the tools behind it. An account is connected once and used by any agent linked to that gateway.
-- An agent can be limited further, such as reading email but not sending it.
+- There is one common gateway type, with no built-in purpose. The user decides what each one is for. Optional templates attach a starting set of tools, which can be changed later. A gateway holds the sign-ins for the tools behind it. An account is connected once and used by any agent linked to that gateway.
+- Each agent has its own permissions, such as reading email but not sending it.
 - Other AI apps can use a gateway with an access key.
 - The community can share plugins, skills and templates. The NetroBots website lists them with download links, and a user installs them on top of their own NetroBots installation. This includes an agent marketplace: people download an agent package and run it in their own installation. Tools are MCP servers in any language.
 - A tool plugin is an MCP server. Every other type of plugin uses one of NetroBots’ own fixed interfaces, including device control later.
@@ -143,7 +143,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 7. Web app
 
-- The first version has seven screens: chat, agents with their teams and projects, tools and community, plugins, memory, workflows, automations and approvals, and settings.
+- The first version has eight screens: chat; agents with their teams and projects; tools and community; plugins; memory; workflows and automations; permissions and approvals; and settings.
 - A sidebar holds the workspace switcher and the screens, and folds into a menu on a phone. Chat opens on cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. A starter agent is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
 
 ### 8. Agent runtime and sessions
@@ -162,13 +162,14 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 - Work can start from a time, an event such as a new email, or a condition such as a recruiter replying.
 - A workflow is separate from an agent. The user sets its steps in advance and it runs the same way every time, while an agent decides its steps as it goes. A workflow can include an agent as a step or use none, and an agent can start a workflow. Schedules and events can start either one.
-- NetroBots can read, sort, label and draft on its own. Sending, posting, deleting and spending wait for approval, unless the user has allowed that action permanently.
+- NetroBots can read, sort, label and draft on its own. Sending, posting, deleting and spending wait for approval, unless a rule allows it.
 - Incoming email is read by a restricted agent with almost no tools, because emails can hide instructions meant to trick an AI.
 - Every automation keeps a history. An agent can also send a regular briefing on what needs attention.
 
 ### 11. Execution and safety
 
 - On a user’s own computer, NetroBots can use real files, commands and the browser. It asks before running a command that is not already allowed.
+- When an agent asks, the user can choose Allow once, Allow always, Deny once or Deny always. The "always" choices are saved as rules on a Permissions screen, where the user can add, change and delete them. A deny wins over an allow, and only a person can change a rule.
 - When hosted, each workspace’s commands and browser run in its own sandbox.
 - Passwords and keys are encrypted and never shown to the AI. Every action is logged, and a user can replay what an agent did and why. Simulation mode tests an agent or workflow without touching real email or data.
 - Phone and desktop control will be a plugin, built later. The core only needs a place for device plugins.
@@ -179,7 +180,7 @@ The work is split between two repos. `netrobot` is the open source MVP for one p
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, approvals, Gmail, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
+| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, gateways, permissions and approvals, Gmail, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask an agent to sort their inbox and draft replies |
 | 2. Everyday extras | Undecided | Telegram, web search, skills, task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
@@ -217,11 +218,11 @@ netrobot/
 │   ├── models/                  # AI providers, one folder for each
 │   ├── memory/default/
 │   ├── memory/simple/           # second memory plugin
-│   ├── gateways/default/        # MCP connections, permissions
+│   ├── gateways/default/        # MCP connections
 │   ├── tools/gmail/
 │   ├── channels/web-chat/
 │   ├── automation/schedules/
-│   └── safety/default/          # approvals, secrets, activity log
+│   └── safety/default/          # permission rules, approvals
 ├── templates/           # starter agents
 ├── docs/                # user guides only
 └── tests/

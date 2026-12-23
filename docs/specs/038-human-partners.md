@@ -4,7 +4,7 @@ Every agent in a project has a person to turn to.
 
 - **Step:** 6. Teams and projects
 - **Repo:** `netrobots-platform`
-- **Needs:** [011 Approvals](011-approvals.md), [033 Projects and task board](033-projects-and-task-board.md)
+- **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md), [033 Projects and task board](033-projects-and-task-board.md)
 
 ## What it does
 
