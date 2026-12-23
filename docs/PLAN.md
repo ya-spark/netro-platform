@@ -260,14 +260,13 @@ netrobots-platform/
 - Every plugin lives in `plugins/<type>/<name>/`, in both repos. The ones that come with NetroBots can be replaced like any other.
 - The platform uses the core, and the core never mentions the platform.
 - Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
-- `netrobot` uses the MIT licence, which lets anyone use, change and sell it. `netrobots-platform` is proprietary.
+- `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it. `netrobots-platform` is proprietary.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
 
 ## To confirm
 
 - [ ] Anyone can publish tools, skills and templates that pass the scan. Every other type of plugin also needs a manual review, and only the admin can install it on a hosted NetroBots installation.
 - [ ] Which of the everyday extras in step 2 go in the MVP.
-- [ ] The name on the copyright line of the `netrobot` licence.
 
 ## OpenClaw checklist
 

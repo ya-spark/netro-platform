@@ -12,7 +12,7 @@ One person has a working assistant on their own computer that sorts their inbox 
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | Queued |
+| [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | In progress |
 | [056 Plugin interfaces](docs/specs/056-plugin-interfaces.md) | netrobot | 001 | Queued |
 | [055 Plugin loader](docs/specs/055-plugin-loader.md) | netrobot | 056 | Queued |
 | [002 Database and migrations](docs/specs/002-database-and-migrations.md) | netrobot | 001 | Queued |
