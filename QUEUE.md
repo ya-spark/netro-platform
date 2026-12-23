@@ -33,7 +33,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | In review |
 | [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | In review |
 | [018 Skills](docs/specs/018-skills.md) | netrobot | 006, 007 | In review |
-| [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
+| [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | In review |
 | [065 Starter and community agents](docs/specs/065-starter-and-community-agents.md) | netrobot | 011, 012, 013, 017, 018 | Queued |
 | [062 Strands runtime](docs/specs/062-strands-runtime.md) | netrobot | 005, 011, 058 | Queued |
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |

@@ -15,7 +15,14 @@ Work starts at the right time.
 
 ## Done when
 
-- [ ] Times follow your time zone, including daylight saving.
-- [ ] Pause everything also holds back schedules.
-- [ ] With the AI provider cut off and back within the hour, the job finishes by itself. If it stays off, you are told once.
-- [ ] A run missed while the computer was off, or while everything was paused, is reported, not silently skipped.
+- [x] Times follow your time zone, including daylight saving.
+- [x] Pause everything also holds back schedules.
+- [x] With the AI provider cut off and back within the hour, the job finishes by itself. If it stays off, you are told once.
+- [x] A run missed while the computer was off, or while everything was paused, is reported, not silently skipped.
+
+## Decided while building
+
+- A run that starts more than three minutes late counts as missed. It is reported in the schedule's chat, not started.
+- Each schedule writes to its own chat.
+- Retries were tested with a stand-in failure, not by cutting off a real provider. Telling you in Telegram comes with 016.
+
