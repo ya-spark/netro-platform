@@ -51,3 +51,10 @@ On the platform, you can ask Netro to start a project. The project's own orchest
 - [ ] A task it passes on cannot do anything the receiving agent could not do itself.
 - [ ] The activity log shows which changes it made, and who confirmed them.
 - [ ] If it is deleted, NetroBot still works from its screens, and it can be created again.
+
+## Decided while building
+- Netro's tools are a plugin that comes with NetroBot. The core lets only Netro ask for changes.
+- Stricter than the table above: creating or changing an agent or schedule also needs a click, with no Allow always.
+- New agents made by Netro use the same AI model as Netro.
+- Not built: adding or changing a skill and changing plugin settings from chat. Netro says to use the screen.
+- Not yet tried with a real AI model, so the example requests are only tested at the tool level.
