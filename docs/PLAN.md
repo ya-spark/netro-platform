@@ -223,7 +223,7 @@ TypeScript throughout, on Node.js. Tool plugins are MCP servers, so they can be 
 | Tools | MCP | Decided |
 | Install | One command or Docker, plus an installer for Windows and Mac | Decided. The installer is recommended |
 | Node.js version | 24 or newer | In the skeleton |
-| SQLite access | Node's built-in SQLite, with Kysely for queries. It is a release candidate in Node 24 and 26, so test it in 002 first. better-sqlite3 is the fallback | Recommended |
+| SQLite access | Node's built-in SQLite, with Kysely for queries | Tested and in use |
 | Agent runtime | LangGraph 1.x as the default, and Strands Agents 1.x | Decided |
 | AI providers | Vercel AI SDK, inside our models plugins. Both runtimes use it through them, so a provider is added once and keys stay out of the runtime | Recommended |
 | Gmail | Google's Gmail MCP server, with each person's own Google key | Decided |
@@ -342,6 +342,7 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 
 ```
 ~/.netrobot/
+├── key                  # opens the encrypted keys, never put in a backup
 ├── netrobot.db          # chats, memories, agents, rules, schedules, activity history, encrypted keys
 ├── files/               # documents people upload or agents create
 ├── plugins/             # plugins the user added, as <type>/<name>/
@@ -352,7 +353,7 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 ```
 
 - Only the user's own account on the computer can open the folder.
-- The main encryption key is never saved in a backup beside the data it unlocks. Where it is kept, and how a backup is opened on a new computer, is decided in [003](specs/003-secrets-and-activity-log.md).
+- The main encryption key is never saved in a backup beside the data it unlocks. Where it is kept, and how a backup is opened on a new computer, is in [003](specs/003-secrets-and-activity-log.md).
 - The platform keeps the same kinds of data for each workspace, in PostgreSQL and file storage on its server.
 
 ## To confirm

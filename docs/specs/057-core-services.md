@@ -26,3 +26,12 @@ Every plugin gets storage, settings, events and a permission check from the core
 - [ ] The same tool call made twice, such as after a restart, acts once and gives the same result.
 - [ ] While paused, no action goes ahead, even from a plugin that ignores the pause.
 - [ ] A plugin's data steps run forwards and backwards without losing anything.
+
+## Decided while building
+
+- Tool calls are checked where the tool is used, not at the gateway, so a gateway plugin cannot swap one tool for another after approval.
+- If NetroBot stops in the middle of an action, that action fails and is not repeated, because nobody can know whether it happened. Actions that only read or draft are done again.
+- A failed action is not repeated either, for the same reason. The agent can ask again as a new action.
+- Each type can announce only its own events. A plugin cannot pretend that a person approved something.
+- If a plugin's data step fails or is cut off, its data is put back as it was.
+- Editing an action while approving it is part of [011](011-permissions-and-approvals.md).

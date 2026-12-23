@@ -67,7 +67,7 @@ A separate process protects against mistakes, not against a harmful plugin. On a
 
 - A plugin lists what it needs: other plugin types, events, internet hosts, folders and programs. Anything else is refused by the core.
 - The owner sees the list in plain words before installing. If an update asks for more, it waits until the owner agrees.
-- Actions with an effect outside NetroBot, such as sending or deleting, go through the gate. The core adds it around every tool call and channel message, so a plugin cannot forget it.
+- Actions with an effect outside NetroBot, such as sending or deleting, go through the gate. The core adds it wherever a plugin uses a tool or sends a channel message, so a plugin cannot forget it.
 
 ## What agents may do
 
