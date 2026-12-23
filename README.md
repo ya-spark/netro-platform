@@ -2,7 +2,7 @@
 
 A platform where people and AI agents work side by side. It is private and proprietary, and builds on the open source MVP in `netrobot`, which will be added as a git submodule in `core/` once it has its first code.
 
-NetroFlow, the runtime that both use, is proprietary too. It will have its own private repo, `netroflow`.
+NetroFlow, the runtime that both use, is proprietary too. It has its own private repo, `netroflow`.
 
 All planning for the three repos lives here:
 
