@@ -26,3 +26,9 @@ Updating never loses data.
 ## To decide
 
 - What happens to chats and memories created after an update when you go back.
+
+## Decided while building
+- Going back converts the data to what the older version understands, so chats and memories made after an update are kept.
+- Backups leave out the main key, so saved passwords and keys are typed again after restoring on another computer.
+- Only copies installed from a download update themselves. Others are told a new version is out.
+- No release exists yet, so updates are tested with stand-ins.
