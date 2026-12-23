@@ -27,3 +27,5 @@ Agents can use an AI model.
 - Ollama gets room for 32,768 tokens by default, or the model's own limit if that is less. The user can change it.
 - OpenAI's list does not say how much a model can read, so the plugin holds a small table.
 - Prices are not filled in yet. They come with spending limits.
+- Checked with a real local model on 23 December 2026 (qwen2.5 1.5B through Ollama): it chats, and it asks for a tool, waits for a yes and reports the result. Claude, OpenAI and Gemini still need real keys.
+- Providers refuse some tool names, so the plugins change them on the way out and back on the way in.

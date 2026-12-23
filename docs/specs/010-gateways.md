@@ -15,6 +15,10 @@ Agents reach tools and accounts through gateways you control.
 - A new tool is off for every agent until you choose who gets it.
 - On an agent's page, you choose which gateways it can reach. What each agent may do there is set by the rules in [011](011-permissions-and-approvals.md).
 
+## Found while testing
+
+Give tools short names, with no long ids in them. A small local model (qwen2.5 1.5B) failed six times out of six when a tool's name held a long id, and worked first time with a short one.
+
 ## Done when
 
 - [ ] Any standard MCP server can be added.
