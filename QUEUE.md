@@ -15,11 +15,11 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
 | [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | Done |
-| [056 Plugin interfaces](docs/specs/056-plugin-interfaces.md) | netrobot | 001 | In progress |
-| [055 Plugin loader](docs/specs/055-plugin-loader.md) | netrobot | 056 | Queued |
-| [002 Database and migrations](docs/specs/002-database-and-migrations.md) | netrobot | 001 | Queued |
-| [003 Secrets and activity log](docs/specs/003-secrets-and-activity-log.md) | netrobot | 002, 055 | Queued |
-| [057 Core services](docs/specs/057-core-services.md) | netrobot | 002, 003, 055 | Queued |
+| [056 Plugin interfaces](docs/specs/056-plugin-interfaces.md) | netrobot | 001 | In review |
+| [055 Plugin loader](docs/specs/055-plugin-loader.md) | netrobot | 056 | In review |
+| [002 Database and migrations](docs/specs/002-database-and-migrations.md) | netrobot | 001 | In review |
+| [003 Secrets and activity log](docs/specs/003-secrets-and-activity-log.md) | netrobot | 002, 055 | In review |
+| [057 Core services](docs/specs/057-core-services.md) | netrobot | 002, 003, 055 | In review |
 | [058 Replace and recover](docs/specs/058-replace-and-recover.md) | netrobot | 057 | Queued |
 | [004 AI model](docs/specs/004-ai-model.md) | netrobot | 057 | Queued |
 | [005 Agent runtime, on LangGraph](docs/specs/005-agent-runtime.md) | netrobot | 004 | Queued |

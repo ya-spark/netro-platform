@@ -23,6 +23,10 @@ Passwords and keys stay hidden, and every action leaves a record.
 - [ ] With clearing turned on, only entries older than the chosen age are removed.
 - [ ] A plugin that tries to change or remove an entry is refused.
 
-## To decide
+## Decided while building
 
-- Where the main encryption key is kept, and how a backup is opened on a new computer without it.
+- **Where the main key is kept:** in a file called `key` in the user's data folder, which only their account on the computer can open. A keychain was not used, because Docker and home servers do not have one.
+- **The limit of this:** it protects copies and backups of the database. It does not protect against a program that already runs as the same user, and no local app can fully do that.
+- **A backup on a new computer:** the backup leaves out `key`, and holds a copy of it locked with the recovery code from setup. That code opens the backup. This part is built with backups.
+- **Hiding in logs:** a password or key shorter than 6 characters is encrypted, but not hidden in logs, because hiding it would also hide ordinary words.
+- **If the key file is lost:** NetroBot says so and does not start with a new one, because that would lock away what is saved.

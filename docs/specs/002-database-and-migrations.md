@@ -18,3 +18,9 @@ Data is stored safely, and its format can change without losing anything.
 - [ ] A new installation creates its data folder and database by itself.
 - [ ] Nothing the user makes or adds is saved inside the program's own folder.
 - [ ] A test runs every migration forwards and backwards with data in place, and nothing is lost.
+
+## Decided while building
+
+- Node's built-in SQLite passed the tests, with Kysely for queries. better-sqlite3 is not needed.
+- A step back never deletes a table or a column that holds data. The older version ignores it, and going forward again finds it.
+- Data that a newer NetroBot has used is refused by an older one with a clear message, and is not touched.
