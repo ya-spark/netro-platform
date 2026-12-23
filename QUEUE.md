@@ -1,8 +1,8 @@
 # Queue
 
-The work for both repos, in order. Take the first queued item whose needs are done. Each item links to its spec, which holds the details.
+The work for all three repos, in order. Take the first queued item whose needs are done. Each item links to its spec, which holds the details.
 
-- **Repo** says where the code goes: `netrobot` is the public MVP, and `netrobots-platform` is this repo.
+- **Repo** says where the code goes: `netrobot` is the public MVP, `netroflow` is the private runtime, and `netrobots-platform` is this repo.
 - **Numbers** never change, so a new item gets the next free number. The order in the tables is the order of work.
 - **Status** is one of: Queued, In progress, In review, Done.
 
@@ -20,8 +20,9 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [057 Core services](docs/specs/057-core-services.md) | netrobot | 002, 003, 055 | Queued |
 | [058 Replace and recover](docs/specs/058-replace-and-recover.md) | netrobot | 057 | Queued |
 | [004 AI model](docs/specs/004-ai-model.md) | netrobot | 057 | Queued |
-| [005 Agent runtime](docs/specs/005-agent-runtime.md) | netrobot | 004 | Queued |
-| [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005 | Queued |
+| [005 NetroFlow, the agent runtime](docs/specs/005-agent-runtime.md) | netroflow | 004 | Queued |
+| [060 NetroFlow package and licence](docs/specs/060-netroflow-package.md) | netroflow | 005 | Queued |
+| [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005, 060 | Queued |
 | [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | Queued |
 | [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007, 058 | Queued |
 | [009 Memory](docs/specs/009-memory.md) | netrobot | 006, 007 | Queued |

@@ -21,4 +21,4 @@ A platform that starts the core and adds its own plugins around it.
 
 ## To decide
 
-- How the platform's plugins reuse the code of the ones they replace, since plugins never import each other.
+- How the platform's plugins reuse the code of the ones they replace, since plugins never import each other. For the runtime, the platform can build on the NetroFlow source.

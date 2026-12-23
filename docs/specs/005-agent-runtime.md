@@ -1,9 +1,9 @@
-# 005. Agent runtime
+# 005. NetroFlow, the agent runtime
 
-An agent can hold a conversation, use tools and finish a job.
+NetroFlow runs agents, so they can hold a conversation, use tools and finish a job.
 
 - **Step:** 1. MVP
-- **Repo:** `netrobot`
+- **Repo:** `netroflow`, private
 - **Needs:** [004 AI model](004-ai-model.md)
 
 ## What it does
@@ -26,8 +26,6 @@ An agent can hold a conversation, use tools and finish a job.
 
 ## Not in this item
 
-[Workflows](021-workflows.md) are steps that the user sets in advance. The runtime runs agents, which decide their own steps.
+[Workflows](021-workflows.md) are steps that the user sets in advance. NetroFlow runs agents, which decide their own steps.
 
-## To decide
-
-- Which runtime comes with the MVP. [NetroFlow](../PLAN.md#8-agent-runtime-and-sessions) is proprietary, so either `netrobot` gets its own basic open source runtime, which is recommended, or it includes NetroFlow as a closed component. This must be settled before the item starts.
+How `netrobot` gets NetroFlow, and its licence, are in [060](060-netroflow-package.md). The runtime interface and test kit are open, in [056](056-plugin-interfaces.md).

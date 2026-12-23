@@ -16,7 +16,7 @@ The core does only what plugins cannot safely do for themselves.
 | Activity log | Records every action, including failed and refused ones. Only the core writes to it |
 | Web app | The standard screens, the Plugins screen, settings forms and the recovery page |
 
-The core has no AI, memory or email features of its own. It draws the Chat screen, and the runtime plugin keeps the chats and runs the agents.
+The core has no AI, memory or email features of its own. It draws the Chat screen, and the runtime plugin, NetroFlow, keeps the chats and runs the agents.
 
 **Safety is a plugin, but the gate is not.** The safety plugin decides what is allowed and what needs a person. The core enforces the answer. If there is no safety plugin, or it does not answer, the action is refused.
 
@@ -57,7 +57,7 @@ The core reads the manifest without running the plugin. That lets the Plugins sc
 
 ## Where plugins run
 
-- **Plugins that come with NetroBots** run inside the main process, because they are tested with it.
+- **Plugins that come with NetroBots** run inside the main process, because they are tested with it. NetroFlow is one of them. It is not open source, but it uses only the open runtime interface, so another runtime can replace it.
 - **Added plugins** each run in their own process. A crash or a hang then stops only that plugin.
 - **Tool plugins** are MCP servers, which already run separately. The core starts one copy for each sign-in, and gives it only that one, so two accounts never mix.
 

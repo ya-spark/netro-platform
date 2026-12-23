@@ -155,7 +155,9 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 8. Agent runtime and sessions
 
-- NetroFlow is NetroBots’ own runtime plugin. It runs agents, and is separate from workflows. It is proprietary and has a private repo of its own, not yet created. None of its code or design goes into `netrobot`.
+- NetroFlow is NetroBots’ own runtime plugin. It runs agents, and is separate from workflows.
+- NetroFlow is proprietary and free to use, but nobody may sell or change it. Its source is in a private repo of its own, `netroflow`, not yet created. `netrobot` stays MIT and installs a ready-built NetroFlow package during setup. No NetroFlow source or design goes into `netrobot`.
+- The runtime interface is open, so anyone can write another runtime and use it instead.
 - Each chat handles one message at a time, so an agent's actions in it cannot collide.
 - Each agent has one main conversation that continues across channels, plus separate chats when wanted. Memory is shared between them.
 - An agent can use helper agents for big jobs. Helpers get only the tools and memory that agent already has.
@@ -185,11 +187,11 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ## Build order
 
-The work is split between two repos. `netrobot` is the open source MVP for one person on their own computer. `netrobots-platform` is private, includes `netrobot` as a git submodule, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
+The work is split between three repos. `netrobot` is the open source MVP for one person on their own computer. `netroflow` is private, and holds the runtime that `netrobot` installs ready-built. `netrobots-platform` is private, includes `netrobot` as a git submodule, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
-| 1. MVP | netrobot | Sign-in and setup, web chat, agents from templates, one AI model, memory, main assistant, gateways, permissions and approvals, Gmail, web search, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask one assistant to get their inbox sorted and replies drafted |
+| 1. MVP | netrobot, netroflow | Sign-in and setup, web chat, agents from templates, one AI model, memory, main assistant, gateways, permissions and approvals, Gmail, web search, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask one assistant to get their inbox sorted and replies drafted |
 | 2. Everyday extras | Undecided | Task lists, live activity, workflows, files and commands | Do more with their own assistant |
 | 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
 | 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
@@ -227,7 +229,7 @@ TypeScript throughout, on Node.js. Tool plugins are MCP servers, so they can be 
 | Social sign-in | Firebase, optional, platform only | Decided |
 | Sandboxes | Platform only, to be chosen in [043](specs/043-sandboxes.md) | Open |
 
-Each recommendation is confirmed when its item is built. Every library must have a licence that allows use in both repos, such as MIT or Apache 2.0.
+Each recommendation is confirmed when its item is built. Every library must have a licence that allows use in every repo, such as MIT or Apache 2.0.
 
 ## Folder structure
 
@@ -250,7 +252,7 @@ netrobot/
 ├── plugins/             # one folder for each type, then one for each plugin
 │   ├── accounts/local/          # one local user, sign-in
 │   ├── agents/default/          # agents from templates
-│   ├── runtime/                 # to be confirmed, see below
+│   ├── runtime/                 # empty: NetroFlow is installed as a package
 │   ├── models/                  # AI providers, one folder for each
 │   ├── memory/default/
 │   ├── memory/simple/           # second memory plugin
@@ -269,12 +271,22 @@ netrobot/
 └── eslint/              # keeps plugins separate from each other
 ```
 
+**`netroflow`**, private
+
+```
+netroflow/
+├── README.md
+├── LICENSE              # proprietary, free to use
+├── src/                 # the runtime
+└── tests/               # its own, plus the test kit from netrobot
+```
+
 **`netrobots-platform`**, private
 
 ```
 netrobots-platform/
 ├── README.md
-├── QUEUE.md             # one queue for both repos
+├── QUEUE.md             # one queue for all repos
 ├── core/                # git submodule: netrobot
 ├── apps/
 │   ├── server/          # starts the core plus the plugins below
@@ -297,7 +309,7 @@ netrobots-platform/
 │   ├── VISION.md
 │   ├── PLAN.md
 │   ├── design/          # the core and the plugin interfaces
-│   └── specs/           # one file per queue item, for both repos
+│   └── specs/           # one file per queue item, for all repos
 └── tests/
 ```
 
@@ -307,7 +319,7 @@ netrobots-platform/
 - The platform uses the core, and the core never mentions the platform.
 - Accounts, agents, runtime, memory, gateways and safety each have one active plugin. The platform's plugin of such a type therefore replaces the one from `netrobot` and does its job as well.
 - Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
-- `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it. `netrobots-platform` is proprietary.
+- `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it, but that does not cover the NetroFlow package it installs. `netroflow` and `netrobots-platform` are proprietary.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
 
 ### Where user data lives
@@ -333,7 +345,7 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 
 - [ ] Before launch, check the names NetroBots, Netro and NetroFlow for trademarks. Netro has not been checked at all yet. NetroFlow is one letter from NetFlow, a well-known name for network traffic software, so check it with care.
 - [ ] Anyone can publish tools, skills and templates that pass the scan. Every other type of plugin also needs a manual review, and only the admin can install it on a hosted NetroBots installation.
-- [ ] Which runtime comes with the MVP, now that NetroFlow is proprietary. Recommended: a basic open source runtime in `netrobot`, with NetroFlow as the advanced one. The alternative is to include NetroFlow in `netrobot` as a closed component.
+- [ ] Before launch, a lawyer checks the [draft NetroFlow licence](legal/NETROFLOW-LICENSE-DRAFT.md), and Yaseen answers the questions at its end.
 - [ ] Which repo the everyday extras in step 2 go in. Suggested: `netrobot`, soon after the MVP.
 
 ## OpenClaw checklist
