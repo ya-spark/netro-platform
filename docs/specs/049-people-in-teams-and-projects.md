@@ -15,4 +15,4 @@ People and agents work side by side.
 ## Done when
 
 - [ ] A developer and a developer agent can hand tasks to each other in one project.
-- [ ] Only people can approve sending, posting, spending and deleting.
+- [ ] Only people can approve sending, posting, spending and deleting, each time or with a rule they set.

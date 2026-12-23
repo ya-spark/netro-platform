@@ -4,14 +4,14 @@ Users can set steps that run the same way every time.
 
 - **Step:** 2. Everyday extras
 - **Repo:** undecided. Suggested: `netrobot`, soon after the MVP
-- **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md), [013 Schedules](013-schedules.md)
+- **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md), [013 Schedules](013-schedules.md), [020 Live activity](020-live-activity.md)
 
 ## What it does
 
 - A workflow is separate from an agent.
 - A step can use a tool, an agent or an approval.
 - An agent can start a workflow.
-- Live activity shows running workflows.
+- Schedules can start a workflow, and live activity shows running ones.
 
 ## Done when
 

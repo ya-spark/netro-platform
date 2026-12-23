@@ -98,7 +98,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 - Every AI agent in a project has a human partner, ideally with the same craft, such as a human developer for a developer agent. A user working alone is the partner for all their agents.
 - An agent asks its partner for help when a task is complex, sensitive or important, or when it is unsure. The partner can approve it, guide the agent, or take the task over. If the partner does not reply, the agent sets the task aside, carries on with the next one and sends a reminder. After a time the user sets, it asks the project owner. It never goes ahead without an answer.
-- Agents are always labelled as AI. Only a person can approve sending, posting, spending or deleting.
+- Agents are always labelled as AI. Only a person can approve sending, posting, spending or deleting, one action at a time or with a rule they set.
 
 **Agent health**
 
@@ -119,14 +119,14 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 3. Tools, gateways and community
 
-- There is one common gateway type, with no built-in purpose. The user decides what each one is for. Optional templates attach a starting set of tools, which can be changed later. A gateway holds the sign-ins for the tools behind it. An account is connected once and used by any agent linked to that gateway.
+- There is one common gateway type, with no built-in purpose. The user decides what each one is for. Optional templates attach a starting set of tools, which can be changed later. A gateway holds the sign-ins for the tools behind it, so two gateways can use the same tool with different accounts. An account is connected once and used by any agent linked to that gateway.
 - Each agent has its own permissions, such as reading email but not sending it.
 - Other AI apps can use a gateway with an access key.
 - The community can share plugins, skills and templates. The NetroBots website lists them with download links, and a user installs them on top of their own NetroBots installation. This includes an agent marketplace: people download an agent package and run it in their own installation. Tools are MCP servers in any language.
 - A tool plugin is an MCP server. Every other type of plugin uses one of NetroBots’ own fixed interfaces, including device control later.
 - Every part of NetroBots is a plugin that is added, replaced and deleted in the web app: accounts, agents, runtime, AI providers, memory, gateways and tools, channels, automation and safety. Only a small core is fixed: it loads plugins, connects them, stores their data, checks permissions, keeps the activity log and shows the web app. The [core design](design/CORE.md) has the details, and [contracts.ts](design/contracts.ts) has the interfaces.
 - If NetroBots cannot run without a plugin, its replacement must be added and working before the old one can be deleted. Replacing accounts or safety shows a stronger warning. If a replacement fails to start, NetroBots goes back to the one before.
-- Every shared item is scanned, and shows its author and what it can access, before it is installed.
+- Every plugin shows its author and what it can access before it is installed. From step 8, every shared item is scanned as well.
 - NetroBots can write new skills from what it learns, and shows each one before using it.
 
 ### 4. Memory
@@ -151,7 +151,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 - The MVP's left pane has chat with Netro and each agent at the top, then approvals, activity, schedules, memory and skills, then permissions, plugins and settings. **Pause everything** is always visible. The [draft experience](EXPERIENCE.md#finding-your-way-around) shows it.
 - The platform adds screens for teams and projects, workflows, and the community.
-- On a phone the left pane folds into a menu. The platform adds a workspace switcher to it. Chat opens on Netro, the main assistant, beside cards with an avatar for each agent and team. The user taps a card to talk, and the card of whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. The main assistant is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
+- On a phone the left pane folds into a menu. The platform adds a workspace switcher to it. Chat opens on Netro, the main assistant. The pane shows each agent with its avatar, and teams on the platform. The user taps one to talk, and whoever is speaking lights up. Chat is the first screen once setup is done. If something the assistant needs to work is missing, the first screen shows that setup instead. Only two things are required: a new admin password, and an AI key or a local model. The main assistant is created automatically, and everything else can be set up later. Live activity shows what every agent and workflow is doing now. Opening an agent shows its current task, each step, the tools it calls and a short reason for each. Passwords and other people’s private memories stay hidden. It works in a phone’s browser from the start.
 
 ### 8. Agent runtime and sessions
 
@@ -161,7 +161,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ### 9. Channels
 
-- Each channel is a plugin. The first version has web chat, Telegram, Slack and Discord. WhatsApp comes next.
+- Web chat is part of the web app, and every other channel is a plugin. The first version has web chat, Telegram, Slack and Discord. WhatsApp comes next.
 - Each chat goes to one agent at a time, and can be switched to another.
 - New senders are blocked until approved.
 
@@ -176,7 +176,7 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 ### 11. Execution and safety
 
 - On a user’s own computer, NetroBots can use real files, commands and the browser. It asks before running a command that is not already allowed.
-- When an agent asks, the user can choose Allow once, Allow always, Deny once or Deny always. The "always" choices are saved as rules on a Permissions screen, where the user can add, change and delete them. A deny wins over an allow, and only a person can change a rule.
+- When an agent asks, the user can choose Allow once, Allow always, Deny once or Deny always. The "always" choices are saved as rules on a Permissions screen, where the user can add, change and delete them. A deny wins over an allow. Only a person can allow more, but Netro can take a permission away.
 - When hosted, each workspace’s commands and browser run in its own sandbox.
 - Passwords and keys are encrypted and never shown to the AI. Every action is logged, and a user can replay what an agent did and why. Simulation mode tests an agent or workflow without touching real email or data.
 - Phone and desktop control will be a plugin, built later. The core only needs a place for device plugins.
@@ -236,8 +236,8 @@ netrobot/
 ├── README.md
 ├── LICENSE              # MIT
 ├── apps/
-│   ├── server/          # API, live replies, startup
-│   ├── web/             # chat, agents, settings
+│   ├── server/          # API in src/api, live replies, startup
+│   ├── web/             # screens, with images and icons in public/
 │   └── cli/             # install, update, backup, rollback
 ├── packages/
 │   ├── contracts/       # shared types and plugin interfaces
@@ -256,7 +256,6 @@ netrobot/
 │   ├── tools/gmail/
 │   ├── tools/web-search/
 │   ├── tools/manage/            # lets the main assistant manage NetroBots
-│   ├── channels/web-chat/
 │   ├── channels/telegram/
 │   ├── automation/schedules/
 │   └── safety/default/          # permission rules, approvals
@@ -281,14 +280,16 @@ netrobots-platform/
 │   └── marketplace/     # website and agent marketplace
 ├── packages/
 │   ├── contracts/       # platform-only interfaces
-│   └── database/        # PostgreSQL, platform migrations
+│   ├── database/        # PostgreSQL, platform migrations
+│   └── sandbox/         # isolation between workspaces
 ├── plugins/             # same scheme, proprietary
 │   ├── accounts/tenancy/        # users, groups, workspaces, social sign-in
-│   ├── agents/teams/            # teams, projects, goals, hand-offs
-│   ├── runtime/orchestration/   # orchestrator, supervisor, health scores
-│   ├── automation/workflows/    # workflows, triggers, briefings
-│   ├── safety/usage/            # usage tracking, spending limits
-│   └── safety/sandbox/          # isolation between workspaces
+│   ├── agents/teams/            # agents, teams, projects, goals, hand-offs
+│   ├── runtime/orchestration/   # jobs, orchestrator, supervisor, health scores
+│   ├── automation/triggers/     # events, conditions, briefings
+│   ├── channels/slack/
+│   ├── channels/discord/
+│   └── safety/limits/           # permission rules, usage, spending limits
 ├── deploy/              # hosting, health checks, backups
 ├── docs/
 │   ├── VISION.md
@@ -302,6 +303,7 @@ netrobots-platform/
 - Guides for users are in `docs/` in `netrobot`. The queue, plan and specs are only in `netrobots-platform`.
 - Every plugin lives in `plugins/<type>/<name>/`, in both repos. The ones that come with NetroBots can be replaced like any other.
 - The platform uses the core, and the core never mentions the platform.
+- Accounts, agents, runtime, memory, gateways and safety each have one active plugin. The platform's plugin of such a type therefore replaces the one from `netrobot` and does its job as well.
 - Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
 - `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it. `netrobots-platform` is proprietary.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
@@ -322,7 +324,7 @@ In the MVP, everything belonging to the user is in one folder, `.netrobot` in th
 ```
 
 - Only the user's own account on the computer can open the folder.
-- The main encryption key is never saved in a backup beside the data it unlocks. Where it is kept is decided in [003](specs/003-secrets-and-activity-log.md).
+- The main encryption key is never saved in a backup beside the data it unlocks. Where it is kept, and how a backup is opened on a new computer, is decided in [003](specs/003-secrets-and-activity-log.md).
 - The platform keeps the same kinds of data for each workspace, in PostgreSQL and file storage on its server.
 
 ## To confirm
@@ -342,7 +344,7 @@ Every OpenClaw area reviewed has a place in NetroBots. “First” means the fir
 | [Shared use by several people](https://github.com/openclaw/openclaw/blob/main/docs/concepts/multi-user.md) | 1, 2 | First |
 | [MCP tools](https://github.com/openclaw/openclaw/blob/main/docs/tools/mcp.md) and [acting as an MCP server](https://github.com/openclaw/openclaw/blob/main/docs/cli/mcp/serve.md) | 3 | First |
 | [Skills](https://github.com/openclaw/openclaw/blob/main/docs/tools/skills.md) | 3 | First |
-| [Skills it learns itself](https://github.com/openclaw/openclaw/blob/main/docs/tools/self-learning.md) | 3 | Later |
+| [Skills it learns itself](https://github.com/openclaw/openclaw/blob/main/docs/tools/self-learning.md) | 3 | First |
 | [Community plugins](https://github.com/openclaw/openclaw/blob/main/docs/plugins/community.md) | 3 | First |
 | [Web search and page reading](https://github.com/openclaw/openclaw/blob/main/docs/tools/web.md) | 3 | First |
 | [Memory, user profile and daily notes](https://github.com/openclaw/openclaw/blob/main/docs/concepts/memory.md) | 4 | First |

@@ -8,7 +8,7 @@ Work starts at the right time.
 
 ## What it does
 
-- A schedule starts an agent, once or repeatedly.
+- A schedule starts an agent, once or repeatedly. [Workflows](021-workflows.md) can be started the same way once they exist.
 - A history shows each run and its result.
 
 ## Done when

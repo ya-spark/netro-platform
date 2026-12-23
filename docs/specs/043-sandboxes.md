@@ -9,6 +9,7 @@ Commands and browsers cannot harm the computer or other workspaces.
 ## What it does
 
 - Each workspace has its own sandbox.
+- The core starts every separate plugin process through one place, so the platform can put it in a sandbox.
 - It is always used when hosted, and optional on a user's own computer.
 
 ## Done when

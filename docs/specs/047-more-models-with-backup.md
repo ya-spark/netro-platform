@@ -8,8 +8,8 @@ Agents can use any provider, and keep working when one fails.
 
 ## What it does
 
-- More model providers can be added as plugins.
-- Each agent can have its own model and a backup.
+- More model providers come ready to use. Any provider can already be added as a plugin, and each agent can already have its own model.
+- Each agent can have a backup model as well.
 
 ## Done when
 

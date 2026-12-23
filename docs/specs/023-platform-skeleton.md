@@ -15,5 +15,10 @@ A platform that starts the core and adds its own plugins around it.
 ## Done when
 
 - [ ] One command starts the platform with the core inside it.
+- [ ] The platform's plugin of a type that allows only one, such as safety, replaces the core's and keeps its data.
 - [ ] A check fails if the core refers to the platform.
 - [ ] Moving to a newer core version is one small pull request, and all tests run on it.
+
+## To decide
+
+- How the platform's plugins reuse the code of the ones they replace, since plugins never import each other.

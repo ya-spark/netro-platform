@@ -4,7 +4,7 @@ Netro is the one assistant you chat with, and it can run NetroBots for you.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [008 Sign-in and setup](008-sign-in-and-setup.md), [011 Permissions and approvals](011-permissions-and-approvals.md), [013 Schedules](013-schedules.md), [054 Plugins screen](054-plugins-screen.md)
+- **Needs:** [008 Sign-in and setup](008-sign-in-and-setup.md), [011 Permissions and approvals](011-permissions-and-approvals.md), [013 Schedules](013-schedules.md), [016 Telegram](016-telegram.md), [054 Plugins screen](054-plugins-screen.md)
 
 ## What it does
 
@@ -21,12 +21,14 @@ Netro is the one assistant you chat with, and it can run NetroBots for you.
 
 | Without asking | Asks first, and you can choose Allow always | Always needs your click |
 | --- | --- | --- |
-| Look things up | Create or change an agent | Add, replace or delete a plugin |
-| Pass on a task | Create or change a schedule | Give an agent more access or permission |
-| Pause or stop work | | Delete anything |
-| Remove a permission | | Change sign-ins, keys or settings |
+| Look things up | Create or change an agent, with no extra access | Add, replace or delete a plugin |
+| Pass on a task | Create or change a schedule | Give an agent more access or permission, such as a gateway |
+| Pause or stop work | | Delete anything else |
+| Take away a permission | | Change sign-ins, keys or settings |
+| | | Add or change a skill |
+| | | Resume after Pause everything |
 
-A click is a button in the web app, pressed by the signed-in owner, that shows exactly what will change. Typing "yes" in chat does not count, and no rule can replace it. The [core](../design/CORE.md#changes-to-netrobots-itself) enforces this, so a harmful email or web page cannot change your settings through the assistant.
+A click is a button in the web app, pressed by the signed-in owner, that shows exactly what will change. Creating an agent that needs a gateway shows both on one card, for one click. Typing "yes" in chat does not count, and no rule can replace it. The [core](../design/CORE.md#changes-to-netrobots-itself) enforces this, so a harmful email or web page cannot change your settings through the assistant.
 
 ## How it differs from the platform's agents
 
@@ -42,6 +44,7 @@ On the platform, you can ask Netro to start a project. The project's own orchest
 
 - [ ] Each of the four example requests above works from chat, and so does "Stop everything".
 - [ ] A change that needs a click does not happen without one, even if a rule, a plugin or the assistant says it was agreed.
+- [ ] Deleting a rule that says deny or ask needs a click, because it would allow more.
 - [ ] If the change is different from what was shown, the click does not count.
 - [ ] A test email that tells an agent to add a plugin or loosen a permission changes nothing.
 - [ ] A task it passes on cannot do anything the receiving agent could not do itself.

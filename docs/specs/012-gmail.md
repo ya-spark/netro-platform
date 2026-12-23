@@ -9,7 +9,7 @@ An agent sorts your inbox and drafts replies.
 ## What it does
 
 - Read, search, label and draft without asking. Send and delete need approval, unless a rule allows it.
-- Incoming email is read by a restricted agent with almost no tools, because emails can hide instructions.
+- Emails can hide instructions, so a restricted reader with no tools reads them first. It is a step inside the agent's own job, not an agent you see, and passes on only what the email says.
 
 ## Done when
 

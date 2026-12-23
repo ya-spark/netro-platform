@@ -11,7 +11,7 @@ Agents can learn how to do a job.
 - A skill is a set of written instructions.
 - You can add, edit and remove skills, and choose which agents use each one.
 - A skill is a folder with a `SKILL.md` file, in the open [Agent Skills](https://agentskills.io) format that OpenClaw also uses. It is kept in the user's [data folder](../PLAN.md#where-user-data-lives).
-- A skill gives an agent no extra permissions.
+- A skill gives an agent no extra permissions. Netro can suggest one, but adding or changing a skill needs your click.
 - To add one from the community, on the Skills screen:
   1. Choose a file, a ZIP or a link.
   2. Read its full text and list of files. Hidden characters are shown, and anything it needs that NetroBots cannot provide is pointed out.

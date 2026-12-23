@@ -9,9 +9,11 @@ Every plugin gets storage, settings, events and a permission check from the core
 ## What it does
 
 - **Scope:** every call says which workspace, user, agent and job it is for, and only the core can make one.
-- **Permission gate:** asks the safety plugin about each action, and enforces the answer. No answer means no.
+- **Permission gate:** asks the safety plugin about each action, and enforces the answer. No answer means no. Until [011](011-permissions-and-approvals.md) is built, tests use a small safety plugin from the test kit.
 - **Storage:** records with search, and a private folder, kept apart for each plugin and workspace.
 - **Settings:** a form drawn from the plugin's own description, with secrets kept encrypted.
+- **Files:** uploads and created documents, passed between plugins by id.
+- **Pause:** one switch that holds back every job, kept by the core.
 - **Events:** tell plugins what has happened.
 
 ## Done when
@@ -20,4 +22,5 @@ Every plugin gets storage, settings, events and a permission check from the core
 - [ ] A call, event or host that is not in a plugin's permissions is refused when it goes through the core.
 - [ ] With the safety plugin missing, slow or broken, no action goes ahead.
 - [ ] An approved action is refused if its content has changed.
+- [ ] While paused, no action goes ahead, even from a plugin that ignores the pause.
 - [ ] A plugin's data steps run forwards and backwards without losing anything.

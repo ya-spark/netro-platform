@@ -16,7 +16,7 @@ As you trust it with more, you add agents to a project and give them a goal. The
 
 ## What we hold to
 
-- **People decide.** Only a person can approve sending, posting, spending or deleting. Agents are always labelled as AI.
+- **People decide.** Only a person can approve sending, posting, spending or deleting, one action at a time or with a rule they set. Agents are always labelled as AI.
 - **Nothing is hidden.** Anyone can see what their agents are doing, what they did and why.
 - **Your data is yours.** It can run on your own computer, and each workspace is closed to every other.
 - **Your choice of AI.** It works with any provider, or with a model on your own computer.
