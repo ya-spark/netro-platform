@@ -19,14 +19,21 @@ You control what each agent may do, and nothing important happens without your y
 
 ## Done when
 
-- [ ] No tool can send or delete unless a person or a rule allowed it, and the Activity screen shows which.
-- [ ] From an entry in Activity, you can open the rule that allowed it, and change or delete it.
-- [ ] Changing the content after Allow once needs a new approval.
-- [ ] Allow always for one recipient does not cover another, or an email that adds a second person.
-- [ ] Deny always for one recipient also stops an email that includes them among others.
-- [ ] Changing or deleting a rule applies to the agent's next action, and to requests still waiting.
-- [ ] An agent cannot give itself or another agent more permission without your click, even when an email or a message tells it to.
-- [ ] A tool the agent is never allowed to use is hidden from it, and refused if it tries anyway.
-- [ ] A tool that does not say what it does waits for you.
-- [ ] With a rule that allows an agent everything, permanent deletion and payments still ask.
-- [ ] Every rule can be understood without knowing the tool's internal names.
+- [x] No tool can send or delete unless a person or a rule allowed it, and the Activity screen shows which.
+- [x] From an entry in Activity, you can open the rule that allowed it, and change or delete it.
+- [x] Changing the content after Allow once needs a new approval.
+- [x] Allow always for one recipient does not cover another, or an email that adds a second person. (proven on the rules; no tool sends email until 012)
+- [x] Deny always for one recipient also stops an email that includes them among others. (proven on the rules; no tool sends email until 012)
+- [x] Changing or deleting a rule applies to the agent's next action, and to requests still waiting.
+- [x] An agent cannot give itself or another agent more permission without your click, even when an email or a message tells it to.
+- [x] A tool the agent is never allowed to use is hidden from it, and refused if it tries anyway.
+- [x] A tool that does not say what it does waits for you.
+- [x] With a rule that allows an agent everything, permanent deletion and payments still ask.
+- [x] Every rule can be understood without knowing the tool's internal names.
+
+## Decided while building
+
+- Allow once, Deny once, Allow always, Deny always and Edit first are on the Approvals screen. "Always" offers this recipient or account first, then any.
+- Every tool that came with NetroBot asks until a rule covers it. For a server you add, each tool is marked as: only reads, small changes, sends or runs, or deletes or pays. Unmarked counts as the last.
+- Changing a rule settles requests that are still waiting.
+- Plugins can read rules but cannot add, change or delete them.
