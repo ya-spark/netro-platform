@@ -3,7 +3,7 @@
 Work starts when something happens.
 
 - **Step:** 4. Automation
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [021 Workflows](021-workflows.md), [023 Platform skeleton](023-platform-skeleton.md)
 
 ## What it does

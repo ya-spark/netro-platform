@@ -187,18 +187,18 @@ NetroBots is written in TypeScript throughout, which can be revisited. It starts
 
 ## Build order
 
-The work is split between three repos. `netrobot` is the open source MVP for one person on their own computer. `netroflow` is private, and holds the runtime that `netrobot` installs ready-built. `netrobots-platform` is private, includes `netrobot` as a git submodule, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
+The work is split between three repos. `netrobot` is the open source MVP for one person on their own computer. `netroflow` is private, and holds the runtime that `netrobot` installs ready-built. `netro-platform` is private, includes `netrobot` and `netroflow` as git submodules, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
 | 1. MVP | netrobot, netroflow | Sign-in and setup, web chat, agents from templates, one AI model, memory, main assistant, gateways, permissions and approvals, Gmail, web search, skills, Telegram, schedules, the core and plugin interfaces, plugins screen, one-line install, safe updates with backup and rollback | Ask one assistant to get their inbox sorted and replies drafted |
 | 2. Everyday extras | Undecided | Task lists, live activity, workflows, files and commands | Do more with their own assistant |
-| 3. Platform base | netrobots-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
-| 4. Automation | netrobots-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
-| 5. Channels and API | netrobots-platform | Slack, Discord, access for other apps | Talk to it from anywhere |
-| 6. Teams and projects | netrobots-platform | Teams, projects, goals, orchestrator, supervisor, health scores, human partners, hand-offs, handover notes, forking, artifacts, helper agents, task board, usage tracking, spending limits | Run marketing, sales and developer agents together |
-| 7. Doing more | netrobots-platform | Sandboxes, browser control, replay, simulation mode, more models with backup | Use it for coding, research and job applications |
-| 8. Community and hosting | netrobots-platform | Website with plugins and templates, agent marketplace, other people joining teams and projects, groups and sharing, Firebase, health checks, scheduled backups | Host it for many people and share plugins |
+| 3. Platform base | netro-platform | The platform around the MVP, PostgreSQL, users and workspaces | Share one installation, each with their own walls |
+| 4. Automation | netro-platform | New-email triggers, webhooks, conditions, history, briefings | Have it work while they are away |
+| 5. Channels and API | netro-platform | Slack, Discord, access for other apps | Talk to it from anywhere |
+| 6. Teams and projects | netro-platform | Teams, projects, goals, orchestrator, supervisor, health scores, human partners, hand-offs, handover notes, forking, artifacts, helper agents, task board, usage tracking, spending limits | Run marketing, sales and developer agents together |
+| 7. Doing more | netro-platform | Sandboxes, browser control, replay, simulation mode, more models with backup | Use it for coding, research and job applications |
+| 8. Community and hosting | netro-platform | Website with plugins and templates, agent marketplace, other people joining teams and projects, groups and sharing, Firebase, health checks, scheduled backups | Host it for many people and share plugins |
 
 WhatsApp comes next. Voice, meetings where the user and several agents talk together, images and video, phone and desktop apps, and phone and desktop control come later.
 
@@ -281,13 +281,14 @@ netroflow/
 └── tests/               # its own, plus the test kit from netrobot
 ```
 
-**`netrobots-platform`**, private
+**`netro-platform`**, private
 
 ```
-netrobots-platform/
+netro-platform/
 ├── README.md
 ├── QUEUE.md             # one queue for all repos
-├── core/                # git submodule: netrobot
+├── netrobot/            # git submodule: the MVP and the core
+├── netroflow/           # git submodule: the runtime
 ├── apps/
 │   ├── server/          # starts the core plus the plugins below
 │   ├── web/             # core screens plus teams, projects, admin
@@ -314,12 +315,12 @@ netrobots-platform/
 ```
 
 - User data is never in the repo. It is in a [data folder](#where-user-data-lives) of its own.
-- Guides for users are in `docs/` in `netrobot`. The queue, plan and specs are only in `netrobots-platform`.
+- Guides for users are in `docs/` in `netrobot`. The queue, plan and specs are only in `netro-platform`.
 - Every plugin lives in `plugins/<type>/<name>/`, in both repos. The ones that come with NetroBots can be replaced like any other.
 - The platform uses the core, and the core never mentions the platform.
 - Accounts, agents, runtime, memory, gateways and safety each have one active plugin. The platform's plugin of such a type therefore replaces the one from `netrobot` and does its job as well.
-- Changes to the core go into `netrobot` first. The platform is pinned to an exact version of it.
-- `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it, but that does not cover the NetroFlow package it installs. `netroflow` and `netrobots-platform` are proprietary.
+- Changes to the core go into `netrobot` first, and changes to the runtime into `netroflow`. The platform is pinned to an exact version of each.
+- `netrobot` uses the MIT licence, with copyright held by Yaseen. It lets anyone use, change and sell it, but that does not cover the NetroFlow package it installs. `netroflow` and `netro-platform` are proprietary.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
 
 ### Where user data lives

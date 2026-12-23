@@ -3,7 +3,7 @@
 Several people use one installation, each inside their own walls.
 
 - **Step:** 3. Platform base
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [023 Platform skeleton](023-platform-skeleton.md), [024 PostgreSQL](024-postgresql.md)
 
 ## What it does

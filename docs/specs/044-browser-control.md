@@ -3,7 +3,7 @@
 Agents can use websites that have no tool.
 
 - **Step:** 7. Doing more
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [043 Sandboxes](043-sandboxes.md)
 
 ## What it does

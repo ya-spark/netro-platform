@@ -3,7 +3,7 @@
 The user chooses how a project's agents work together.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [035 Hand-offs and handover notes](035-hand-offs-and-handover-notes.md)
 
 ## What it does

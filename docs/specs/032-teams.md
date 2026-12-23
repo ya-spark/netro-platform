@@ -3,7 +3,7 @@
 Members with the same craft learn from each other.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [009 Memory](009-memory.md), [025 Users and workspaces](025-users-and-workspaces.md)
 
 ## What it does

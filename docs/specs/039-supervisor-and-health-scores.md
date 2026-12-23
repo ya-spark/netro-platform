@@ -3,7 +3,7 @@
 Problems are noticed early.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [034 Usage and spending limits](034-usage-and-spending-limits.md), [036 Ways of working](036-ways-of-working.md)
 
 ## What it does

@@ -3,7 +3,7 @@
 Costs never surprise the user.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [004 AI model](004-ai-model.md), [033 Projects and task board](033-projects-and-task-board.md)
 
 ## What it does

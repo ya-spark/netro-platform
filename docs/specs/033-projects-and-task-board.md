@@ -3,7 +3,7 @@
 Members from different teams complete a piece of work together.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [019 Agent task list](019-agent-task-list.md), [032 Teams](032-teams.md)
 
 ## What it does

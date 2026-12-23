@@ -3,12 +3,12 @@
 A platform that starts the core and adds its own plugins around it.
 
 - **Step:** 3. Platform base
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [015 Safe updates](015-safe-updates.md)
 
 ## What it does
 
-- The core, `netrobot`, is a git submodule in `core/`, pinned to an exact version.
+- `netrobot`, which holds the core, and `netroflow`, the runtime, are git submodules in folders of the same name. Each is pinned to an exact version.
 - The platform's server starts the core, and the plugin loader adds the platform's plugins.
 - The platform's web app shows the core's screens plus its own.
 

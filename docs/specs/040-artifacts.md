@@ -3,7 +3,7 @@
 Everything agents make is easy to find.
 
 - **Step:** 6. Teams and projects
-- **Repo:** `netrobots-platform`
+- **Repo:** `netro-platform`
 - **Needs:** [033 Projects and task board](033-projects-and-task-board.md)
 
 ## What it does
