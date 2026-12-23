@@ -1,6 +1,6 @@
 # Queue
 
-**On hold: no code is written until Yaseen says to start.** Planning continues.
+**Building since 23 December 2026.** Code goes into the public `netrobot` repo as each item is finished.
 
 The work for all three repos, in order. Take the first queued item whose needs are done. Each item links to its spec, which holds the details.
 
@@ -14,8 +14,8 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | In progress |
-| [056 Plugin interfaces](docs/specs/056-plugin-interfaces.md) | netrobot | 001 | Queued |
+| [001 Project skeleton](docs/specs/001-project-skeleton.md) | netrobot | None | Done |
+| [056 Plugin interfaces](docs/specs/056-plugin-interfaces.md) | netrobot | 001 | In progress |
 | [055 Plugin loader](docs/specs/055-plugin-loader.md) | netrobot | 056 | Queued |
 | [002 Database and migrations](docs/specs/002-database-and-migrations.md) | netrobot | 001 | Queued |
 | [003 Secrets and activity log](docs/specs/003-secrets-and-activity-log.md) | netrobot | 002, 055 | Queued |

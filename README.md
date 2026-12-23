@@ -4,7 +4,7 @@ A platform where people and AI agents work side by side. It is private and propr
 
 NetroFlow is a proprietary runtime planned for later. It has its own private repo, `netroflow`.
 
-Both repos will be git submodules here, in `netrobot/` and `netroflow/`, as soon as each has a first commit.
+`netrobot/` is a git submodule. `netroflow/` joins it as soon as that repo has a first commit. To get everything, clone with `--recurse-submodules`.
 
 All planning for the three repos lives here:
 
