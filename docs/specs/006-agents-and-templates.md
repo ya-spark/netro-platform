@@ -4,7 +4,7 @@ You can create an assistant for a role in under a minute.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [005 Agent runtime](005-agent-runtime.md)
+- **Needs:** [005 NetroFlow, the agent runtime](005-agent-runtime.md)
 
 ## What it does
 

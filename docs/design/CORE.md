@@ -16,7 +16,7 @@ The core does only what plugins cannot safely do for themselves.
 | Activity log | Records every action, including failed and refused ones. Only the core writes to it |
 | Web app | The standard screens, the Plugins screen, settings forms and the recovery page |
 
-The core has no AI, memory or email features of its own. It draws the Chat screen, and the runtime plugin keeps the chats and runs the agents.
+The core has no AI, memory or email features of its own. It draws the Chat screen, and the runtime plugin, called NetroFlow in the version that comes with NetroBots, keeps the chats and runs the agents.
 
 **Safety is a plugin, but the gate is not.** The safety plugin decides what is allowed and what needs a person. The core enforces the answer. If there is no safety plugin, or it does not answer, the action is refused.
 

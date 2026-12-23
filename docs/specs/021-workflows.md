@@ -8,7 +8,7 @@ Users can set steps that run the same way every time.
 
 ## What it does
 
-- A workflow is separate from an agent.
+- A workflow is separate from an agent, and from [NetroFlow](005-agent-runtime.md), which runs agents. A step that uses an agent runs through NetroFlow.
 - A step can use a tool, an agent or an approval.
 - An agent can start a workflow.
 - Schedules can start a workflow, and live activity shows running ones.

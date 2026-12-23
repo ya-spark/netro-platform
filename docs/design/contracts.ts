@@ -375,6 +375,7 @@ export type Step =
 /** A job started by an agent keeps its own agent's permissions. In the MVP it cannot start another. */
 export type JobSource = { type: "person" | "agent" | "schedule" | "channel" | "app"; id: Id };
 
+/** Each chat handles one message at a time. A new one waits, unless it redirects the job. */
 export interface Runtime extends Base, Movable<{ kind: "chat" | "message"; value: Json }> {
   start(scope: Scope, job: { agentId: Id; chatId?: Id; text: string; files?: Id[]; from: JobSource }): Promise<{ jobId: Id }>;
   /** Live steps. Ends when the job does. */
