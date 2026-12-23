@@ -4,7 +4,7 @@ Only the owner gets in, and reaches a working assistant quickly.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [004 AI model](004-ai-model.md), [007 Web app and chat](007-web-app-and-chat.md)
+- **Needs:** [004 AI model](004-ai-model.md), [007 Web app and chat](007-web-app-and-chat.md), [058 Replace and recover](058-replace-and-recover.md)
 
 ## What it does
 

@@ -4,7 +4,7 @@ Updating never loses data.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [002 Database and migrations](002-database-and-migrations.md), [014 One-line install](014-one-line-install.md)
+- **Needs:** [002 Database and migrations](002-database-and-migrations.md), [014 One-line install](014-one-line-install.md), [054 Plugins screen](054-plugins-screen.md)
 
 ## What it does
 
@@ -16,6 +16,7 @@ Updating never loses data.
 ## Done when
 
 - [ ] A test updates a filled installation, rolls it back, and finds everything still there.
+- [ ] An update that would break an installed plugin gives a warning first.
 - [ ] An update that fails halfway returns to the old version by itself.
 
 ## To decide

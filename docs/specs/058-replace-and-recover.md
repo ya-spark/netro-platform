@@ -24,4 +24,5 @@ Any plugin can be replaced safely, and NetroBots can always be brought back.
 
 ## To decide
 
+- How "only from the same computer" is checked when NetroBots runs in Docker.
 - What happens to data saved by the new plugin when the owner goes back to the old one.

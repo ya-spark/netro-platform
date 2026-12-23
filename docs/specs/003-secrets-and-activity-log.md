@@ -16,11 +16,11 @@ Passwords and keys stay hidden, and every action leaves a record.
 
 ## Done when
 
-- [ ] A test searches AI requests, logs and chats for a planted key, and finds nothing.
+- [ ] A test searches logs for a planted key, and finds nothing. AI requests and chats join the test in 005.
 - [ ] A failed action and a refused action each leave an entry.
 - [ ] A plugin that tries to change or remove an entry is refused.
 
 ## To decide
 
-- Where the main encryption key is kept.
+- Where the main encryption key is kept, and how a backup is opened on a new computer without it.
 - How long entries are kept, and how the owner clears old ones.

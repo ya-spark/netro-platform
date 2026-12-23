@@ -11,7 +11,7 @@ Users can see what every agent is doing now.
 - Shows the present. The history is the Activity screen in [007](007-web-app-and-chat.md), which is in the MVP.
 - A view of all agents, with the current task of each.
 - Opening an agent shows its current task, each step, the tools it calls and a short reason for each.
-- Stop is available from the same view.
+- Each agent can be stopped from the same view.
 
 ## Done when
 

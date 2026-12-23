@@ -13,10 +13,10 @@ The core does only what plugins cannot safely do for themselves.
 | Permission gate | Checks every call, and stops any action the safety plugin has not allowed |
 | Storage | The database, secrets, private folders and backups, kept apart for each plugin and workspace |
 | Events | Tells plugins what has happened |
-| Activity log | Records every action, including failed and refused ones. Plugins can add to it, but cannot change it |
+| Activity log | Records every action, including failed and refused ones. Only the core writes to it |
 | Web app | The standard screens, the Plugins screen, settings forms and the recovery page |
 
-The core has no AI, memory, chat or email features of its own.
+The core has no AI, memory or email features of its own. It draws the Chat screen, and the runtime plugin keeps the chats and runs the agents.
 
 **Safety is a plugin, but the gate is not.** The safety plugin decides what is allowed and what needs a person. The core enforces the answer. If there is no safety plugin, or it does not answer, the action is refused.
 
@@ -33,7 +33,7 @@ The core has no AI, memory, chat or email features of its own.
 | Gateways | One | Group tools, link them to agents, pass on calls | Yes |
 | Safety | One | Decide on each action, keep the permission rules, and handle approvals | Yes |
 | Models | Many | List models, and run one with live output | No data |
-| Tools | Many | Any MCP server | Its sign-ins stay with it |
+| Tools | Many | Any MCP server | Sign-ins belong to a gateway, and a different tool needs a new sign-in |
 | Channels | Many | Receive and send messages | Its sign-ins stay with it |
 | Automation | Many | Rules that start work, and their history | Yes |
 
@@ -59,7 +59,7 @@ The core reads the manifest without running the plugin. That lets the Plugins sc
 
 - **Plugins that come with NetroBots** run inside the main process, because they are tested with it.
 - **Added plugins** each run in their own process. A crash or a hang then stops only that plugin.
-- **Tool plugins** are MCP servers, which already run separately.
+- **Tool plugins** are MCP servers, which already run separately. The core starts one copy for each sign-in, and gives it only that one, so two accounts never mix.
 
 A separate process protects against mistakes, not against a harmful plugin. On a user's own computer, a harmful plugin could still read files or use the network without asking. Node.js says the same of [its own permission feature](https://nodejs.org/api/permissions.html). Full protection needs the sandboxes in [043](../specs/043-sandboxes.md). Until then, the Plugins screen must say that adding a plugin is like installing any program.
 
@@ -97,7 +97,7 @@ When an action has several targets, the strict side wins. An email to two people
 
 - The Permissions screen lists every rule. Each can be changed or deleted, and new ones can be added before an agent ever asks.
 - Changes apply to the next action. Requests still waiting are checked again, but an action that has already happened cannot be undone.
-- Only a signed-in person can allow more. An agent can suggest a rule, but the person must confirm it with a click. An agent that manages NetroBots can take a permission away by itself.
+- Only a signed-in person can allow more. An agent can suggest a rule, but the person must confirm it with a click. An agent that manages NetroBots can take a permission away by itself. Deleting a rule that says ask or deny would allow more, so it needs a click.
 - The activity log shows which rule or which person allowed or refused each action, and keeps the wording of the rule at that time.
 - A tool that does not say what it does, or that is not trusted, always asks until a rule covers it.
 
@@ -107,13 +107,17 @@ The [main assistant](../specs/059-main-assistant.md) can manage agents, plugins,
 
 The core puts each change in one of three groups:
 
-- **Goes ahead:** looking things up, passing on a task, pausing work and removing a permission.
-- **Follows the rules:** creating or changing agents and schedules. The person is asked, and can choose Allow always.
-- **Needs a click:** adding, replacing or deleting plugins, giving more access or permission, deleting anything, and changing sign-ins, keys or settings.
+- **Goes ahead:** looking things up, passing on a task, pausing work, and taking a permission away by adding a deny rule or deleting an allow rule.
+- **Follows the rules:** creating or changing agents and schedules, as long as no agent gets more access. The person is asked, and can choose Allow always.
+- **Needs a click:** adding, replacing or deleting plugins, giving more access or permission, adding or changing skills, resuming after a pause, any other deletion, and changing sign-ins, keys or settings.
 
-A change that needs a click waits in the core, not in the safety plugin. The core shows the exact change in the web app, and accepts an answer only from the owner's signed-in session. The answer works once, for that change only, and runs out after a day. No rule, plugin or chat message can stand in for it.
+A change that needs a click waits in the core, not in the safety plugin. The core shows the exact change in the web app, and accepts an answer only from the owner's signed-in session. The answer works once, for that change only, and runs out after a day. No rule, plugin or chat message can stand in for it. Replacing the accounts or safety plugin also asks for the password.
 
 When it is not clear which group a change belongs to, it needs a click.
+
+## Pausing everything
+
+**Pause everything** is held by the core, so it works even if a plugin does not listen. Running jobs stop before their next action and continue after a resume, and nothing new starts. Netro can still answer, but it cannot act or resume.
 
 ## Data and settings
 
@@ -121,6 +125,8 @@ When it is not clear which group a change belongs to, it needs a click.
 - The core stores the records, so plugins work the same on SQLite and PostgreSQL.
 - When a plugin stores its data differently, its version number goes up by one, and it brings a step forward and a step back.
 - Each type that holds data has a standard format for moving it, so a memory plugin can take over from any other.
+- Files that people upload or agents create are kept by the core, and plugins pass them on by id.
+- Skills are folders in the shared `skills/` folder, looked after by the agents plugin. A replacement finds them in the same place.
 - A plugin describes its settings, and the core draws the form. Fields marked secret go to the encrypted store.
 
 ## Interface versions
@@ -155,7 +161,7 @@ If any step before the switch fails, the old plugin simply carries on.
 
 These limits are starting points, and can be tuned once real plugins exist.
 
-The recovery page has its own sign-in, because the accounts plugin may be the broken part. Setup shows a recovery code once, and a new one can be made with the command-line tool on the same computer. The plugins that came with NetroBots can be deleted from use, but a copy always stays for recovery.
+The recovery page has its own sign-in, because the accounts plugin may be the broken part. Setup shows a recovery code once, and a new one can be made with the command-line tool on the same computer. Deleting a plugin that came with NetroBots switches it off and hides it. A copy always stays, for recovery and so that it can be added again.
 
 ## What was tested
 

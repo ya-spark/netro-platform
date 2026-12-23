@@ -4,7 +4,7 @@ This is a draft of the experience the MVP should give one person. Most people on
 
 ## The first few minutes
 
-You install NetroBots with one command, set a password, and add an AI key or a local model. Netro says hello and asks:
+You install NetroBots with one command, change the default password, and add an AI key or a local model. Netro says hello and asks:
 
 > What would you like help with first?
 
@@ -18,7 +18,7 @@ You open one chat. Netro says:
 
 > 12 new emails. 3 need you, and I've drafted replies.
 
-You read each draft and press **Send**.
+You read each draft and press **Send**, which allows that one email.
 
 ## When permission is needed
 
@@ -26,7 +26,7 @@ A card shows exactly what will happen, with four choices: **Allow once**, **Allo
 
 ## Finding your way around
 
-The left pane has who you talk to at the top, daily work in the middle, and things you change now and then at the bottom.
+The left pane has who you talk to at the top, daily work in the middle, and things you change now and then at the bottom. Each agent has an avatar, and the one that is speaking lights up.
 
 ```
 NetroBots
@@ -58,11 +58,11 @@ You say, "Also find me jobs every morning." Netro prepares a Job agent and a sch
 
 ## Staying in control
 
-Ask "What did you do today?" or say "Stop everything" at any time. Agents, Plugins, Permissions and Activity each have their own screen.
+Ask "What did you do today?" or say "Stop everything" at any time, which does the same as **Pause everything**. Agents, Plugins, Permissions and Activity each have their own screen.
 
 Activity is the history of everything that was done, such as:
 
-| Time | Who | What | Result | Allowed by |
+| Time | Who | What | Result | Decided by |
 |---|---|---|---|---|
 | 8:02 am | Inbox agent | Labelled 12 emails as "Newsletters" | Done | Default for small changes |
 | 8:05 am | Inbox agent | Sent a reply to Sam | Done | You, Allow once |

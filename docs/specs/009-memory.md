@@ -4,7 +4,7 @@ An agent remembers what matters.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
-- **Needs:** [006 Agents and templates](006-agents-and-templates.md)
+- **Needs:** [006 Agents and templates](006-agents-and-templates.md), [007 Web app and chat](007-web-app-and-chat.md)
 
 ## What it does
 

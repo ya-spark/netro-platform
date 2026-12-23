@@ -15,6 +15,7 @@ You add, replace and delete any plugin in the web app.
 - Replacing the accounts or safety plugin shows a stronger warning and asks for the owner's password, because they protect everything else.
 - When a plugin is replaced, its data moves to the new one. If some of it cannot move, the screen says what before anything changes.
 - One click goes back to the plugin used before.
+- Deleting a plugin that comes with NetroBots switches it off and hides it. It stays in the list of plugins you can add, so you can bring it back.
 - Only the owner can add, replace or delete plugins. The main assistant can prepare a change, but the owner must confirm it with a click. Every change is logged.
 
 ## Done when
@@ -23,8 +24,8 @@ You add, replace and delete any plugin in the web app.
 - [ ] A required plugin cannot be deleted until its replacement has started and passed its checks.
 - [ ] Going back to the earlier plugin brings back its data.
 - [ ] A damaged plugin, or one for another NetroBots version, is refused with a clear message.
+- [ ] A deleted plugin that came with NetroBots can be added again without a download.
 - [ ] Deleting a plugin asks separately whether to delete its data and saved sign-ins.
-- [ ] An update that would break an installed plugin gives a warning first.
 
 ## Not in this item
 

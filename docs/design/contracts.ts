@@ -113,8 +113,10 @@ export interface Core {
   readonly store: Store;
   /** The plugin's own private folder. */
   readonly folder: string;
+  /** Uploads and documents, kept by the core and passed on by id. */
+  readonly files: Files;
   /** The active plugin of a type. Refused unless listed in `permissions.use`. */
-  use<T extends PluginType>(type: T, pluginId?: string): Promise<Interfaces[T]>;
+  use<T extends PluginType>(type: T, pluginId?: string, signInId?: Id): Promise<Interfaces[T]>;
   readonly events: EventBus;
   /**
    * Asks the safety plugin, then runs the action or refuses it. The core already
@@ -124,6 +126,7 @@ export interface Core {
   act<T extends Json>(scope: Scope, action: Action, run: () => Promise<T>): Promise<T>;
   /** Refused unless listed in `permissions.manage`. */
   readonly manage: Manage;
+  /** Technical log. The activity history is written by the core alone. */
   log(level: "info" | "warn" | "error", message: string, data?: Json): void;
 }
 
@@ -138,6 +141,7 @@ export interface Manage {
   change(scope: Scope, change: Change): Promise<{ status: "done" } | { status: "waiting"; confirmationId: Id }>;
 }
 
+/** Keys and passwords are typed on a screen, and never appear in a change. */
 export type Change =
   | { type: "plugin.add"; from: string }
   | { type: "plugin.replace"; pluginId: string; from: string }
@@ -150,7 +154,12 @@ export type Change =
   | { type: "schedule.delete"; ruleId: Id }
   | { type: "permission.save"; rule: Omit<Permission, "id" | "madeBy" | "madeAt"> & { id?: Id } }
   | { type: "permission.delete"; ruleId: Id }
-  | { type: "job.stop"; jobId: Id };
+  | { type: "skill.save"; skill: Omit<Skill, "id"> & { id?: Id } }
+  | { type: "skill.delete"; skillId: Id }
+  | { type: "job.stop"; jobId: Id }
+  /** Pause everything goes ahead at once. Resuming needs a click. */
+  | { type: "everything.pause" }
+  | { type: "everything.resume" };
 
 export type ActivityFilter = {
   agentId?: Id;
@@ -185,6 +194,15 @@ export interface Store {
   put(scope: Scope, collection: string, id: Id, value: Json): Promise<void>;
   delete(scope: Scope, collection: string, id: Id): Promise<void>;
   find(scope: Scope, collection: string, query: Query): Promise<Page<{ id: Id; value: Json }>>;
+}
+
+export type FileInfo = { id: Id; name: string; type: string; bytes: number; madeBy: Id; at: Time };
+
+export interface Files {
+  save(scope: Scope, file: { name: string; type: string }, content: AsyncIterable<Uint8Array>): Promise<FileInfo>;
+  info(scope: Scope, id: Id): Promise<FileInfo | undefined>;
+  read(scope: Scope, id: Id): AsyncIterable<Uint8Array>;
+  delete(scope: Scope, id: Id): Promise<void>;
 }
 
 export interface Query {
@@ -230,7 +248,10 @@ export interface Events {
   "approval.answered": { approvalId: Id; answer: "allow" | "deny" };
   "memory.saved": { memoryId: Id };
   "agent.changed": { agentId: Id };
-  "rule.changed": { ruleId: Id };
+  "permission.changed": { ruleId: Id };
+  "automation.changed": { ruleId: Id };
+  "skill.changed": { skillId: Id };
+  "everything.paused": { paused: boolean };
   "plugin.changed": { pluginId: string; state: PluginState };
 }
 
@@ -309,9 +330,22 @@ export type Agent = {
   model?: { pluginId: string; model: string };
   /** What it can reach. The safety plugin's rules say what it may do there. */
   gatewayIds: Id[];
+  skillIds: Id[];
+};
+
+/** A folder with a SKILL.md file. It gives no permissions, and its scripts do not run in the MVP. */
+export type Skill = {
+  id: Id;
+  name: string;
+  description: string;
+  /** The whole SKILL.md. */
+  text: string;
+  files: { path: string; fileId: Id }[];
+  madeBy: "person" | "agent" | "community";
 };
 export type Template = Omit<Agent, "id"> & { templateId: string };
 
+/** Skills stay in the shared folder, so only agents move when this plugin is replaced. */
 export interface Agents extends Base, Movable<Agent> {
   list(scope: Scope): Promise<Agent[]>;
   get(scope: Scope, id: Id): Promise<Agent | undefined>;
@@ -319,13 +353,16 @@ export interface Agents extends Base, Movable<Agent> {
   update(scope: Scope, id: Id, change: Partial<Omit<Agent, "id">>): Promise<Agent>;
   delete(scope: Scope, id: Id): Promise<void>;
   templates(scope: Scope): Promise<Template[]>;
+  skills(scope: Scope): Promise<Skill[]>;
+  saveSkill(scope: Scope, skill: Omit<Skill, "id"> & { id?: Id }): Promise<Skill>;
+  deleteSkill(scope: Scope, id: Id): Promise<void>;
 }
 
 // --------------------------------------------------------------- runtime
 
-export type JobStatus = "queued" | "running" | "waiting" | "done" | "stopped" | "failed";
+export type JobStatus = "queued" | "running" | "waiting" | "paused" | "done" | "stopped" | "failed";
 export type Chat = { id: Id; agentId: Id; title: string; updatedAt: Time };
-export type Message = { id: Id; chatId: Id; from: "user" | "agent"; text: string; at: Time };
+export type Message = { id: Id; chatId: Id; from: "user" | "agent"; text: string; files?: Id[]; at: Time };
 
 /** Shown in chat and live activity. */
 export type Step =
@@ -335,19 +372,23 @@ export type Step =
   | { type: "question"; text: string }
   | { type: "error"; message: string };
 
-/** A job started by an agent keeps its own agent's permissions, and cannot start another. */
+/** A job started by an agent keeps its own agent's permissions. In the MVP it cannot start another. */
 export type JobSource = { type: "person" | "agent" | "schedule" | "channel" | "app"; id: Id };
 
 export interface Runtime extends Base, Movable<{ kind: "chat" | "message"; value: Json }> {
-  start(scope: Scope, job: { agentId: Id; chatId?: Id; text: string; from: JobSource }): Promise<{ jobId: Id }>;
+  start(scope: Scope, job: { agentId: Id; chatId?: Id; text: string; files?: Id[]; from: JobSource }): Promise<{ jobId: Id }>;
   /** Live steps. Ends when the job does. */
   watch(scope: Scope, jobId: Id): AsyncIterable<Step>;
   redirect(scope: Scope, jobId: Id, text: string): Promise<void>;
+  /** Holds the job before its next action. The core also refuses actions while everything is paused. */
+  pause(scope: Scope, jobId: Id): Promise<void>;
+  resume(scope: Scope, jobId: Id): Promise<void>;
   /** Returns once no further action can start. */
   stop(scope: Scope, jobId: Id): Promise<void>;
   status(scope: Scope, jobId: Id): Promise<JobStatus>;
   chats(scope: Scope, agentId: Id): Promise<Chat[]>;
   messages(scope: Scope, chatId: Id, after?: string): Promise<Page<Message>>;
+  search(scope: Scope, text: string, after?: string): Promise<Page<Message>>;
 }
 
 // ---------------------------------------------------------------- models
@@ -356,6 +397,7 @@ export type ModelInfo = { id: string; name: string; local: boolean; tools: boole
 export type ModelMessage = {
   role: "system" | "user" | "assistant" | "tool";
   text: string;
+  files?: Id[];
   toolCalls?: ToolCall[];
   toolCallId?: string;
 };
@@ -401,7 +443,8 @@ export interface Memory extends Base, Movable<MemoryItem> {
 
 /** With no `effect`, or one the tool only claims, the core treats it as needing a person. */
 export type ToolInfo = { name: string; description: string; input: Json; effect?: Effect };
-export type Gateway = { id: Id; name: string; toolPluginIds: string[] };
+/** A sign-in belongs to one gateway, so two can use the same tool with different accounts. */
+export type Gateway = { id: Id; name: string; tools: { pluginId: string; signInId?: Id }[] };
 
 export interface Gateways extends Base, Movable<Gateway> {
   list(scope: Scope): Promise<Gateway[]>;
@@ -412,7 +455,10 @@ export interface Gateways extends Base, Movable<Gateway> {
   call(scope: Scope, tool: string, input: Json): Promise<Json>;
 }
 
-/** Tool plugins are MCP servers. The core wraps each one in this interface. */
+/**
+ * Tool plugins are MCP servers. The core wraps each one in this interface, and runs
+ * one copy for each sign-in, so a copy never sees another account.
+ */
 export interface Tools extends Base {
   list(): Promise<ToolInfo[]>;
   call(scope: Scope, tool: string, input: Json): Promise<Json>;
@@ -435,7 +481,7 @@ export type Rule = {
   id: Id;
   name: string;
   on: { type: "time"; cron: string; timeZone: string } | { type: string; settings: Json };
-  start: { agentId: Id; text: string };
+  start: { type: "agent"; agentId: Id; text: string } | { type: "workflow"; workflowId: Id };
   paused: boolean;
 };
 
@@ -496,14 +542,19 @@ export interface Safety extends Base, Movable<Permission> {
   waiting(scope: Scope): Promise<Approval[]>;
   rules(scope: Scope, agentId?: Id): Promise<Permission[]>;
 
-  // Only the core makes these calls: for a signed-in person, or for a change it has
+  // Only the core makes these calls: for a signed-in person or their linked chat account, or for a change it has
   // accepted through `Core.manage`. An agent or plugin never makes them directly.
-  /** With `keep`, the answer is saved as a rule: "Allow always" or "Deny always". */
+  /**
+   * With `keep`, the answer is saved as a rule: "Allow always" or "Deny always". That,
+   * and `edited`, are accepted only from the web app. The core runs the edited action
+   * in place of the one the agent asked for.
+   */
   answer(
     scope: Scope,
     approvalId: Id,
     answer: "allow" | "deny",
     keep?: Pick<Permission, "agentId" | "action" | "only" | "until">,
+    edited?: Json,
   ): Promise<void>;
   saveRule(scope: Scope, rule: Omit<Permission, "id" | "madeBy" | "madeAt"> & { id?: Id }): Promise<Permission>;
   deleteRule(scope: Scope, id: Id): Promise<void>;

@@ -23,9 +23,9 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [005 Agent runtime](docs/specs/005-agent-runtime.md) | netrobot | 004 | Queued |
 | [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005 | Queued |
 | [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | Queued |
-| [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007 | Queued |
-| [009 Memory](docs/specs/009-memory.md) | netrobot | 006 | Queued |
-| [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006 | Queued |
+| [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007, 058 | Queued |
+| [009 Memory](docs/specs/009-memory.md) | netrobot | 006, 007 | Queued |
+| [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006, 007 | Queued |
 | [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | Queued |
 | [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Queued |
 | [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | Queued |
@@ -33,9 +33,9 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Queued |
 | [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Queued |
 | [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | Queued |
-| [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 054 | Queued |
+| [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 016, 054 | Queued |
 | [014 One-line install](docs/specs/014-one-line-install.md) | netrobot | 008 | Queued |
-| [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014 | Queued |
+| [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | Queued |
 
 ## 2. Everyday extras
 
@@ -45,7 +45,7 @@ More for one person, after the MVP. The repo is not decided. The suggestion is `
 | --- | --- | --- | --- |
 | [019 Agent task list](docs/specs/019-agent-task-list.md) | Undecided | 006 | Queued |
 | [020 Live activity](docs/specs/020-live-activity.md) | Undecided | 019, 007 | Queued |
-| [021 Workflows](docs/specs/021-workflows.md) | Undecided | 011, 013 | Queued |
+| [021 Workflows](docs/specs/021-workflows.md) | Undecided | 011, 013, 020 | Queued |
 | [022 Files and commands](docs/specs/022-files-and-commands.md) | Undecided | 011 | Queued |
 
 ## 3. Platform base
