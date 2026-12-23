@@ -39,4 +39,4 @@ So the licence protects NetroFlow, not the packaging. Anything that must stay se
 ## To decide
 
 - Whether to compile the package further. Recommended: no, because it adds faults for little protection.
-- The licence, which is [a draft](../legal/NETROFLOW-LICENSE-DRAFT.md) until a lawyer has checked it. Nothing is published before then.
+- The licence, an End User License Agreement (EULA), which is [a draft](../legal/NETROFLOW-EULA-DRAFT.md) until a lawyer has checked it. Nothing is published before then.

@@ -12,5 +12,5 @@ All planning for the three repos lives here:
 - [Experience](docs/EXPERIENCE.md): what using the MVP should be like
 - [Plan](docs/PLAN.md): the decisions made, the build order and the folder structure
 - [Core design](docs/design/CORE.md): the fixed core and the interfaces every plugin builds on
-- [NetroFlow licence](docs/legal/NETROFLOW-LICENSE-DRAFT.md): a draft for a lawyer to check
+- [NetroFlow EULA](docs/legal/NETROFLOW-EULA-DRAFT.md): a draft for a lawyer to check
 - [Queue](QUEUE.md): the work for all of them, in order, with a spec for each item
