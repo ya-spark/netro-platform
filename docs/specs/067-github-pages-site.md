@@ -23,3 +23,7 @@ People can see what NetroBot is, install it, and find community agents.
 ## To decide
 
 - Where to announce the launch.
+
+## Decided while building
+- The site is built from the repository by a script and published by GitHub Actions once Pages is turned on in the repository's settings (Settings, Pages, Source: GitHub Actions).
+- Not done: the demo video, and listing skills and plugins (there are no community ones yet). Where to announce is still open.
