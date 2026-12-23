@@ -22,7 +22,10 @@ Any plugin can be replaced safely, and NetroBot can always be brought back.
 - [ ] With every added plugin broken, including accounts, the owner can reach the recovery page and restore the originals.
 - [ ] The recovery page can be opened only from the same computer.
 
-## To decide
+## Decided while building
 
-- How "only from the same computer" is checked when NetroBot runs in Docker.
-- What happens to data saved by the new plugin when the owner goes back to the old one.
+- **Only from the same computer:** the request must come from the computer itself, under its own address. In Docker it does not, so there the owner uses the command `restore-originals` inside the container.
+- **Going back:** the earlier plugin gets its data as it was. What was saved since stays with the newer one, and going forward again finds it. Both are kept until deleted.
+- **What never goes back by itself:** the safety and accounts plugins, because older rules or passwords may be weaker. The owner can still go back with one click or the recovery page.
+- **The recovery code** is made with the command `recovery-code`. Setup will show one once, when it is built in [008](008-sign-in-and-setup.md).
+- **What is left:** the screens for replacing plugins are part of [054](054-plugins-screen.md).
