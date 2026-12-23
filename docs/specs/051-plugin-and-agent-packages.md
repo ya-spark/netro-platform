@@ -8,12 +8,12 @@ Plugins, skills, templates and agents can be shared safely.
 
 ## What it does
 
-- Skills, templates and agents can be packaged like plugins, and state the same details.
+- Agents, skills and templates can be packaged together with the plugins they need, and state the same details.
 - Every package is scanned before it is installed.
 - Added plugins can run in a sandbox, so they cannot use anything they did not declare.
 - With several users, only the admin can add, replace or delete plugins. Workspaces can add their own tools.
 
-Adding and deleting plugins in the web app comes earlier, in 054.
+Adding and deleting plugins in the web app comes earlier, in 054, and adding agents made only of text in [065](065-starter-and-community-agents.md).
 
 ## Done when
 

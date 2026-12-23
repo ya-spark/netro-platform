@@ -1,10 +1,10 @@
 # 063. NetroFlow runtime
 
-NetroBots' own runtime, as another choice beside Strands and LangGraph.
+NetroBot's own runtime, as another choice beside LangGraph and Strands.
 
 - **Step:** Later
 - **Repo:** `netroflow`, private
-- **Needs:** [005 Agent runtime, on Strands](005-agent-runtime.md), [062 LangGraph runtime](062-langgraph-runtime.md)
+- **Needs:** [005 Agent runtime, on LangGraph](005-agent-runtime.md), [062 Strands runtime](062-strands-runtime.md)
 
 ## What it does
 
@@ -18,4 +18,4 @@ NetroBots' own runtime, as another choice beside Strands and LangGraph.
 
 ## To decide
 
-- What it does better than Strands and LangGraph, which is the reason to build it.
+- What it does better than LangGraph and Strands, which is the reason to build it.

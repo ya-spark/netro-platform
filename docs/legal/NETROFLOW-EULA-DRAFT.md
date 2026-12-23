@@ -10,7 +10,7 @@ Copyright (c) 2026 Yaseen M. All rights reserved.
 
 "NetroFlow" means the NetroFlow software in the ready-built form supplied by the copyright holder, with its documentation and updates. "You" means the person or organisation using it, including a business.
 
-**1. What you may do.** You may install and run NetroFlow free of charge, for personal or business use, on any number of computers, as part of NetroBots or of another program that uses it through its published interface. You may make copies for backup.
+**1. What you may do.** You may install and run NetroFlow free of charge, for personal or business use, on any number of computers, as part of NetroBot or of another program that uses it through its published interface. You may make copies for backup.
 
 **2. What you may not do.** Unless the copyright holder agrees in writing, you may not:
 
@@ -24,9 +24,9 @@ These limits do not apply where the law gives you a right that cannot be exclude
 
 **3. What stays yours.** You own what you put into NetroFlow and what it produces for you. Settings, agents, skills and plugins that you make are not works based on NetroFlow.
 
-**4. Ownership.** NetroFlow is licensed, not sold. The copyright holder keeps every right not given here. This agreement gives no right to use the names NetroFlow, NetroBots or Netro as a brand.
+**4. Ownership.** NetroFlow is licensed, not sold. The copyright holder keeps every right not given here. This agreement gives no right to use the names NetroFlow, NetroBot or Netro as a brand.
 
-**5. Other software.** NetroFlow includes open source software under its own licences, listed in the package. Those licences apply to those parts. NetroBots itself is under the MIT licence, which this agreement does not limit.
+**5. Other software.** NetroFlow includes open source software under its own licences, listed in the package. Those licences apply to those parts. NetroBot itself is under the MIT licence, which this agreement does not limit.
 
 **6. Ending.** Your rights end if you break this agreement and do not put it right within 30 days of being told. You must then stop using NetroFlow and delete it. A version you already have stays free to use under the agreement it came with.
 

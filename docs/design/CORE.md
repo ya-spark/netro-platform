@@ -1,6 +1,6 @@
 # Core and plugin interfaces
 
-NetroBots is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are drafted in [contracts.ts](contracts.ts).
+NetroBot is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are drafted in [contracts.ts](contracts.ts).
 
 ## The core
 
@@ -37,13 +37,13 @@ The core has no AI, memory or email features of its own. It draws the Chat scree
 | Channels | Many | Receive and send messages | Its sign-ins stay with it |
 | Automation | Many | Rules that start work, and their history | Yes |
 
-At least one working plugin is required for every type except tools, channels and automation. The web app always offers chat, so NetroBots can be used with no channel installed.
+At least one working plugin is required for every type except tools, channels and automation. The web app always offers chat, so NetroBot can be used with no channel installed.
 
 Every plugin also reports its health and which optional features it has.
 
 ## A plugin package
 
-A package holds a manifest, `netrobots.plugin.json`, and the code. The manifest gives the plugin's id, type, author, version, the NetroBots and interface versions it works with, its permissions and its settings.
+A package holds a manifest, `netrobot.plugin.json`, and the code. The manifest gives the plugin's id, type, author, version, the NetroBot and interface versions it works with, its permissions and its settings.
 
 The core reads the manifest without running the plugin. That lets the Plugins screen show everything before the owner agrees to install it.
 
@@ -57,7 +57,7 @@ The core reads the manifest without running the plugin. That lets the Plugins sc
 
 ## Where plugins run
 
-- **Plugins that come with NetroBots** run inside the main process, because they are tested with it.
+- **Plugins that come with NetroBot** run inside the main process, because they are tested with it.
 - **Added plugins** each run in their own process. A crash or a hang then stops only that plugin.
 - **Tool plugins** are MCP servers, which already run separately. The core starts one copy for each sign-in, and gives it only that one, so two accounts never mix.
 
@@ -67,7 +67,7 @@ A separate process protects against mistakes, not against a harmful plugin. On a
 
 - A plugin lists what it needs: other plugin types, events, internet hosts, folders and programs. Anything else is refused by the core.
 - The owner sees the list in plain words before installing. If an update asks for more, it waits until the owner agrees.
-- Actions with an effect outside NetroBots, such as sending or deleting, go through the gate. The core adds it around every tool call and channel message, so a plugin cannot forget it.
+- Actions with an effect outside NetroBot, such as sending or deleting, go through the gate. The core adds it around every tool call and channel message, so a plugin cannot forget it.
 
 ## What agents may do
 
@@ -78,7 +78,7 @@ A person controls what each agent may do. Every action by an agent gets one of t
 | Choice | What it does |
 | --- | --- |
 | Allow once | This exact action goes ahead. If its content changes, the agent must ask again |
-| Allow always | It goes ahead, and a rule is saved |
+| Allow always | It goes ahead, and a rule is saved. Not offered for permanent deletion or payments |
 | Deny once | It does not go ahead |
 | Deny always | It does not go ahead, and a rule is saved |
 
@@ -87,9 +87,10 @@ A person controls what each agent may do. Every action by an agent gets one of t
 **How rules combine:**
 
 1. If any matching rule says deny, the answer is deny.
-2. Otherwise, if any says ask, the agent asks.
-3. Otherwise, if any says allow, it goes ahead.
-4. With no matching rule, reading and drafting are allowed, small changes such as labels are allowed, and sending, posting, spending, deleting and running commands ask.
+2. Otherwise, permanent deletion and payments always ask. No rule can allow them in advance, and the core checks this itself, so a safety plugin cannot skip it.
+3. Otherwise, if any says ask, the agent asks.
+4. Otherwise, if any says allow, it goes ahead.
+5. With no matching rule, reading and drafting are allowed, small changes such as labels are allowed, and sending, posting, spending, deleting and running commands ask.
 
 When an action has several targets, the strict side wins. An email to two people is allowed only if the rule covers both, and is denied if a deny rule covers either one.
 
@@ -97,13 +98,13 @@ When an action has several targets, the strict side wins. An email to two people
 
 - The Permissions screen lists every rule. Each can be changed or deleted, and new ones can be added before an agent ever asks.
 - Changes apply to the next action. Requests still waiting are checked again, but an action that has already happened cannot be undone.
-- Only a signed-in person can allow more. An agent can suggest a rule, but the person must confirm it with a click. An agent that manages NetroBots can take a permission away by itself. Deleting a rule that says ask or deny would allow more, so it needs a click.
+- Only a signed-in person can allow more. An agent can suggest a rule, but the person must confirm it with a click. An agent that manages NetroBot can take a permission away by itself. Deleting a rule that says ask or deny would allow more, so it needs a click.
 - The activity log shows which rule or which person allowed or refused each action, and keeps the wording of the rule at that time.
 - A tool that does not say what it does, or that is not trusted, always asks until a rule covers it.
 
-## Changes to NetroBots itself
+## Changes to NetroBot itself
 
-The [main assistant](../specs/059-main-assistant.md) can manage agents, plugins, schedules and permissions. It is an ordinary agent, linked to a gateway whose tools ask the core for a change. Only a plugin that the owner has allowed to manage NetroBots can ask.
+The [main assistant](../specs/059-main-assistant.md) can manage agents, plugins, schedules and permissions. It is an ordinary agent, linked to a gateway whose tools ask the core for a change. Only a plugin that the owner has allowed to manage NetroBot can ask.
 
 The core puts each change in one of three groups:
 
@@ -117,7 +118,7 @@ When it is not clear which group a change belongs to, it needs a click.
 
 ## Runtimes
 
-A runtime plugin joins an agent framework to NetroBots. The MVP has two, [Strands](../specs/005-agent-runtime.md) and [LangGraph](../specs/062-langgraph-runtime.md), and [NetroFlow](../specs/063-netroflow-runtime.md) may come later. The interface has to suit all of them.
+A runtime plugin joins an agent framework to NetroBot. The MVP has two, [LangGraph](../specs/005-agent-runtime.md) as the default and [Strands](../specs/062-strands-runtime.md), and [NetroFlow](../specs/063-netroflow-runtime.md) may come later. The interface has to suit all of them.
 
 | Need | Strands (TypeScript) | LangGraph (TypeScript) | What our interface does |
 | --- | --- | --- | --- |
@@ -136,8 +137,11 @@ A runtime plugin joins an agent framework to NetroBots. The MVP has two, [Strand
 3. Chats and messages move from the runtime to the core. The runtime is given the chat so far, and adds to it.
 4. The state of an unfinished job is kept in the core's storage as a block that only its runtime understands. It never moves to another runtime.
 5. A runtime lists its unfinished jobs, so they can be finished or cancelled before it is replaced or its framework is updated.
+6. AI requests go through the core, which counts their cost and stops them at the [monthly cap](../specs/064-ai-costs-and-monthly-cap.md).
+7. A tool says whether it can delete for good or pay.
+8. The manifest file and its fields use the name NetroBot, singular. The draft still has the old name.
 
-**What was checked:** the current docs of both, and one throwaway test of Strands 1.29 with a made-up AI model. It asked for three tools at once, waited for approval, was closed, and continued in a new process with nothing repeated. LangGraph was checked from its docs only, so its item starts with the same test.
+**What was checked:** the current docs of both, and one throwaway test of Strands 1.29 with a made-up AI model. It asked for three tools at once, waited for approval, was closed, and continued in a new process with nothing repeated. LangGraph was checked from its docs only, so [005](../specs/005-agent-runtime.md#to-prove-first) starts with the same test.
 
 ## Pausing everything
 
@@ -157,9 +161,9 @@ A runtime plugin joins an agent framework to NetroBots. The MVP has two, [Strand
 
 - Each type's interface has its own version number.
 - **Small changes only add.** New calls are optional features, so existing plugins keep working.
-- **A breaking change gets a new major version.** The core supports the previous one as well, for at least one major release of NetroBots, and the Plugins screen warns which plugins need an update.
+- **A breaking change gets a new major version.** The core supports the previous one as well, for at least one major release of NetroBot, and the Plugins screen warns which plugins need an update.
 - Interfaces stay drafts while the MVP is built, and can change freely. They become version 1 at the first public release.
-- Every type has a test kit. A plugin author runs it to prove that a plugin works, and NetroBots runs the same kit on its own plugins.
+- Every type has a test kit. A plugin author runs it to prove that a plugin works, and NetroBot runs the same kit on its own plugins.
 
 ## Replacing a plugin
 
@@ -181,11 +185,11 @@ If any step before the switch fails, the old plugin simply carries on.
 | A call takes too long | Ends the call with an error. The job can retry or ask the user |
 | An event handler fails | Logs it. Other plugins are not affected |
 | The safety plugin does not answer | Refuses the action |
-| NetroBots itself does not start | Opens the recovery page, running only the plugins it came with |
+| NetroBot itself does not start | Opens the recovery page, running only the plugins it came with |
 
 These limits are starting points, and can be tuned once real plugins exist.
 
-The recovery page has its own sign-in, because the accounts plugin may be the broken part. Setup shows a recovery code once, and a new one can be made with the command-line tool on the same computer. Deleting a plugin that came with NetroBots switches it off and hides it. A copy always stays, for recovery and so that it can be added again.
+The recovery page has its own sign-in, because the accounts plugin may be the broken part. Setup shows a recovery code once, and a new one can be made with the command-line tool on the same computer. The same tool resets a forgotten password, without losing data. Deleting a plugin that came with NetroBot switches it off and hides it. A copy always stays, for recovery and so that it can be added again.
 
 ## What was tested
 

@@ -1,6 +1,6 @@
 # 058. Replace and recover
 
-Any plugin can be replaced safely, and NetroBots can always be brought back.
+Any plugin can be replaced safely, and NetroBot can always be brought back.
 
 - **Step:** 1. MVP
 - **Repo:** `netrobot`
@@ -12,7 +12,7 @@ Any plugin can be replaced safely, and NetroBots can always be brought back.
 - Lets running work finish first, and pauses what takes too long.
 - Keeps the old plugin and its data until the owner deletes them.
 - Goes back to the last plugin that worked when a required one fails.
-- A recovery page, with its own recovery code, runs only the plugins that came with NetroBots.
+- A recovery page, with its own recovery code, runs only the plugins that came with NetroBot.
 
 ## Done when
 
@@ -24,5 +24,5 @@ Any plugin can be replaced safely, and NetroBots can always be brought back.
 
 ## To decide
 
-- How "only from the same computer" is checked when NetroBots runs in Docker.
+- How "only from the same computer" is checked when NetroBot runs in Docker.
 - What happens to data saved by the new plugin when the owner goes back to the old one.

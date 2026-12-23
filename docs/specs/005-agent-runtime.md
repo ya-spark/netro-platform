@@ -1,4 +1,4 @@
-# 005. Agent runtime, on Strands
+# 005. Agent runtime, on LangGraph
 
 Agents can hold a conversation, use tools and finish a job.
 
@@ -8,7 +8,7 @@ Agents can hold a conversation, use tools and finish a job.
 
 ## What it does
 
-This is the first runtime plugin, and the default. It is built on [Strands Agents](https://strandsagents.com), an open source framework with a TypeScript version. [LangGraph](062-langgraph-runtime.md) is the second. Every runtime does the same things:
+This is the first runtime plugin, and the default. It is built on the TypeScript version of [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/overview), which is open source. [Strands](062-strands-runtime.md) is the second. Every runtime does the same things:
 
 - One main conversation per agent, plus separate chats.
 - Each chat handles one message at a time, so an agent's actions in it cannot collide. A message sent while it is working waits its turn, unless you use it to redirect the job. Different chats can run at the same time.
@@ -24,9 +24,20 @@ This is the first runtime plugin, and the default. It is built on [Strands Agent
 - AI models are reached through our models plugins, so the framework never holds a key.
 - Memory comes from the memory plugin, and the framework's own memory is off.
 - Chats are kept by the core. The runtime keeps only the state of unfinished jobs, in the core's storage.
-- The framework sends no usage data or traces anywhere.
+- The framework sends no usage data or traces anywhere. LangGraph's tracing service, LangSmith, stays off.
 
 The [core design](../design/CORE.md#runtimes) has the rules every runtime follows.
+
+## To prove first
+
+LangGraph has only been checked from its docs, so before the rest is built, a small test with a made-up AI model must show that:
+
+- It asks for three tools at once, waits for approval, is closed, and carries on in a new process with nothing repeated. Strands has already passed this test.
+- Its saved state can go in the core's storage. Its own database add-on needs a part built for each kind of computer, so it is not used.
+- Each tool call can be a step of its own. LangGraph runs a paused step again from its start, so nothing with an effect may come before the approval.
+- It works with our own AI model interface, with live replies and stop.
+
+If one of these cannot be done, ask Yaseen before changing the default.
 
 ## Done when
 

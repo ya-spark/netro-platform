@@ -1,0 +1,25 @@
+# 067. GitHub Pages site
+
+People can see what NetroBot is, install it, and find community agents.
+
+- **Step:** 1. MVP
+- **Repo:** `netrobot`
+- **Needs:** [014 One-line install](014-one-line-install.md), [065 Starter and community agents](065-starter-and-community-agents.md), [066 Security and community files](066-security-and-community-files.md)
+
+## What it does
+
+- A small site on GitHub Pages, built from the `netrobot` repo. There is no other website and no server.
+- It has a short introduction, the install command, the user guides, and a short demo video.
+- It lists the community agents, and later skills and plugins. The list is made from the files in the repo.
+- Each entry shows the author, what it does and what it asks for, with a link to paste into NetroBot.
+- It has no tracking and no cookies.
+
+## Done when
+
+- [ ] Someone new can go from the site to a first reply without other help.
+- [ ] An agent accepted by pull request appears on the list by itself.
+- [ ] The site loads nothing from any other company.
+
+## To decide
+
+- Where to announce the launch.

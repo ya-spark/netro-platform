@@ -22,4 +22,4 @@ A platform that starts the core and adds its own plugins around it.
 ## To decide
 
 - How the platform's plugins reuse the code of the ones they replace, since plugins never import each other.
-- Which runtime the platform's orchestration builds on: Strands, LangGraph or NetroFlow.
+- Which runtime the platform's orchestration builds on: LangGraph, Strands or NetroFlow.

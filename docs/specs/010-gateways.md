@@ -11,6 +11,7 @@ Agents reach tools and accounts through gateways you control.
 - A gateway is an MCP server with several tools behind it. You can have any number, for any purpose.
 - It holds the sign-ins for its tools, and shows their activity. Two gateways can use the same tool with different accounts.
 - Gateways are managed under Plugins.
+- For an MCP server that has no NetroBot package, you say which of its tools can delete for good or pay. Until you do, they are treated as if they can.
 - A new tool is off for every agent until you choose who gets it.
 - On an agent's page, you choose which gateways it can reach. What each agent may do there is set by the rules in [011](011-permissions-and-approvals.md).
 

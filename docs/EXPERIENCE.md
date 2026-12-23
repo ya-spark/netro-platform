@@ -1,16 +1,16 @@
-# What using NetroBots is like
+# What using NetroBot is like
 
 This is a draft of the experience the MVP should give one person. Most people only ever talk to Netro, their main assistant. The screens are there when they want the details.
 
 ## The first few minutes
 
-You install NetroBots with one command, change the default password, and add an AI key or a local model. Netro says hello and asks:
+You install NetroBot with one command, change the default password, and add an AI key or a local model. Netro says hello and asks:
 
 > What would you like help with first?
 
 ## Getting set up
 
-You say, "Sort my inbox." Netro suggests an Inbox agent and shows what it would be able to do. You click to confirm, and connect Gmail.
+You say, "Sort my inbox." Netro suggests an Inbox agent and shows what it would be able to do. You click to confirm, and connect Gmail. The first time, that means a short visit to Google to make your own key.
 
 ## Every day
 
@@ -22,21 +22,21 @@ You read each draft and press **Send**, which allows that one email.
 
 ## When permission is needed
 
-A card shows exactly what will happen, with four choices: **Allow once**, **Allow always**, **Deny once** and **Deny always**.
+A card shows exactly what will happen, with four choices: **Allow once**, **Allow always**, **Deny once** and **Deny always**. Deleting something for good and paying always ask, so those cards have no **Allow always**.
 
 ## Finding your way around
 
 The left pane has who you talk to at the top, daily work in the middle, and things you change now and then at the bottom. Each agent has an avatar, and the one that is speaking lights up.
 
 ```
-NetroBots
+NetroBot
 ─────────────────
 + New chat
 Netro              always first
 
 AGENTS
   Inbox agent
-  Job agent
+  Job search agent
   + New agent
 ─────────────────
 Approvals     (2)  waiting for you
@@ -54,7 +54,7 @@ Settings
 
 ## Doing more
 
-You say, "Also find me jobs every morning." Netro prepares a Job agent and a schedule, and you confirm them.
+You say, "Also find me jobs every morning." Netro prepares a Job search agent and a schedule, and you confirm them.
 
 ## Staying in control
 

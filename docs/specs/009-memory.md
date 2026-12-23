@@ -11,6 +11,7 @@ An agent remembers what matters.
 - Useful things are saved automatically. Sensitive details need a yes first.
 - Corrections are remembered and followed.
 - Each memory shows where it came from.
+- Nothing from Gmail is saved by itself, and disconnecting Gmail deletes what came from it, because of [Google's rules](012-gmail.md#googles-rules-for-ai-agents).
 - Memory is a plugin behind a fixed interface, so it can be swapped. A second, simple memory plugin is included to prove it.
 - Memories can be exported and imported, so they can move to another memory plugin. They can also be exported as text files that anyone can read.
 
