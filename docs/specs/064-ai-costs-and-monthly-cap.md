@@ -17,11 +17,20 @@ You see what each agent costs, and never spend more than you meant to.
 
 ## Done when
 
-- [ ] A test job stops at the cap, and carries on after the cap is raised.
-- [ ] Several agents working at once cannot pass the cap by more than the requests already running.
-- [ ] Each agent's costs add up to the total.
+- [x] A test job stops at the cap, and carries on after the cap is raised.
+- [x] Several agents working at once cannot pass the cap by more than the requests already running.
+- [x] Each agent's costs add up to the total.
 - [ ] Estimates are close to the provider's own figures on a test account.
 
 ## Not in this item
 
 Limits for a job, an agent, a project or a workspace are in [034](034-usage-and-spending-limits.md).
+
+## Decided while building
+
+- Built and merged ([netrobot PR 8](https://github.com/ya-spark/netrobot/pull/8)).
+- A job stopped by the cap says why. **Try again** carries it on once the cap is raised.
+- Each models plugin brings its own price list, checked in December 2026. Unknown models get no guessed price.
+- A request stopped part way is not counted, because the provider sends no token count for it.
+- Setup will offer the cap when [008](008-sign-in-and-setup.md) is built.
+- Still to do: compare estimates with a real provider bill, which needs an API key.
