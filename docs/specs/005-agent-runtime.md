@@ -49,18 +49,26 @@ What it means for the build:
 
 ## Done when
 
-- [ ] A conversation continues after a restart.
+- [x] A conversation continues after a restart.
 - [ ] With the AI provider cut off, a chat shows a clear error, and Try again works once it is back.
 - [ ] A connection lost while sending never causes a second send.
-- [ ] With five jobs started at once, three run and two wait, and all five finish.
-- [ ] A job waiting for approval survives a restart, and carries on days later without repeating anything it had already done.
-- [ ] With three tools asked for at once, one allowed and two waiting, each runs exactly once.
-- [ ] Two messages sent quickly to one chat, from the web and from code acting as a channel, are answered one after the other, in order.
-- [ ] Stop ends a job before its next action.
-- [ ] A paused job carries on from where it was.
+- [x] With five jobs started at once, three run and two wait, and all five finish.
+- [x] A job waiting for approval survives a restart, and carries on days later without repeating anything it had already done.
+- [x] With three tools asked for at once, one allowed and two waiting, each runs exactly once.
+- [x] Two messages sent quickly to one chat, from the web and from code acting as a channel, are answered one after the other, in order.
+- [x] Stop ends a job before its next action.
+- [x] A paused job carries on from where it was.
 - [ ] No tool, web address or AI model can be reached except through the core.
 - [ ] AI requests and chats never contain a planted key.
-- [ ] A job that runs too long pauses and asks.
+- [x] A job that runs too long pauses and asks.
+
+## Decided while building
+
+- Built and merged ([netrobot PR 4](https://github.com/ya-spark/netrobot/pull/4)). The unticked lines need the chat screen, real gateways and the safety plugin, so they are checked as those are built.
+- The core has a job service that hands messages to the runtime, passes on approval answers, carries jobs on after a restart, and holds them for "Pause everything".
+- "Too long" means 25 steps by default. The job says so in the chat and waits to be told to carry on.
+- "Try again" starts the failed job again from where it got to, so nothing that was done is repeated.
+- New messages are refused while everything is paused.
 
 ## Not in this item
 
