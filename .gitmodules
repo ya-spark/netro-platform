@@ -1,3 +1,6 @@
+[submodule "netroflow"]
+	path = netroflow
+	url = https://github.com/ya-spark/netroflow.git
 [submodule "netrobot"]
 	path = netrobot
-	url = ../netrobot
+	url = https://github.com/ya-spark/netrobot.git
