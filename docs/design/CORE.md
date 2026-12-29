@@ -2,7 +2,7 @@
 
 NetroBot is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are in [packages/contracts](https://github.com/ya-spark/netrobot/tree/main/packages/contracts/src).
 
-**Planned:** most of the core moves to [`netro-runtime`](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md), so that Netro Code can use it too. There, "runtime" means all of it, and what this page calls a runtime plugin is an "agent framework". The rules on this page stay the same.
+**Planned:** the core is now split in two, and most of it moves to [`netro-runtime`](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md), so that Netro Code can use it too. "Runtime" now means all of that part, and LangGraph and Strands are "agent framework" plugins. The rules on this page stay the same.
 
 ## The core
 
@@ -18,7 +18,7 @@ The core does only what plugins cannot safely do for themselves.
 | Activity log | Records every action, including failed and refused ones. Only the core writes to it |
 | Web app | The standard screens, the Plugins screen, settings forms and the recovery page |
 
-The core has no AI, memory or email features of its own. It draws the Chat screen and keeps the chats, and the runtime plugin runs the agents.
+The core has no AI, memory or email features of its own. It draws the Chat screen and keeps the chats, and the agent framework plugin runs the agents.
 
 **Safety is a plugin, but the gate is not.** The safety plugin decides what is allowed and what needs a person. The core enforces the answer. If there is no safety plugin, or it does not answer, the action is refused.
 
@@ -30,7 +30,7 @@ The core has no AI, memory or email features of its own. It draws the Chat scree
 | --- | --- | --- | --- |
 | Accounts | One | Sign-in, users, workspaces, who may do what | Yes |
 | Agents | One | Create, change and delete agents, and templates | Yes |
-| Runtime | One | Start, watch, redirect, pause, continue and stop jobs | No data. The core keeps the chats, and unfinished jobs are finished or cancelled first |
+| Agent framework | One | Start, watch, redirect, pause, continue and stop jobs | No data. The core keeps the chats, and unfinished jobs are finished or cancelled first |
 | Memory | One | Save, recall, list, change and delete | Yes |
 | Gateways | One | Group tools, link them to agents, pass on calls | Yes |
 | Safety | One | Decide on each action, keep the permission rules, and handle approvals | Yes |
@@ -45,7 +45,7 @@ Every plugin also reports its health and which optional features it has.
 
 ## A plugin package
 
-A package holds a manifest, `netrobot.plugin.json`, and the code. The manifest gives the plugin's id, type, author, version, the NetroBot and interface versions it works with, its permissions and its settings.
+A package holds a manifest, `netro.plugin.json`, and the code. The manifest gives the plugin's id, type, author, version, the runtime and interface versions it works with, its permissions and its settings.
 
 The core reads the manifest without running the plugin. That lets the Plugins screen show everything before the owner agrees to install it.
 
@@ -118,14 +118,14 @@ A change that needs a click waits in the core, not in the safety plugin. The cor
 
 When it is not clear which group a change belongs to, it needs a click.
 
-## Runtimes
+## Agent frameworks
 
-A runtime plugin joins an agent framework to NetroBot. The MVP has two, [LangGraph](../specs/005-agent-runtime.md) as the default and [Strands](../specs/062-strands-runtime.md), and [NetroFlow](../specs/063-netroflow-runtime.md) may come later. The interface has to suit all of them.
+An agent framework plugin joins an agent framework to NetroBot. The MVP has two, [LangGraph](../specs/005-agent-runtime.md) as the default and [Strands](../specs/062-strands-runtime.md), and [NetroFlow](../specs/063-netroflow-runtime.md) may come later. The interface has to suit all of them.
 
 | Need | Strands (TypeScript) | LangGraph (TypeScript) | What our interface does |
 | --- | --- | --- | --- |
-| Tools through our gateway | Takes our own tools | Takes our own tools | The runtime gets tools only from the gateway |
-| Our AI models | Takes a model class of our own | Takes a model class of our own | The runtime calls the models plugin |
+| Tools through our gateway | Takes our own tools | Takes our own tools | The framework plugin gets tools only from the gateway |
+| Our AI models | Takes a model class of our own | Takes a model class of our own | The framework plugin calls the models plugin |
 | Wait hours for approval | [Interrupts](https://strandsagents.com/docs/user-guide/concepts/interrupts/) end the run, and a saved session continues it | [Interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts) save the state, and wait as long as needed | The job ends as "waiting", and the core continues it with the answers |
 | After a restart | Continues from the saved session. The waiting tool starts again | Continues from the [saved state](https://docs.langchain.com/oss/javascript/langgraph/checkpointers). The waiting step starts again from its beginning | Every tool call has a fixed id, so it never acts twice |
 | Live replies | Yes | Yes | The same step types for both |
@@ -135,10 +135,10 @@ A runtime plugin joins an agent framework to NetroBot. The MVP has two, [LangGra
 **Changes this makes to the interface**, made in [056](../specs/056-plugin-interfaces.md):
 
 1. Every tool call carries a call id that stays the same when it is tried again. The core returns the saved result if that call has already been done.
-2. The runtime gets a "continue" call that takes one or more answered approvals. It cannot rely on an event, because no plugin may depend on one.
-3. Chats and messages move from the runtime to the core. The runtime is given the chat so far, and adds to it.
-4. The state of an unfinished job is kept in the core's storage as a block that only its runtime understands. It never moves to another runtime.
-5. A runtime lists its unfinished jobs, so they can be finished or cancelled before it is replaced or its framework is updated.
+2. The framework plugin gets a "continue" call that takes one or more answered approvals. It cannot rely on an event, because no plugin may depend on one.
+3. Chats and messages move from the framework plugin to the core. The plugin is given the chat so far, and adds to it.
+4. The state of an unfinished job is kept in the core's storage as a block that only its framework plugin understands. It never moves to another one.
+5. A framework plugin lists its unfinished jobs, so they can be finished or cancelled before it is replaced or its framework is updated.
 6. AI requests go through the core, which counts their cost and stops them at the [monthly cap](../specs/064-ai-costs-and-monthly-cap.md).
 7. A tool says whether it can delete for good or pay.
 8. The manifest file and its fields use the name NetroBot, singular. The draft still has the old name.

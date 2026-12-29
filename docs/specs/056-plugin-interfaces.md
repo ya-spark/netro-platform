@@ -12,7 +12,7 @@ Each type of plugin has one clear interface that anyone can build on.
 - `packages/plugin-sdk` holds what a plugin author needs: the interfaces, helpers and a starter example.
 - Each type has a test kit that any plugin of that type must pass. The kit's example runtime and example model give fixed replies, so all of `netrobot` can be tested without AI.
 - The runtime test kit must pass on both [LangGraph](005-agent-runtime.md) and [Strands](062-strands-runtime.md) before the interface is fixed, so it suits more than one framework.
-- They include the changes listed under [Runtimes](../design/CORE.md#runtimes).
+- They include the changes listed under [Agent frameworks](../design/CORE.md#agent-frameworks).
 - A manifest format, with a check that explains what is wrong.
 
 ## Done when
