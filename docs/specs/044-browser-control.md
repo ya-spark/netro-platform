@@ -15,4 +15,4 @@ Agents can use websites that have no tool.
 ## Done when
 
 - [x] An agent fills in a test job application and stops before submitting it.
-- [ ] A page with hidden instructions triggers no action.
+- [x] A page with hidden instructions triggers no action.
