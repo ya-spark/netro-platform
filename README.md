@@ -8,7 +8,7 @@ NetroFlow is a proprietary runtime planned for later. It has its own private rep
 
 All planning for the three repos lives here:
 
-- [Vision](docs/VISION.md): what NetroBot is and who it is for
+- [Vision](docs/VISION.md): what Netro is, its parts and who it is for
 - [Experience](docs/EXPERIENCE.md): what using the MVP should be like
 - [Plan](docs/PLAN.md): the decisions made, the build order and the folder structure
 - [Core design](docs/design/CORE.md): the fixed core and the interfaces every plugin builds on
