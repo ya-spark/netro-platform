@@ -1,16 +1,20 @@
-# NetroBot platform
+# Netro platform
 
-A platform where people and AI agents work side by side. It is private and proprietary, and builds on the open source MVP in `netrobot`.
+Netro is a platform where people and AI agents work side by side. This repo, `netro-platform`, is private. It holds the planning for every Netro repo, and later the platform itself.
 
-NetroFlow is a proprietary runtime planned for later. It has its own private repo, `netroflow`.
+| Repo | What it is |
+| --- | --- |
+| [`netrobot`](https://github.com/ya-spark/netrobot) | Netro Assistant and Netro Agents, open source |
+| [`netro-code`](https://github.com/ya-spark/netro-code) | Netro Code, the coding assistant |
+| [`netro-gateway`](https://github.com/ya-spark/netro-gateway) | Netro Gateway, which connects agents to services over MCP |
+| [`netroflow`](https://github.com/ya-spark/netroflow) | Netroflow, an optional agent framework for later |
+| [`netro-platform`](https://github.com/ya-spark/netro-platform) | This repo |
 
-`netrobot/` is a git submodule. `netroflow/` joins it as soon as that repo has a first commit. To get everything, clone with `--recurse-submodules`.
-
-All planning for the three repos lives here:
+`netrobot/` is a git submodule. To get it as well, clone with `--recurse-submodules`.
 
 - [Vision](docs/VISION.md): what Netro is, its parts and who it is for
 - [Experience](docs/EXPERIENCE.md): what using the MVP should be like
 - [Plan](docs/PLAN.md): the decisions made, the build order and the folder structure
 - [Core design](docs/design/CORE.md): the fixed core and the interfaces every plugin builds on
-- [NetroFlow EULA](docs/legal/NETROFLOW-EULA-DRAFT.md): a draft for later, for a lawyer to check
-- [Queue](QUEUE.md): the work for all of them, in order, with a spec for each item
+- [Netroflow EULA](docs/legal/NETROFLOW-EULA-DRAFT.md): a draft for later, for a lawyer to check
+- [Queue](QUEUE.md): the work, in order, with a spec for each item
