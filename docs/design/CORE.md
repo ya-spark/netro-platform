@@ -2,6 +2,8 @@
 
 NetroBot is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are in [packages/contracts](https://github.com/ya-spark/netrobot/tree/main/packages/contracts/src).
 
+**Planned:** most of the core moves to [`netro-runtime`](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md), so that Netro Code can use it too. There, "runtime" means all of it, and what this page calls a runtime plugin is an "agent framework". The rules on this page stay the same.
+
 ## The core
 
 The core does only what plugins cannot safely do for themselves.
