@@ -29,7 +29,7 @@ This is the first runtime plugin, and the default. It is built on the TypeScript
 - Chats are kept by the core. The runtime keeps only the state of unfinished jobs, in the core's storage.
 - The framework sends no usage data or traces anywhere. LangGraph's tracing service, LangSmith, stays off.
 
-The [core design](../design/CORE.md#runtimes) has the rules every runtime follows.
+The [core design](../design/CORE.md#agent-frameworks) has the rules every runtime follows.
 
 ## Proved before building
 
