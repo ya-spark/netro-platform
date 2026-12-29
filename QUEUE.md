@@ -4,7 +4,7 @@
 
 The work for `netrobot`, `netroflow` and this repo, in order. [`netro-code`](https://github.com/ya-spark/netro-code/blob/main/QUEUE.md) and [`netro-runtime`](https://github.com/ya-spark/netro-runtime/blob/main/QUEUE.md) have queues of their own. Take the first queued item whose needs are done. Each item links to its spec, which holds the details.
 
-- **Repo** says where the code goes: `netrobot` is the public MVP, `netroflow` is a private runtime for later, and `netro-platform` is this repo. `netro-runtime` is the shared runtime, which is still inside `netrobot` until its own queue has moved it.
+- **Repo** says where the code goes: `netrobot` is the public MVP, `netroflow` is a private runtime for later, and `netro-platform` is this repo. `netro-runtime` is the shared runtime, which `netrobot` uses as packages.
 - **Numbers** never change, so a new item gets the next free number. The order in the tables is the order of work.
 - **Status** is one of: Queued, In progress, In review, Done.
 
@@ -53,7 +53,7 @@ Plugins and updates to the open source NetroBot, after the MVP.
 | [019 Agent task list](docs/specs/019-agent-task-list.md) | netrobot | 006 | Queued |
 | [020 Live activity](docs/specs/020-live-activity.md) | netrobot | 019, 007 | Queued |
 | [021 Workflows](docs/specs/021-workflows.md) | netrobot | 011, 013, 020 | Queued |
-| [022 Files and commands](docs/specs/022-files-and-commands.md) | netro-runtime | 011, R09 in `netro-runtime` | Queued |
+| [022 Files and commands](docs/specs/022-files-and-commands.md) | netro-runtime | 011, R09 in `netro-runtime` | Done |
 | [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobot | 021, 013 | Queued |
 | [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | Queued |
 | [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | Queued |

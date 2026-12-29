@@ -43,7 +43,7 @@ For code, you open a folder or repo in Netro Code. It becomes a project with its
 | --- | --- | --- |
 | 1 | `netrobot` | Netro Assistant and Netro Agents, open source, for one person on their own computer. It starts with email. |
 | 2 | `netro-code` | Netro Code. The command line tool comes first. The VS Code extension and a Code section in the app are built on it. |
-| Before 2 | `netro-runtime` | The shared runtime. It is inside `netrobot` today, and moves to its own repo before Netro Code is built. Its [plan](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md) says what moves and when. |
+| Before 2 | `netro-runtime` | The shared runtime. It was part of `netrobot`, and has its own repo since December 2026. Its [plan](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md) says how the products use it. |
 | Alongside 1 and 2 | `netro-gateway` | Netro Gateway, which grows with what the other two need. |
 | 4 | `netroflow` | Netroflow, the optional framework. |
 | Not set | `netro-platform` | Adds more users, automation, more channels, teams and projects, then hosting for many people and a marketplace for agents. |

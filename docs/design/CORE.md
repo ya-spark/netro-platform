@@ -2,7 +2,7 @@
 
 NetroBot is a small fixed core, and everything else is a plugin. This page says what the core does, what a plugin must provide, and what happens when things change or go wrong. The interfaces themselves are in [packages/contracts](https://github.com/ya-spark/netrobot/tree/main/packages/contracts/src).
 
-**Planned:** the core is now split in two, and most of it moves to [`netro-runtime`](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md), so that Netro Code can use it too. "Runtime" now means all of that part, and LangGraph and Strands are "agent framework" plugins. The rules on this page stay the same.
+**Since December 2026** the core is split in two, and most of it is in [`netro-runtime`](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md), so that Netro Code can use it too. "Runtime" now means all of that part, and LangGraph and Strands are "agent framework" plugins. The rules on this page stay the same.
 
 ## The core
 
