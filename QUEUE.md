@@ -57,7 +57,7 @@ Plugins and updates to the open source NetroBot, after the MVP.
 | [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobot | 021, 013 | In review |
 | [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | In review |
 | [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | In review |
-| [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | In progress |
+| [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | In review |
 
 ## 3. Platform base
 
