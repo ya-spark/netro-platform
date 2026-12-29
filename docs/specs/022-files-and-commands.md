@@ -3,8 +3,8 @@
 Agents can work with real files and commands on the user's computer.
 
 - **Step:** 2. After the MVP, in netrobot
-- **Repo:** `netrobot`
-- **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md)
+- **Repo:** `netro-runtime`, as Netro Code needs it too. It is R10 in [that queue](https://github.com/ya-spark/netro-runtime/blob/main/QUEUE.md)
+- **Needs:** [011 Permissions and approvals](011-permissions-and-approvals.md), and the runtime in its own repo
 
 ## What it does
 
