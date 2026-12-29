@@ -6,7 +6,7 @@ Netro is a platform where people and AI agents work side by side. This repo, `ne
 | --- | --- |
 | [`netrobot`](https://github.com/ya-spark/netrobot) | Netro Assistant and Netro Agents, open source |
 | [`netro-code`](https://github.com/ya-spark/netro-code) | Netro Code, the coding assistant |
-| [`netro-runtime`](https://github.com/ya-spark/netro-runtime) | The runtime, the part that runs agents, shared by the products above. Planned, and still inside `netrobot` today |
+| [`netro-runtime`](https://github.com/ya-spark/netro-runtime) | The runtime, the part that runs agents, shared by the products above. `netrobot` uses built copies of its packages |
 | [`netro-gateway`](https://github.com/ya-spark/netro-gateway) | Netro Gateway, which connects agents to services over MCP |
 | [`netroflow`](https://github.com/ya-spark/netroflow) | Netroflow, an optional agent framework for later |
 | [`netro-platform`](https://github.com/ya-spark/netro-platform) | This repo |
