@@ -50,14 +50,14 @@ Plugins and updates to the open source NetroBot, after the MVP.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [019 Agent task list](docs/specs/019-agent-task-list.md) | netrobot | 006 | Queued |
-| [020 Live activity](docs/specs/020-live-activity.md) | netrobot | 019, 007 | Queued |
-| [021 Workflows](docs/specs/021-workflows.md) | netrobot | 011, 013, 020 | Queued |
+| [019 Agent task list](docs/specs/019-agent-task-list.md) | netrobot | 006 | Done |
+| [020 Live activity](docs/specs/020-live-activity.md) | netrobot | 019, 007 | Done |
+| [021 Workflows](docs/specs/021-workflows.md) | netrobot | 011, 013, 020 | Done |
 | [022 Files and commands](docs/specs/022-files-and-commands.md) | netro-runtime | 011, R09 in `netro-runtime` | Done |
-| [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobot | 021, 013 | Queued |
-| [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | Queued |
-| [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | Queued |
-| [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | Queued |
+| [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobot | 021, 013 | In review |
+| [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | In review |
+| [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | In review |
+| [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | In review |
 
 ## 3. Platform base
 

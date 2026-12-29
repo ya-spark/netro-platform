@@ -13,5 +13,5 @@ Users can talk to their agents in Slack.
 
 ## Done when
 
-- [ ] An agent answers in the thread it was asked in.
-- [ ] A private memory never appears in a shared channel.
+- [x] An agent answers in the thread it was asked in.
+- [x] A private memory never appears in a shared channel.
