@@ -41,7 +41,7 @@ For code, you open a folder or repo in Netro Code. It becomes a project with its
 
 | Priority | Repo | What it is |
 | --- | --- | --- |
-| 1 | `netrobot` | Netro Assistant and Netro Agents, open source, for one person on their own computer. It starts with email. |
+| 1 | `netrobot` | Netro Assistant and Netro Agents, for one person on their own computer. It starts with email. |
 | 2 | `netro-code` | Netro Code. The command line tool comes first. The VS Code extension and a Code section in the app are built on it. |
 | Before 2 | `netro-runtime` | The shared runtime. It was part of `netrobot`, and has its own repo since December 2026. Its [plan](https://github.com/ya-spark/netro-runtime/blob/main/docs/PLAN.md) says how the products use it. |
 | Alongside 1 and 2 | `netro-gateway` | Netro Gateway, which grows with what the other two need. |
@@ -51,7 +51,7 @@ For code, you open a folder or repo in Netro Code. It becomes a project with its
 ## Still open
 
 - Which group of people to aim at first.
-- Which parts are open source and which are paid.
+- Which parts are paid.
 - Where `netro-platform` comes in the priorities.
 
 The [plan](PLAN.md) has the details, and the [queue](../QUEUE.md) has the work. Both were written before Netro Code, Netro Gateway and the runtime had their own repos, and still call the product NetroBot. Where they differ from this page, this page is right.

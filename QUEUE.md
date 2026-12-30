@@ -47,7 +47,7 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 
 ## 2. After the MVP, in netrobot
 
-Plugins and updates to the open source NetroBot, after the MVP.
+Plugins and updates to NetroBot, after the MVP.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
