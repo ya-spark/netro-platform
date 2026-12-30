@@ -193,7 +193,7 @@ NetroBot is written in TypeScript throughout, which can be revisited. It starts 
 
 ## Build order
 
-The work is split between three repos. `netrobot` is the open source MVP for one person on their own computer. `netroflow` is private, and kept for a runtime of our own later. `netro-platform` is private, includes `netrobot` and `netroflow` as git submodules, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
+The work is split between three repos. `netrobot` is the MVP for one person on their own computer. `netroflow` is private, and kept for a runtime of our own later. `netro-platform` is private, includes `netrobot` and `netroflow` as git submodules, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
@@ -268,7 +268,7 @@ Each recommendation is confirmed when its item is built. Every library must have
 ```
 netrobot/
 ├── README.md
-├── LICENSE              # MIT
+├── LICENSE              # proprietary
 ├── SECURITY.md          # how to report a problem, with CONTRIBUTING.md beside it
 ├── apps/
 │   ├── server/          # API in src/api, one file for each area; live replies, startup
@@ -310,7 +310,7 @@ netrobot/
 ```
 netroflow/
 ├── README.md
-├── LICENSE              # proprietary, free to use
+├── LICENSE              # proprietary
 ├── src/                 # the runtime, built later
 └── tests/               # its own, plus the test kit from netrobot
 ```
@@ -354,7 +354,7 @@ netro-platform/
 - The platform uses the core, and the core never mentions the platform.
 - Accounts, agents, runtime, memory, gateways and safety each have one active plugin. The platform's plugin of such a type therefore replaces the one from `netrobot` and does its job as well.
 - Changes to the core go into `netrobot` first, and changes to the runtime into `netroflow`. The platform is pinned to an exact version of each.
-- `netrobot` uses the MIT licence, with copyright held by Yaseen M. It lets anyone use, change and sell it. `netroflow` and `netro-platform` are proprietary.
+- Every repo is proprietary, with the same notice and copyright held by Yaseen M. Until 30 December 2026, `netrobot`, `netro-gateway` and `netro-runtime` used the MIT licence, and copies from before then stay under it.
 - Anything in `netrobot` is public for good, so a feature that may be sold starts in the platform.
 
 ### Where user data lives

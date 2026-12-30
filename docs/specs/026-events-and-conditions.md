@@ -14,5 +14,5 @@ Work starts when something happens.
 
 ## Done when
 
-- [ ] One event starts one run, even if it is delivered twice.
-- [ ] A webhook without the right key is refused.
+- [x] One event starts one run, even if it is delivered twice.
+- [x] A webhook without the right key is refused.
