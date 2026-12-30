@@ -13,4 +13,4 @@ Users can talk to their agents in Discord.
 
 ## Done when
 
-- [ ] An agent answers only in servers and channels the user allows.
+- [x] An agent answers only in servers and channels the user allows.

@@ -4,9 +4,10 @@
 
 The work for `netrobot`, `netroflow` and this repo, in order. [`netro-code`](https://github.com/ya-spark/netro-code/blob/main/QUEUE.md) and [`netro-runtime`](https://github.com/ya-spark/netro-runtime/blob/main/QUEUE.md) have queues of their own. Take the first queued item whose needs are done. Each item links to its spec, which holds the details.
 
-- **Repo** says where the code goes: `netrobot` is the public MVP, `netroflow` is a private runtime for later, and `netro-platform` is this repo. `netro-runtime` is the shared runtime, which is still inside `netrobot` until its own queue has moved it.
+- **Repo** says where the code goes: `netrobot` is the public MVP, `netroflow` is a private runtime for later, and `netro-platform` is this repo. `netro-runtime` is the shared runtime, which `netrobot` uses as packages.
 - **Numbers** never change, so a new item gets the next free number. The order in the tables is the order of work.
 - **Status** is one of: Queued, In progress, In review, Done.
+- **Done** means built, tested and merged. On 29 December 2026 Yaseen decided that trying things with real accounts and keys holds nothing up. A spec can therefore be Done with checks that are not ticked, such as those that need a real account or a clean computer. The ones that wait for him are in section 3 of the [queue of netrobot](https://github.com/ya-spark/netrobot/blob/main/QUEUE.md).
 
 ## 1. MVP
 
@@ -21,43 +22,43 @@ One person chats with Netro, the main assistant, on their own computer, which ge
 | [003 Secrets and activity log](docs/specs/003-secrets-and-activity-log.md) | netrobot | 002, 055 | Done |
 | [057 Core services](docs/specs/057-core-services.md) | netrobot | 002, 003, 055 | Done |
 | [058 Replace and recover](docs/specs/058-replace-and-recover.md) | netrobot | 057 | Done |
-| [004 AI model](docs/specs/004-ai-model.md) | netrobot | 057 | In review |
-| [005 Agent runtime, on LangGraph](docs/specs/005-agent-runtime.md) | netrobot | 004 | In review |
+| [004 AI model](docs/specs/004-ai-model.md) | netrobot | 057 | Done |
+| [005 Agent runtime, on LangGraph](docs/specs/005-agent-runtime.md) | netrobot | 004 | Done |
 | [006 Agents and templates](docs/specs/006-agents-and-templates.md) | netrobot | 005 | Done |
-| [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | In review |
-| [064 AI costs and monthly cap](docs/specs/064-ai-costs-and-monthly-cap.md) | netrobot | 005, 007 | In review |
-| [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007, 058 | In review |
-| [009 Memory](docs/specs/009-memory.md) | netrobot | 006, 007 | In review |
-| [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006, 007 | In review |
-| [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | In review |
-| [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | In review |
-| [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | In review |
-| [018 Skills](docs/specs/018-skills.md) | netrobot | 006, 007 | In review |
-| [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | In review |
-| [065 Starter and community agents](docs/specs/065-starter-and-community-agents.md) | netrobot | 011, 012, 013, 017, 018 | In review |
-| [062 Strands runtime](docs/specs/062-strands-runtime.md) | netrobot | 005, 011, 058 | In review |
-| [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | In review |
-| [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | In review |
-| [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 016, 054 | In review |
-| [014 Easy install](docs/specs/014-easy-install.md) | netrobot | 008 | In review |
-| [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | In review |
-| [066 Security and community files](docs/specs/066-security-and-community-files.md) | netrobot | 001 | In review |
-| [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | In review |
+| [007 Web app and chat](docs/specs/007-web-app-and-chat.md) | netrobot | 006 | Done |
+| [064 AI costs and monthly cap](docs/specs/064-ai-costs-and-monthly-cap.md) | netrobot | 005, 007 | Done |
+| [008 Sign-in and setup](docs/specs/008-sign-in-and-setup.md) | netrobot | 004, 007, 058 | Done |
+| [009 Memory](docs/specs/009-memory.md) | netrobot | 006, 007 | Done |
+| [010 Gateways](docs/specs/010-gateways.md) | netrobot | 003, 006, 007 | Done |
+| [011 Permissions and approvals](docs/specs/011-permissions-and-approvals.md) | netrobot | 007, 010 | Done |
+| [012 Gmail](docs/specs/012-gmail.md) | netrobot | 010, 011 | Done |
+| [017 Web search](docs/specs/017-web-search.md) | netrobot | 010, 011 | Done |
+| [018 Skills](docs/specs/018-skills.md) | netrobot | 006, 007 | Done |
+| [013 Schedules](docs/specs/013-schedules.md) | netrobot | 011 | Done |
+| [065 Starter and community agents](docs/specs/065-starter-and-community-agents.md) | netrobot | 011, 012, 013, 017, 018 | Done |
+| [062 Strands runtime](docs/specs/062-strands-runtime.md) | netrobot | 005, 011, 058 | Done |
+| [054 Plugins screen](docs/specs/054-plugins-screen.md) | netrobot | 008, 009, 013, 058 | Done |
+| [016 Telegram](docs/specs/016-telegram.md) | netrobot | 007, 011, 054 | Done |
+| [059 Netro, the main assistant](docs/specs/059-main-assistant.md) | netrobot | 008, 011, 013, 016, 054 | Done |
+| [014 Easy install](docs/specs/014-easy-install.md) | netrobot | 008 | Done |
+| [015 Safe updates](docs/specs/015-safe-updates.md) | netrobot | 002, 014, 054 | Done |
+| [066 Security and community files](docs/specs/066-security-and-community-files.md) | netrobot | 001 | Done |
+| [067 GitHub Pages site](docs/specs/067-github-pages-site.md) | netrobot | 014, 065, 066 | Done |
 
 ## 2. After the MVP, in netrobot
 
-Plugins and updates to the open source NetroBot, after the MVP.
+Plugins and updates to NetroBot, after the MVP.
 
 | Item | Repo | Needs | Status |
 | --- | --- | --- | --- |
-| [019 Agent task list](docs/specs/019-agent-task-list.md) | netrobot | 006 | Queued |
-| [020 Live activity](docs/specs/020-live-activity.md) | netrobot | 019, 007 | Queued |
-| [021 Workflows](docs/specs/021-workflows.md) | netrobot | 011, 013, 020 | Queued |
-| [022 Files and commands](docs/specs/022-files-and-commands.md) | netro-runtime | 011, R09 in `netro-runtime` | Queued |
-| [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobot | 021, 013 | Queued |
-| [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | Queued |
-| [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | Queued |
-| [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | Queued |
+| [019 Agent task list](docs/specs/019-agent-task-list.md) | netrobot | 006 | Done |
+| [020 Live activity](docs/specs/020-live-activity.md) | netrobot | 019, 007 | Done |
+| [021 Workflows](docs/specs/021-workflows.md) | netrobot | 011, 013, 020 | Done |
+| [022 Files and commands](docs/specs/022-files-and-commands.md) | netro-runtime | 011, R09 in `netro-runtime` | Done |
+| [026 Events and conditions](docs/specs/026-events-and-conditions.md) | netrobot | 021, 013 | Done |
+| [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | Done |
+| [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | Done |
+| [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | Done |
 
 ## 3. Platform base
 

@@ -15,5 +15,5 @@ Users can see what every agent is doing now.
 
 ## Done when
 
-- [ ] A new step appears within two seconds.
-- [ ] Passwords and other people's private memories never appear.
+- [x] A new step appears within two seconds.
+- [x] Passwords and other people's private memories never appear.

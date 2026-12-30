@@ -15,5 +15,5 @@ An agent works through its jobs in order, and the user can see them.
 
 ## Done when
 
-- [ ] Work given during a running task waits its turn.
-- [ ] The list survives a restart.
+- [x] Work given during a running task waits its turn.
+- [x] The list survives a restart.

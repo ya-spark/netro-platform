@@ -15,9 +15,9 @@ Users can set steps that run the same way every time.
 
 ## Done when
 
-- [ ] The same input follows the same steps on every run.
-- [ ] A failed step stops the workflow and says why.
+- [x] The same input follows the same steps on every run.
+- [x] A failed step stops the workflow and says why.
 
-## To decide
+## Decided
 
-- Whether users build workflows as a list of steps or on a canvas.
+- Users build workflows as a list of steps. It works on a phone and with a keyboard. A canvas can come later.
