@@ -4,7 +4,8 @@
 # Target: the alias argument, else VPS_HOST. SSH user and key come from ~/.ssh/config, or from
 # VPS_USER and VPS_SSH_KEY_PATH. DRY_RUN=1 builds only. NETRO_DEPLOY_PATH changes the VPS folder.
 # Needs Linux on x86_64 (or WSL) with Node.js 24 and the submodules netrobot and netro-gateway.
-# The VPS needs Docker with Compose. Its data/ folder is kept between deploys.
+# The VPS needs Docker with Compose. Its data/ folder is kept between deploys,
+# and is copied to backups/ before each one. The newest five copies of each app stay.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -14,7 +15,7 @@ apps=(); host="${VPS_HOST:-}"
 for arg in "$@"; do
   case "$arg" in
     netrobot | gateway) apps+=("$arg") ;;
-    -*) sed -n 2,7p "$0"; exit 1 ;;
+    -*) sed -n 2,8p "$0"; exit 1 ;;
     *) host="$arg" ;;
   esac
 done
@@ -77,6 +78,20 @@ for app in "$@"; do
   image="netro-$app"
   echo "==> $app: building the image"
   docker build -q -t "$image:new" ".build/$app"
+  if [ -n "$(ls -A "data/$app")" ]; then
+    # Stopped first, so that its database is whole. A new version may change what is saved.
+    backup="backups/$app-$(date -u +%Y%m%d%H%M%S).tgz"
+    mkdir -p backups && chmod 700 backups
+    docker compose stop "$app"
+    if ! tar -C data -czf "$backup" "$app"; then
+      rm -f "$backup"
+      docker compose start "$app" || true
+      echo "==> $app: its data could not be backed up, so nothing was changed"
+      exit 1
+    fi
+    echo "==> $app: data saved in $deploy/$backup ($(du -h "$backup" | cut -f1))"
+    ls -1 "backups/$app-"*.tgz | sort -r | tail -n +6 | xargs -r rm -f
+  fi
   had=0
   if docker image inspect "$image:latest" >/dev/null 2>&1; then docker tag "$image:latest" "$image:previous"; had=1; fi
   docker tag "$image:new" "$image:latest"
