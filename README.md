@@ -18,6 +18,7 @@ Netro is a platform where people and AI agents work side by side. This repo, `ne
 - [Plan](docs/PLAN.md): the decisions made, the build order and the folder structure
 - [Core design](docs/design/CORE.md): the fixed core and the interfaces every plugin builds on
 - [Netroflow EULA](docs/legal/NETROFLOW-EULA-DRAFT.md): a draft for later, for a lawyer to check
+- [Sign-in](packages/auth/README.md): the code that signs people in, shared by NetroBot and Netro Gateway
 - [Queue](QUEUE.md): the work, in order, with a spec for each item
 
 Copyright (c) 2026 Yaseen M. All rights reserved.
