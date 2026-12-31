@@ -3,6 +3,8 @@
 #   scripts/deploy.sh [<ssh-alias>] [netrobot|gateway ...]     without a name, both
 # Target: the alias argument, else VPS_HOST. SSH user and key come from ~/.ssh/config, or from
 # VPS_USER and VPS_SSH_KEY_PATH. DRY_RUN=1 builds only. NETRO_DEPLOY_PATH changes the VPS folder.
+# NETRO_PASSWORD is the password of the user netro in both, until it is changed there. Without it,
+# the one from the deploy before stays.
 # Needs Linux on x86_64 (or WSL) with Node.js 24 and the submodules netrobot and netro-gateway.
 # The VPS needs Docker with Compose. Its data/ folder is kept between deploys.
 set -euo pipefail
@@ -14,7 +16,7 @@ apps=(); host="${VPS_HOST:-}"
 for arg in "$@"; do
   case "$arg" in
     netrobot | gateway) apps+=("$arg") ;;
-    -*) sed -n 2,7p "$0"; exit 1 ;;
+    -*) sed -n 2,9p "$0"; exit 1 ;;
     *) host="$arg" ;;
   esac
 done
@@ -22,6 +24,13 @@ done
 [ -n "$host" ] || [ -n "${DRY_RUN:-}" ] || { echo "No target. Usage: scripts/deploy.sh <ssh-alias> [netrobot|gateway]"; exit 1; }
 [ "$(uname -sm)" = "Linux x86_64" ] || { echo "Build on Linux x86_64 (or WSL): the program carries its own Node.js."; exit 1; }
 [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 24 ] || { echo "Node.js 24 or newer is needed."; exit 1; }
+
+password="${NETRO_PASSWORD:-}"
+if [ -n "$password" ]; then
+  [ "${#password}" -ge 8 ] || { echo "NETRO_PASSWORD needs at least 8 characters."; exit 1; }
+  # It goes into a file where these would end or change it.
+  case "$password" in *"'"* | *\\* | *$'\n'*) echo "NETRO_PASSWORD cannot have ' or \\ or a new line in it."; exit 1 ;; esac
+fi
 
 opts=(-o BatchMode=yes -o ConnectTimeout=15)
 if [ -n "${VPS_SSH_KEY_PATH:-}" ]; then opts+=(-i "$VPS_SSH_KEY_PATH"); fi
@@ -56,6 +65,8 @@ if [ -n "${DRY_RUN:-}" ]; then echo "DRY_RUN: built ${apps[*]}; nothing uploaded
 
 # Readable for the container's user, also when the umask here is strict.
 chmod -R a+rX "$stage"
+# In a file, because others on the VPS can see what a command is given.
+(umask 077; printf '%s' "$password" >"$stage/password")
 tar -C "$stage" -czf "$stage.tgz" .
 remote_tmp="$(ssh "${opts[@]}" "$target" 'mktemp /tmp/netro.XXXXXX')"
 echo "==> Uploading to $target"
@@ -70,7 +81,11 @@ cd "$deploy"
 rm -rf .build && mkdir .build
 tar -xzf "$archive" -C .build && rm -f "$archive"
 cp .build/compose.yml .
-printf 'PUID=%s\nPGID=%s\n' "$(id -u)" "$(id -g)" > .env
+# The password line is kept as it is when there is no new one.
+line="$(grep '^NETRO_PASSWORD=' .env 2>/dev/null || true)"
+if [ -s .build/password ]; then line="NETRO_PASSWORD='$(cat .build/password)'"; fi
+rm -f .build/password .env
+(umask 077; printf 'PUID=%s\nPGID=%s\n%s\n' "$(id -u)" "$(id -g)" "$line" > .env)
 
 failed=0
 for app in "$@"; do
