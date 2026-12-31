@@ -59,6 +59,7 @@ Plugins and updates to NetroBot, after the MVP.
 | [029 Slack](docs/specs/029-slack.md) | netrobot | 016 | Done |
 | [030 Discord](docs/specs/030-discord.md) | netrobot | 016 | Done |
 | [044 Browser control](docs/specs/044-browser-control.md) | netrobot | 022 | Done |
+| [071 Shared sign-in](docs/specs/071-shared-sign-in.md) | netro-platform | 008 | Done |
 
 ## 3. Platform base
 
