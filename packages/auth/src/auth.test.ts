@@ -16,29 +16,31 @@ function start() {
     get: async () => saved,
     set: async (value) => void (saved = value),
   };
-  const passwords = new Passwords({ first: 'first-one', now: () => time });
+  const passwords = new Passwords(() => time);
   return {
-    check: (given: unknown) => passwords.check(place, given),
+    check: (password: unknown, username?: unknown) =>
+      passwords.check(place, { password, ...(username !== undefined && { username }) }),
     set: (password: string) => passwords.set(place, password),
     saved: () => saved,
     pass: (seconds: number) => (time += seconds * 1000),
   };
 }
 
-test('the first password works only until another is chosen', async () => {
+test('the standard password is good until another is chosen', async () => {
   const { check, set, saved } = start();
-  expect(await check('first-one')).toEqual({ ok: true, mustChange: true });
-  await expect(set('First-One')).rejects.toThrow('at least 8');
-  await expect(set('short')).rejects.toThrow('at least 8');
+  expect(await check('netro', 'netro')).toEqual({ ok: true, mustChange: true });
+  expect(await check('netro', ' Netro ')).toMatchObject({ ok: true });
+  expect(await check('netro', 'sam')).toMatchObject({ ok: false });
+  await expect(set('netro')).rejects.toThrow('at least 8');
   await set('my own password');
   expect(JSON.stringify(saved())).not.toContain('my own');
-  expect(await check('first-one')).toMatchObject({ ok: false });
+  expect(await check('netro', 'netro')).toMatchObject({ ok: false });
   expect(await check(undefined)).toMatchObject({ ok: false });
-  expect(await check('my own password')).toEqual({ ok: true, mustChange: false });
+  expect(await check('my own password', 'netro')).toEqual({ ok: true, mustChange: false });
 });
 
 test('a password that was saved before this package still works', async () => {
-  const passwords = new Passwords({ first: 'first-one' });
+  const passwords = new Passwords();
   // Made here by hand, as it has always been saved.
   const { scryptSync } = await import('node:crypto');
   const salt = Buffer.from('00112233445566778899aabbccddeeff', 'hex');
@@ -47,16 +49,19 @@ test('a password that was saved before this package still works', async () => {
     hash: scryptSync('netro owner', salt, 32).toString('hex'),
   };
   const place = { get: async () => saved, set: async () => {} };
-  expect(await passwords.check(place, 'netro owner')).toEqual({ ok: true, mustChange: false });
+  expect(await passwords.check(place, { password: 'netro owner' })).toEqual({
+    ok: true,
+    mustChange: false,
+  });
 });
 
 test('guessing gets slower, also with many at once', async () => {
   const { check, pass } = start();
   const all = await Promise.all(Array.from({ length: 20 }, () => check('guess')));
   expect(all.filter((one) => 'retryAfter' in one).length).toBeGreaterThanOrEqual(15);
-  expect(await check('first-one')).toMatchObject({ ok: false, retryAfter: expect.any(Number) });
+  expect(await check('netro')).toMatchObject({ ok: false, retryAfter: expect.any(Number) });
   pass(300);
-  expect(await check('first-one')).toMatchObject({ ok: true });
+  expect(await check('netro')).toMatchObject({ ok: true });
 });
 
 test('a session is found by its token until it ends', async () => {

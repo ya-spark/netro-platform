@@ -25,27 +25,25 @@ export class PasswordRefused extends Error {
   override readonly name = 'PasswordRefused';
 }
 
-export type PasswordCheck =
-  /** With `mustChange`, it was the first password, which is only good for choosing another. */
-  { ok: true; mustChange: boolean } | { ok: false; refused: string; retryAfter?: number };
+/** Known to everyone, so it opens nothing but the page to choose another password. */
+export const standard = { username: 'netro', password: 'netro' } as const;
 
-export interface PasswordsOptions {
-  /** Opens nothing until it has been changed, and nothing after that. */
-  first: string;
-  now?: () => number;
-}
+export type PasswordCheck =
+  /** With `mustChange`, it was the standard one, which is only good for choosing another. */
+  { ok: true; mustChange: boolean } | { ok: false; refused: string; retryAfter?: number };
 
 /** Checks the password of one user, and slows down whoever is guessing. */
 export class Passwords {
   private wrong = 0;
   private waitUntil = 0;
-  private readonly now: () => number;
 
-  constructor(private readonly options: PasswordsOptions) {
-    this.now = options.now ?? Date.now;
-  }
+  constructor(private readonly now: () => number = Date.now) {}
 
-  async check(place: PasswordPlace, given: unknown): Promise<PasswordCheck> {
+  /** The name may be left out where the person is signed in already. */
+  async check(
+    place: PasswordPlace,
+    { username, password }: { username?: unknown; password?: unknown },
+  ): Promise<PasswordCheck> {
     const left = Math.ceil((this.waitUntil - this.now()) / 1000);
     if (left > 0) {
       const refused = `Too many wrong passwords. Wait ${left} seconds.`;
@@ -56,20 +54,23 @@ export class Passwords {
     const wait = this.wrong > free ? Math.min(2 ** (this.wrong - free - 1), 300) : 0;
     this.waitUntil = this.now() + wait * 1000;
     const saved = await place.get();
-    if (typeof given === 'string' && (await this.matches(saved, given))) {
+    const isUser =
+      username === undefined ||
+      (typeof username === 'string' && username.trim().toLowerCase() === standard.username);
+    if (typeof password === 'string' && (await this.matches(saved, password)) && isUser) {
       this.startOver();
       return { ok: true, mustChange: saved === undefined };
     }
-    const refused = 'That password is not right.';
+    const refused =
+      username === undefined
+        ? 'That password is not right.'
+        : 'That username or password is not right.';
     return { ok: false, refused, ...(wait > 0 && { retryAfter: wait }) };
   }
 
   async set(place: PasswordPlace, password: string): Promise<void> {
-    const { first } = this.options;
-    if (password.length < shortest || password.toLowerCase() === first.toLowerCase()) {
-      throw new PasswordRefused(
-        `Choose a password of at least ${shortest} characters that is not the first one.`,
-      );
+    if (password.length < shortest) {
+      throw new PasswordRefused(`Choose a password of at least ${shortest} characters.`);
     }
     const salt = randomBytes(16);
     const secret = await hash(password, salt, 32);
@@ -86,7 +87,7 @@ export class Passwords {
     const salt = saved ? Buffer.from(saved.salt, 'hex') : Buffer.alloc(16);
     const [tried, right] = await Promise.all([
       hash(given, salt, 32),
-      saved ? Buffer.from(saved.hash, 'hex') : hash(this.options.first, salt, 32),
+      saved ? Buffer.from(saved.hash, 'hex') : hash(standard.password, salt, 32),
     ]);
     return timingSafeEqual(tried, right);
   }

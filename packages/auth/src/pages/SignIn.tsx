@@ -87,16 +87,29 @@ function SignIn(props: {
   forgot: string;
   done(): Promise<void>;
 }) {
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const { send, busy, problem } = useSend(async () => {
-    await call('/sign-in', { password });
+    await call('/sign-in', { username, password });
     await props.done();
   });
   return (
     <WelcomePage brand={props.brand} title={words.signIn}>
       {props.hint && <p>{props.hint}</p>}
       <form className="card" onSubmit={(event) => void send(event)}>
-        <PasswordField label={words.password} value={password} set={setPassword} isFirst />
+        <label>
+          {words.username}
+          <input
+            required
+            autoFocus
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+          />
+        </label>
+        <PasswordField label={words.password} value={password} set={setPassword} />
         <button type="submit" disabled={busy}>
           {words.signIn}
         </button>
@@ -107,26 +120,76 @@ function SignIn(props: {
   );
 }
 
-function NewPassword(props: { brand: ReactNode; done(recoveryCode?: string): Promise<void> }) {
+/** Asks for a new password, twice, and for the one now unless the person has just typed it. */
+function useNewPassword(needsCurrent: boolean, done: (recoveryCode?: string) => Promise<void>) {
+  const [current, setCurrent] = useState('');
   const [password, setPassword] = useState('');
   const [again, setAgain] = useState('');
-  const { send, busy, problem } = useSend(async () => {
+  const sending = useSend(async () => {
     if (password !== again) throw new Error(words.notTheSame);
-    const reply = await call<{ recoveryCode?: string }>('/password', { password });
-    await props.done(reply.recoveryCode);
+    const reply = await call<{ recoveryCode?: string }>('/password', {
+      password,
+      ...(needsCurrent && { current }),
+    });
+    setCurrent('');
+    setPassword('');
+    setAgain('');
+    await done(reply.recoveryCode);
   });
+  const fields = (
+    <>
+      {needsCurrent && (
+        <PasswordField label={words.currentPassword} value={current} set={setCurrent} />
+      )}
+      <PasswordField
+        label={words.newPassword}
+        value={password}
+        set={setPassword}
+        isNew
+        isFirst={!needsCurrent}
+      />
+      <PasswordField label={words.again} value={again} set={setAgain} isNew />
+      <button type="submit" disabled={sending.busy}>
+        {words.save}
+      </button>
+      <Problem text={sending.problem} />
+    </>
+  );
+  return { fields, send: sending.send };
+}
+
+function NewPassword(props: { brand: ReactNode; done(recoveryCode?: string): Promise<void> }) {
+  const { fields, send } = useNewPassword(false, props.done);
   return (
     <WelcomePage brand={props.brand} title={words.choosePassword}>
       <p>{words.passwordRule}</p>
       <form className="card" onSubmit={(event) => void send(event)}>
-        <PasswordField label={words.newPassword} value={password} set={setPassword} isNew isFirst />
-        <PasswordField label={words.again} value={again} set={setAgain} isNew />
-        <button type="submit" disabled={busy}>
-          {words.save}
-        </button>
-        <Problem text={problem} />
+        {fields}
       </form>
     </WelcomePage>
+  );
+}
+
+/** For whoever is signed in and wants another password. */
+export function ChangePassword({ recovery }: { recovery?: string }) {
+  const [done, setDone] = useState<{ code: string | undefined }>();
+  const { fields, send } = useNewPassword(true, async (code) => {
+    setDone({ code });
+  });
+  return (
+    <form className="card" onSubmit={(event) => void send(event)}>
+      <h2>{words.changePassword}</h2>
+      <p className="quiet">{words.passwordRule}</p>
+      {fields}
+      {done && <p role="status">{words.changed}</p>}
+      {done?.code && (
+        <>
+          <h3>{words.recoveryCode}</h3>
+          <p>{recovery}</p>
+          <p className="code">{done.code}</p>
+        </>
+      )}
+    </form>
   );
 }
 
