@@ -17,7 +17,7 @@ The other repos are git submodules, each in a folder of its own name. To get the
 
 NetroBot and Netro Gateway run on a VPS with Docker. Run the **deploy** workflow (Actions, then **Run workflow**), or `scripts/deploy.sh <ssh-alias> [netrobot|gateway]` from Linux or WSL. Data stays in `/home/track/pro/netro/data` on the VPS; back it up with its key files. The proxy that makes them public is set up in `cloud-deploy`.
 
-You sign in to both as `netro`. Set the password before the first deploy, as the secret `NETRO_PASSWORD` of this repo (**Settings**, **Secrets and variables**, **Actions**). It works until you change it on the pages, which is up to you. Without the secret the password is `netro`, and the public address of NetroBot refuses that one, because everyone knows it.
+The first time, sign in to both as `netro` with the password `netro`, and choose your own. Do that right after the first deploy, because until then anyone who finds the public address of NetroBot can do it instead.
 
 - NetroBot: its public address, or http://localhost:6030 through the tunnel.
 - Gateway: http://localhost:8751, only through the tunnel.

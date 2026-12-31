@@ -1,24 +1,22 @@
 import { expect, test } from 'vitest';
 import {
-  firstPassword,
   type PasswordPlace,
   Passwords,
   readCookie,
   type SavedPassword,
   type SavedSession,
   Sessions,
-  standard,
   writeCookie,
 } from './index.js';
 
-function start(first: string = standard.password) {
+function start() {
   let time = 0;
   let saved: SavedPassword | undefined;
   const place: PasswordPlace = {
     get: async () => saved,
     set: async (value) => void (saved = value),
   };
-  const passwords = new Passwords({ first, now: () => time });
+  const passwords = new Passwords(() => time);
   return {
     check: (password: unknown, username?: unknown) =>
       passwords.check(place, { password, ...(username !== undefined && { username }) }),
@@ -28,9 +26,9 @@ function start(first: string = standard.password) {
   };
 }
 
-test('the standard password works until another is chosen', async () => {
+test('the standard password is good until another is chosen', async () => {
   const { check, set, saved } = start();
-  expect(await check('netro', 'netro')).toEqual({ ok: true, isStandard: true });
+  expect(await check('netro', 'netro')).toEqual({ ok: true, mustChange: true });
   expect(await check('netro', ' Netro ')).toMatchObject({ ok: true });
   expect(await check('netro', 'sam')).toMatchObject({ ok: false });
   await expect(set('netro')).rejects.toThrow('at least 8');
@@ -38,21 +36,11 @@ test('the standard password works until another is chosen', async () => {
   expect(JSON.stringify(saved())).not.toContain('my own');
   expect(await check('netro', 'netro')).toMatchObject({ ok: false });
   expect(await check(undefined)).toMatchObject({ ok: false });
-  expect(await check('my own password', 'netro')).toEqual({ ok: true, isStandard: false });
-});
-
-test('a server can be set up with a password of its own', async () => {
-  expect(firstPassword('')).toBe('netro');
-  expect(() => firstPassword('short')).toThrow('NETRO_PASSWORD needs at least 8');
-  const { check, set } = start(firstPassword('from the server'));
-  expect(await check('netro', 'netro')).toMatchObject({ ok: false });
-  expect(await check('from the server', 'netro')).toEqual({ ok: true, isStandard: false });
-  await set('my own password');
-  expect(await check('from the server', 'netro')).toMatchObject({ ok: false });
+  expect(await check('my own password', 'netro')).toEqual({ ok: true, mustChange: false });
 });
 
 test('a password that was saved before this package still works', async () => {
-  const passwords = new Passwords({ first: 'netro' });
+  const passwords = new Passwords();
   // Made here by hand, as it has always been saved.
   const { scryptSync } = await import('node:crypto');
   const salt = Buffer.from('00112233445566778899aabbccddeeff', 'hex');
@@ -63,7 +51,7 @@ test('a password that was saved before this package still works', async () => {
   const place = { get: async () => saved, set: async () => {} };
   expect(await passwords.check(place, { password: 'netro owner' })).toEqual({
     ok: true,
-    isStandard: false,
+    mustChange: false,
   });
 });
 

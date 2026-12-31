@@ -7,8 +7,6 @@ services:
     container_name: netrobot
     user: '${PUID:-1000}:${PGID:-1000}'
     environment:
-      # Works until the owner chooses another. Without it, NetroBot's public address lets nobody in.
-      NETRO_PASSWORD: ${NETRO_PASSWORD:-}
       NETROBOT_PUBLIC_URL: https://yaseenmd.com/netrobot,https://www.yaseenmd.com/netrobot
     ports:
       - '127.0.0.1:6030:6030'
@@ -24,8 +22,6 @@ services:
     image: netro-gateway:latest
     container_name: netro-gateway
     user: '${PUID:-1000}:${PGID:-1000}'
-    environment:
-      NETRO_PASSWORD: ${NETRO_PASSWORD:-}
     ports:
       - '127.0.0.1:6031:6031' # agents
       - '127.0.0.1:8751:8752' # your pages, through an SSH tunnel

@@ -8,8 +8,6 @@ export interface SignInState {
   mustChange: boolean;
   /** What to say above the sign-in form. */
   hint?: string;
-  /** Said only to someone who is signed in: the password is the one that everyone knows. */
-  isStandard?: boolean;
 }
 
 async function call<T>(path: string, body?: unknown): Promise<T> {
@@ -174,22 +172,13 @@ function NewPassword(props: { brand: ReactNode; done(recoveryCode?: string): Pro
 
 /** For whoever is signed in and wants another password. */
 export function ChangePassword({ recovery }: { recovery?: string }) {
-  const [isStandard, setIsStandard] = useState(false);
   const [done, setDone] = useState<{ code: string | undefined }>();
   const { fields, send } = useNewPassword(true, async (code) => {
-    setIsStandard(false);
     setDone({ code });
   });
-  useEffect(() => {
-    call<SignInState>('').then(
-      (state) => setIsStandard(state.isStandard === true),
-      () => {},
-    );
-  }, []);
   return (
     <form className="card" onSubmit={(event) => void send(event)}>
       <h2>{words.changePassword}</h2>
-      {isStandard && <p>{words.isStandard}</p>}
       <p className="quiet">{words.passwordRule}</p>
       {fields}
       {done && <p role="status">{words.changed}</p>}

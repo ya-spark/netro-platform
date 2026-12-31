@@ -6,7 +6,6 @@
 #   VPS_SSH_HOST         VPS host name or IP
 #   VPS_SSH_USER         SSH user (must be in the docker group)
 #   VPS_SSH_KNOWN_HOSTS  output of `ssh-keyscan -t ed25519 <host>`
-#   NETRO_PASSWORD       (may be left out) the password of the user netro, at least 8 characters
 name: deploy
 
 on:
@@ -60,7 +59,6 @@ jobs:
           SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
           SSH_USER: ${{ secrets.VPS_SSH_USER }}
           SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
-          NETRO_PASSWORD: ${{ secrets.NETRO_PASSWORD }}
         run: |
           if [ -z "$DRY_RUN" ]; then
             [ -n "$SSH_KEY" ] && [ -n "$SSH_HOST" ] && [ -n "$SSH_USER" ] && [ -n "$SSH_KNOWN_HOSTS" ] \

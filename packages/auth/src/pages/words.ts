@@ -10,8 +10,6 @@ export const words = {
   changePassword: 'Change the password',
   currentPassword: 'Password now',
   changed: 'Changed. Every other browser is signed out.',
-  isStandard:
-    'This is still the standard password, which everyone knows. Changing it is up to you.',
   choosePassword: 'Choose your password',
   passwordRule: 'Use at least 8 characters. Only you should know it.',
   newPassword: 'New password',

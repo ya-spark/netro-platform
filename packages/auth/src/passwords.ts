@@ -25,42 +25,19 @@ export class PasswordRefused extends Error {
   override readonly name = 'PasswordRefused';
 }
 
-/** Works until the owner chooses a password. Everyone knows it, so it must not open a public address. */
+/** Known to everyone, so it opens nothing but the page to choose another password. */
 export const standard = { username: 'netro', password: 'netro' } as const;
 
-/** What works first: what the server was set up with in NETRO_PASSWORD, or else the standard one. */
-export function firstPassword(given = process.env.NETRO_PASSWORD): string {
-  if (!given) return standard.password;
-  if (given.length < shortest) {
-    throw new PasswordRefused(`NETRO_PASSWORD needs at least ${shortest} characters.`);
-  }
-  return given;
-}
-
 export type PasswordCheck =
-  /** With `isStandard`, it was the one that everyone knows. */
-  { ok: true; isStandard: boolean } | { ok: false; refused: string; retryAfter?: number };
-
-export interface PasswordsOptions {
-  /** From `firstPassword()`. It opens nothing once the owner has chosen another. */
-  first: string;
-  now?: () => number;
-}
+  /** With `mustChange`, it was the standard one, which is only good for choosing another. */
+  { ok: true; mustChange: boolean } | { ok: false; refused: string; retryAfter?: number };
 
 /** Checks the password of one user, and slows down whoever is guessing. */
 export class Passwords {
   private wrong = 0;
   private waitUntil = 0;
-  private readonly now: () => number;
 
-  constructor(private readonly options: PasswordsOptions) {
-    this.now = options.now ?? Date.now;
-  }
-
-  /** Whether the password is still the one that everyone knows. */
-  async isStandard(place: PasswordPlace): Promise<boolean> {
-    return this.options.first === standard.password && (await place.get()) === undefined;
-  }
+  constructor(private readonly now: () => number = Date.now) {}
 
   /** The name may be left out where the person is signed in already. */
   async check(
@@ -82,7 +59,7 @@ export class Passwords {
       (typeof username === 'string' && username.trim().toLowerCase() === standard.username);
     if (typeof password === 'string' && (await this.matches(saved, password)) && isUser) {
       this.startOver();
-      return { ok: true, isStandard: await this.isStandard(place) };
+      return { ok: true, mustChange: saved === undefined };
     }
     const refused =
       username === undefined
@@ -110,7 +87,7 @@ export class Passwords {
     const salt = saved ? Buffer.from(saved.salt, 'hex') : Buffer.alloc(16);
     const [tried, right] = await Promise.all([
       hash(given, salt, 32),
-      saved ? Buffer.from(saved.hash, 'hex') : hash(this.options.first, salt, 32),
+      saved ? Buffer.from(saved.hash, 'hex') : hash(standard.password, salt, 32),
     ]);
     return timingSafeEqual(tried, right);
   }
