@@ -33,3 +33,22 @@ services:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:6031/mcp', { method: 'POST' }).then((r) => process.exit(r.status === 401 ? 0 : 1), () => process.exit(1))"]
       interval: 5s
       retries: 12
+
+  # Runs the JavaScript of websites for the tools of the two above, which call it by its name. It has
+  # no data, no port outside and no rights, because Chromium's own sandbox does not work in Docker.
+  browser:
+    image: netro-browser:latest
+    container_name: netro-browser
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 1g
+    pids_limit: 400
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python3, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:6032/', timeout=5)"]
+      interval: 5s
+      retries: 12

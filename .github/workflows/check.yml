@@ -2,7 +2,7 @@ name: Check
 
 on:
   pull_request:
-    paths: ['packages/auth/**', '.github/workflows/check.yml']
+    paths: ['packages/auth/**', 'deploy/**', '.github/workflows/check.yml']
 
 permissions:
   contents: read
@@ -28,3 +28,20 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm audit --audit-level=moderate
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: CHROMIUM=google-chrome python3 -m unittest discover deploy/browser
+      - name: Try it in its container, as on the VPS
+        run: |
+          docker build -q -t netro-browser:latest deploy/browser
+          docker compose -f deploy/compose.yml up -d --wait --wait-timeout 60 browser
+          open() {
+            docker exec netro-browser python3 -c 'import sys; from urllib.request import urlopen; from urllib.parse import quote; print(urlopen("http://127.0.0.1:6032/page?url=" + quote(sys.argv[1], safe="")).read().decode())' "$1"
+          }
+          open https://example.com | grep 'Example Domain'
+          if open http://172.17.0.1/; then exit 1; fi
+          docker compose -f deploy/compose.yml logs browser
