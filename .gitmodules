@@ -1,3 +1,15 @@
 [submodule "netrobot"]
 	path = netrobot
 	url = ../netrobot
+[submodule "netro-runtime"]
+	path = netro-runtime
+	url = ../netro-runtime
+[submodule "netro-code"]
+	path = netro-code
+	url = ../netro-code
+[submodule "netro-gateway"]
+	path = netro-gateway
+	url = ../netro-gateway
+[submodule "netroflow"]
+	path = netroflow
+	url = ../netroflow

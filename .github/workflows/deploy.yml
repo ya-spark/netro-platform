@@ -1,0 +1,78 @@
+# Deploy NetroBot and Netro Gateway from their main branches to the VPS, with scripts/deploy.sh.
+# Started by hand only: Actions, deploy, Run workflow.
+#
+# Secrets (this repo or the organisation; never in a file):
+#   VPS_SSH_KEY          private key of a deploy key authorised for the VPS deploy user
+#   VPS_SSH_HOST         VPS host name or IP
+#   VPS_SSH_USER         SSH user (must be in the docker group)
+#   VPS_SSH_KNOWN_HOSTS  output of `ssh-keyscan -t ed25519 <host>`
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: What to deploy
+        type: choice
+        default: both
+        options: [both, netrobot, gateway]
+      dry_run:
+        description: Build only, do not upload
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One deploy at a time; never cancel one that is mid-upload or mid-restart.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.actor == 'yaseengem' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Get the apps at their main
+        run: |
+          git submodule update --init netrobot netro-gateway
+          for app in netrobot netro-gateway; do
+            git -C "$app" checkout -q main
+            git -C "$app" pull -q --ff-only
+          done
+
+      - name: Deploy
+        env:
+          APP: ${{ inputs.app }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
+          SSH_USER: ${{ secrets.VPS_SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$DRY_RUN" ]; then
+            [ -n "$SSH_KEY" ] && [ -n "$SSH_HOST" ] && [ -n "$SSH_USER" ] && [ -n "$SSH_KNOWN_HOSTS" ] \
+              || { echo "VPS_SSH_* secrets are not set"; exit 1; }
+            umask 077
+            install -m 700 -d ~/.ssh
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/netro_vps_key
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+            export VPS_HOST="$SSH_HOST" VPS_USER="$SSH_USER" VPS_SSH_KEY_PATH="$HOME/.ssh/netro_vps_key"
+          fi
+          [ "$APP" = both ] && APP=
+          # shellcheck disable=SC2086
+          bash scripts/deploy.sh $APP
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/netro_vps_key

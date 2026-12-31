@@ -11,7 +11,18 @@ Netro is a platform where people and AI agents work side by side. This repo, `ne
 | [`netroflow`](https://github.com/ya-spark/netroflow) | Netroflow, an optional agent framework for later |
 | [`netro-platform`](https://github.com/ya-spark/netro-platform) | This repo |
 
-`netrobot/` is a git submodule. To get it as well, clone with `--recurse-submodules`.
+The other repos are git submodules, each in a folder of its own name. To get them as well, clone with `--recurse-submodules`.
+
+## Deploy
+
+NetroBot and Netro Gateway run on a VPS with Docker. Run the **deploy** workflow (Actions, then **Run workflow**), or `scripts/deploy.sh <ssh-alias> [netrobot|gateway]` from Linux or WSL. Data stays in `/home/track/pro/netro/data` on the VPS; back it up with its key files. The proxy that makes them public is set up in `cloud-deploy`.
+
+The first time, choose both passwords through an SSH tunnel, `ssh -L 6030:127.0.0.1:6030 -L 8751:127.0.0.1:8751 <ssh-alias>`:
+
+- NetroBot: http://localhost:6030. The first password is `netrobot`.
+- Gateway: http://localhost:8751. The first password is in `docker logs netro-gateway`.
+
+The public address of NetroBot refuses the first password, so choose your own here first.
 
 - [Vision](docs/VISION.md): what Netro is, its parts and who it is for
 - [Experience](docs/EXPERIENCE.md): what using the MVP should be like
