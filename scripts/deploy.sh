@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build NetroBot and Netro Gateway here, upload the built files, and run them in Docker on the VPS.
-#   scripts/deploy.sh [<ssh-alias>] [netrobot|gateway ...]     without a name, both
+#   scripts/deploy.sh [<ssh-alias>] [netrobot|gateway|browser ...]     without a name, all
+# The browser runs the JavaScript of websites for custom tools. It needs no build here.
 # Target: the alias argument, else VPS_HOST. SSH user and key come from ~/.ssh/config, or from
 # VPS_USER and VPS_SSH_KEY_PATH. DRY_RUN=1 builds only. NETRO_DEPLOY_PATH changes the VPS folder.
 # Needs Linux on x86_64 (or WSL) with Node.js 24 and the submodules netrobot and netro-gateway.
@@ -14,13 +15,13 @@ DEPLOY_PATH="${NETRO_DEPLOY_PATH:-/home/track/pro/netro}"
 apps=(); host="${VPS_HOST:-}"
 for arg in "$@"; do
   case "$arg" in
-    netrobot | gateway) apps+=("$arg") ;;
-    -*) sed -n 2,8p "$0"; exit 1 ;;
+    netrobot | gateway | browser) apps+=("$arg") ;;
+    -*) sed -n 2,9p "$0"; exit 1 ;;
     *) host="$arg" ;;
   esac
 done
-[ "${#apps[@]}" -gt 0 ] || apps=(netrobot gateway)
-[ -n "$host" ] || [ -n "${DRY_RUN:-}" ] || { echo "No target. Usage: scripts/deploy.sh <ssh-alias> [netrobot|gateway]"; exit 1; }
+[ "${#apps[@]}" -gt 0 ] || apps=(netrobot gateway browser)
+[ -n "$host" ] || [ -n "${DRY_RUN:-}" ] || { echo "No target. Usage: scripts/deploy.sh <ssh-alias> [netrobot|gateway|browser]"; exit 1; }
 [ "$(uname -sm)" = "Linux x86_64" ] || { echo "Build on Linux x86_64 (or WSL): the program carries its own Node.js."; exit 1; }
 [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 24 ] || { echo "Node.js 24 or newer is needed."; exit 1; }
 
@@ -38,6 +39,11 @@ trap 'rm -rf "$stage" "$stage.tgz"' EXIT
 cp "$ROOT/deploy/compose.yml" "$stage/"
 
 for app in "${apps[@]}"; do
+  if [ "$app" = browser ]; then
+    mkdir -p "$stage/browser"
+    cp "$ROOT/deploy/browser/Dockerfile" "$ROOT/deploy/browser/server.py" "$stage/browser/"
+    continue
+  fi
   src="$ROOT/netrobot"; [ "$app" = gateway ] && src="$ROOT/netro-gateway"
   [ -f "$src/package.json" ] || { echo "$src is empty. Run: git submodule update --init netrobot netro-gateway"; exit 1; }
   echo "==> Building $app ($(git -C "$src" log -1 --format='%h %s'))"
@@ -78,7 +84,7 @@ for app in "$@"; do
   image="netro-$app"
   echo "==> $app: building the image"
   docker build -q -t "$image:new" ".build/$app"
-  if [ -n "$(ls -A "data/$app")" ]; then
+  if [ -n "$(ls -A "data/$app" 2>/dev/null)" ]; then
     # Stopped first, so that its database is whole. A new version may change what is saved.
     backup="backups/$app-$(date -u +%Y%m%d%H%M%S).tgz"
     mkdir -p backups && chmod 700 backups

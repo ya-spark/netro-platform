@@ -12,10 +12,10 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: What to deploy
+        description: What to deploy (both also takes the browser for custom tools)
         type: choice
         default: both
-        options: [both, netrobot, gateway]
+        options: [both, netrobot, gateway, browser]
       dry_run:
         description: Build only, do not upload
         type: boolean
