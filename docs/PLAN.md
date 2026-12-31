@@ -193,7 +193,7 @@ NetroBot is written in TypeScript throughout, which can be revisited. It starts 
 
 ## Build order
 
-The work is split between three repos. `netrobot` is the MVP for one person on their own computer. `netroflow` is private, and kept for a runtime of our own later. `netro-platform` is private, includes `netrobot` and `netroflow` as git submodules, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
+The work is split between three repos. `netrobot` is the MVP for one person on their own computer. `netroflow` is private, and kept for a runtime of our own later. `netro-platform` is private, includes the other Netro repos as git submodules, and adds everything for several people. Until step 8, the platform is only for people running it themselves, because the protection between users is not finished before then.
 
 | Step | Repo | What is built | What users can do at the end |
 | --- | --- | --- | --- |
@@ -322,6 +322,9 @@ netro-platform/
 ├── README.md
 ├── QUEUE.md             # one queue for all repos
 ├── netrobot/            # git submodule: the MVP and the core
+├── netro-runtime/       # git submodule: the part that runs agents
+├── netro-code/          # git submodule: the coding assistant
+├── netro-gateway/       # git submodule: connects agents to services
 ├── netroflow/           # git submodule: our own runtime, later
 ├── apps/
 │   ├── server/          # starts the core plus the plugins below

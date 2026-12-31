@@ -11,7 +11,7 @@ Netro is a platform where people and AI agents work side by side. This repo, `ne
 | [`netroflow`](https://github.com/ya-spark/netroflow) | Netroflow, an optional agent framework for later |
 | [`netro-platform`](https://github.com/ya-spark/netro-platform) | This repo |
 
-`netrobot/` is a git submodule. To get it as well, clone with `--recurse-submodules`.
+The other repos are git submodules, each in a folder of its own name. To get them as well, clone with `--recurse-submodules`.
 
 - [Vision](docs/VISION.md): what Netro is, its parts and who it is for
 - [Experience](docs/EXPERIENCE.md): what using the MVP should be like
