@@ -15,7 +15,7 @@ The other repos are git submodules, each in a folder of its own name. To get the
 
 ## Deploy
 
-NetroBot and Netro Gateway run on a VPS with Docker. Run the **deploy** workflow (Actions, then **Run workflow**), or `scripts/deploy.sh <ssh-alias> [netrobot|gateway|browser]` from Linux or WSL. Data stays in `/home/track/pro/netro/data` on the VPS; each deploy first copies it to `backups/` there and keeps the newest five copies of each app. Copy them off the VPS too: they hold the keys. A third container has a browser, which runs the JavaScript of websites for custom tools such as `read_website`. It opens only public addresses and has no data. The proxy that makes the two public is set up in `cloud-deploy`.
+NetroBot and Netro Gateway run on a VPS with Docker. Run the **deploy** workflow (Actions, then **Run workflow**), or `scripts/deploy.sh <ssh-alias> [netrobot|gateway|browser|printer]` from Linux or WSL. Data stays in `/home/track/pro/netro/data` on the VPS; each deploy first copies it to `backups/` there and keeps the newest five copies of each app. Copy them off the VPS too: they hold the keys. A third container has a browser, which runs the JavaScript of websites for custom tools such as `read_website`. It opens only public addresses and has no data. A fourth one makes the PDFs and pictures of artefacts; only NetroBot reaches it, and it reaches nothing. The proxy that makes the two public is set up in `cloud-deploy`.
 
 The first time, sign in to both as `netro` with the password `netro`, and choose your own. Do that right after the first deploy, because until then anyone who finds the public address of NetroBot can do it instead.
 
