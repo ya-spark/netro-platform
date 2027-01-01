@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build NetroBot and Netro Gateway here, upload the built files, and run them in Docker on the VPS.
-#   scripts/deploy.sh [<ssh-alias>] [netrobot|gateway|browser ...]     without a name, all
-# The browser runs the JavaScript of websites for custom tools. It needs no build here.
+#   scripts/deploy.sh [<ssh-alias>] [netrobot|gateway|browser|printer ...]     without a name, all
+# The browser runs the JavaScript of websites for custom tools, and the printer makes
+# PDFs of artefacts. They need no build here.
 # Target: the alias argument, else VPS_HOST. SSH user and key come from ~/.ssh/config, or from
 # VPS_USER and VPS_SSH_KEY_PATH. DRY_RUN=1 builds only. NETRO_DEPLOY_PATH changes the VPS folder.
 # Needs Linux on x86_64 (or WSL) with Node.js 24 and the submodules netrobot and netro-gateway.
@@ -15,13 +16,13 @@ DEPLOY_PATH="${NETRO_DEPLOY_PATH:-/home/track/pro/netro}"
 apps=(); host="${VPS_HOST:-}"
 for arg in "$@"; do
   case "$arg" in
-    netrobot | gateway | browser) apps+=("$arg") ;;
-    -*) sed -n 2,9p "$0"; exit 1 ;;
+    netrobot | gateway | browser | printer) apps+=("$arg") ;;
+    -*) sed -n 2,10p "$0"; exit 1 ;;
     *) host="$arg" ;;
   esac
 done
-[ "${#apps[@]}" -gt 0 ] || apps=(netrobot gateway browser)
-[ -n "$host" ] || [ -n "${DRY_RUN:-}" ] || { echo "No target. Usage: scripts/deploy.sh <ssh-alias> [netrobot|gateway|browser]"; exit 1; }
+[ "${#apps[@]}" -gt 0 ] || apps=(browser printer netrobot gateway)
+[ -n "$host" ] || [ -n "${DRY_RUN:-}" ] || { echo "No target. Usage: scripts/deploy.sh <ssh-alias> [netrobot|gateway|browser|printer]"; exit 1; }
 [ "$(uname -sm)" = "Linux x86_64" ] || { echo "Build on Linux x86_64 (or WSL): the program carries its own Node.js."; exit 1; }
 [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 24 ] || { echo "Node.js 24 or newer is needed."; exit 1; }
 
@@ -39,9 +40,9 @@ trap 'rm -rf "$stage" "$stage.tgz"' EXIT
 cp "$ROOT/deploy/compose.yml" "$stage/"
 
 for app in "${apps[@]}"; do
-  if [ "$app" = browser ]; then
-    mkdir -p "$stage/browser"
-    cp "$ROOT/deploy/browser/Dockerfile" "$ROOT/deploy/browser/server.py" "$stage/browser/"
+  if [ "$app" = browser ] || [ "$app" = printer ]; then
+    mkdir -p "$stage/$app"
+    cp "$ROOT/deploy/$app/Dockerfile" "$ROOT/deploy/$app/server.py" "$stage/$app/"
     continue
   fi
   src="$ROOT/netrobot"; [ "$app" = gateway ] && src="$ROOT/netro-gateway"

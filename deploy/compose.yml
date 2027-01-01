@@ -8,6 +8,8 @@ services:
     user: '${PUID:-1000}:${PGID:-1000}'
     environment:
       NETROBOT_PUBLIC_URL: https://yaseenmd.com/netrobot,https://www.yaseenmd.com/netrobot
+      NETROBOT_PRINTER_URL: http://printer:6033
+    networks: [default, printing]
     ports:
       - '127.0.0.1:6030:6030'
     volumes:
@@ -52,3 +54,27 @@ services:
       test: [CMD, python3, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:6032/', timeout=5)"]
       interval: 5s
       retries: 12
+
+  # Makes the PDFs and pictures of artefacts for NetroBot. Apart from the browser above, which opens
+  # the pages of strangers. Only NetroBot reaches it, and it reaches nothing.
+  printer:
+    image: netro-printer:latest
+    container_name: netro-printer
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=768m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 1536m
+    pids_limit: 400
+    networks: [printing]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python3, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:6033/', timeout=5)"]
+      interval: 5s
+      retries: 12
+
+networks:
+  printing:
+    internal: true
